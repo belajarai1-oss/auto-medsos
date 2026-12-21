@@ -69,6 +69,31 @@ export async function kirimVideoTelegram(filePath, caption, {tombol = null} = {}
   return data.result;
 }
 
+export async function kirimFotoTelegram(filePath, caption = '') {
+  const {token, chatId} = ambilKonfig();
+  const form = new FormData();
+  form.append('chat_id', chatId);
+  if (caption) {
+    form.append('caption', caption.slice(0, 1000));
+    form.append('parse_mode', 'HTML');
+  }
+  const buf = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).toLowerCase();
+  const mime = ext === '.png' ? 'image/png' : 'image/jpeg';
+  form.append('photo', new Blob([buf], {type: mime}), path.basename(filePath));
+
+  const res = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+    method: 'POST',
+    body: form,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    console.warn(`⚠️ sendPhoto Telegram gagal: ${data.description || res.status}`);
+    return null;
+  }
+  return data.result;
+}
+
 export function escHTML(str = '') {
   return String(str)
     .replace(/&/g, '&amp;')

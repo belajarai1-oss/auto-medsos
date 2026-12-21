@@ -29,7 +29,7 @@ async function tukarAccessToken() {
   return data.access_token;
 }
 
-export async function uploadYouTube({fileVideo, judul, deskripsi, mode = 'jadwal', jadwalISO = null}) {
+export async function uploadYouTube({fileVideo, fileCover = null, judul, deskripsi, mode = 'jadwal', jadwalISO = null}) {
   const accessToken = await tukarAccessToken();
   if (!accessToken) {
     return {status: 'BELUM_DIATUR', pesan: 'Secret YOUTUBE_CLIENT_ID / SECRET / REFRESH_TOKEN belum diisi.'};
@@ -90,10 +90,38 @@ export async function uploadYouTube({fileVideo, judul, deskripsi, mode = 'jadwal
     throw new Error(`YouTube upload MP4 gagal (${putRes.status}): ${JSON.stringify(hasil).slice(0, 300)}`);
   }
 
+  // Langkah 3 (Opsional): Pasang Custom Thumbnail otomatis (JPEG/PNG)
+  let catatanThumb = '';
+  if (fileCover && fs.existsSync(fileCover)) {
+    try {
+      const thumbBuf = fs.readFileSync(fileCover);
+      const mime = fileCover.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+      const thumbRes = await fetch(
+        `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(hasil.id)}&uploadType=media`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': mime,
+            'Content-Length': String(thumbBuf.length),
+          },
+          body: thumbBuf,
+        },
+      );
+      if (thumbRes.ok) {
+        catatanThumb = ' + Thumbnail terpasang';
+      } else {
+        catatanThumb = ' (Thumbnail dilewati: pastikan verifikasi nomor HP aktif di YouTube Studio)';
+      }
+    } catch {
+      catatanThumb = ' (Thumbnail dilewati)';
+    }
+  }
+
   return {
     status: 'BERHASIL',
     id: hasil.id,
     url: `https://youtu.be/${hasil.id}`,
-    pesan: mode === 'jadwal' && jadwalISO ? `Dijadwalkan tayang ${jadwalISO}` : 'Langsung tayang publik',
+    pesan: `${mode === 'jadwal' && jadwalISO ? `Dijadwalkan tayang ${jadwalISO}` : 'Langsung tayang publik'}${catatanThumb}`,
   };
 }

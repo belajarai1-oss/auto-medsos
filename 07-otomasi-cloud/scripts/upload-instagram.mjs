@@ -4,7 +4,7 @@
 const GRAPH_VER = 'v21.0';
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function uploadInstagram({videoUrl, caption}) {
+export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN || process.env.META_PAGE_ACCESS_TOKEN;
   const igId = process.env.INSTAGRAM_ACCOUNT_ID;
   if (!token || !igId) {
@@ -14,7 +14,7 @@ export async function uploadInstagram({videoUrl, caption}) {
     throw new Error('Instagram Graph API butuh URL video MP4 publik (videoUrl kosong).');
   }
 
-  // Langkah 1: Buat media container Reels
+  // Langkah 1: Buat media container Reels (dengan cover hook otomatis bila tersedia)
   const createParams = new URLSearchParams({
     media_type: 'REELS',
     video_url: videoUrl,
@@ -22,6 +22,7 @@ export async function uploadInstagram({videoUrl, caption}) {
     share_to_feed: 'true',
     access_token: token,
   });
+  if (coverUrl) createParams.set('cover_url', coverUrl);
 
   const createRes = await fetch(`https://graph.facebook.com/${GRAPH_VER}/${igId}/media?${createParams}`, {
     method: 'POST',

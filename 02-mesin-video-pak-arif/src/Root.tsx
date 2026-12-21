@@ -11,6 +11,7 @@ import {DURASI_DETIK as DURASI_PERKENALAN, Perkenalan} from './video/Perkenalan'
 import {PerkenalanTes} from './video/PerkenalanTes';
 import {DURASI_SISIPAN, SisipanTikTok} from './video/SisipanTikTok';
 import {ShortsPaket, contohShorts, hitungMetadata} from './video/ShortsPaket';
+import {CoverShort, ThumbnailYT, contohCoverShort, contohThumbYT} from './video/ThumbnailCover';
 import {VIDEO} from './warna';
 import voTes from './data/vo-tes-perkenalan.json';
 
@@ -41,6 +42,20 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1080}
           defaultProps={{ekspresi: 'senang', latar: 'papan'} satisfies FotoProfilProps}
+        />
+        <Still
+          id="ThumbnailYT"
+          component={ThumbnailYT}
+          width={1280}
+          height={720}
+          defaultProps={contohThumbYT}
+        />
+        <Still
+          id="CoverShort"
+          component={CoverShort}
+          width={1080}
+          height={1920}
+          defaultProps={contohCoverShort}
         />
       </Folder>
 

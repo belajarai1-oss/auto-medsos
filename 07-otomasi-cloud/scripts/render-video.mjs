@@ -10,7 +10,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {hitungJadwalTayangWIB} from './lib/waktu.mjs';
-import {kirimPesanTelegram, kirimVideoTelegram, escHTML} from './lib/telegram.mjs';
+import {kirimPesanTelegram, kirimVideoTelegram, kirimFotoTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -42,10 +42,39 @@ if (!target) {
 
 const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
 
-async function unggahKeGitHubRelease(fileVideo, tagNama) {
+async function unggahAssetKeRelease(release, filePath, contentType, headers) {
+  const namaFile = path.basename(filePath);
+  for (const a of release.assets || []) {
+    if (a.name === namaFile) {
+      await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/releases/assets/${a.id}`, {
+        method: 'DELETE',
+        headers,
+      });
+    }
+  }
+  const uploadBase = release.upload_url.replace(/\{.*$/, '');
+  const buf = fs.readFileSync(filePath);
+  const up = await fetch(`${uploadBase}?name=${encodeURIComponent(namaFile)}`, {
+    method: 'POST',
+    headers: {
+      ...headers,
+      'Content-Type': contentType,
+      'Content-Length': String(buf.length),
+    },
+    body: buf,
+  });
+  if (!up.ok) {
+    console.warn(`⚠️ Gagal unggah ${namaFile} ke GitHub Release:`, await up.text());
+    return null;
+  }
+  const asset = await up.json();
+  return asset.browser_download_url;
+}
+
+async function unggahKeGitHubRelease(fileVideo, fileCover, tagNama) {
   const token = process.env.GITHUB_TOKEN;
   const repo = process.env.GITHUB_REPOSITORY; // format: owner/repo
-  if (!token || !repo) return {downloadUrl: null, releaseTag: null};
+  if (!token || !repo) return {downloadUrl: null, coverUrl: null, releaseTag: null};
 
   const headers = {
     Authorization: `Bearer ${token}`,
@@ -53,7 +82,6 @@ async function unggahKeGitHubRelease(fileVideo, tagNama) {
     'X-GitHub-Api-Version': '2022-11-28',
   };
 
-  // Cek atau buat release sementara
   let release = null;
   const cek = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tagNama)}`, {headers});
   if (cek.ok) {
@@ -65,44 +93,84 @@ async function unggahKeGitHubRelease(fileVideo, tagNama) {
       body: JSON.stringify({
         tag_name: tagNama,
         name: `Render Otomatis ${tagNama}`,
-        body: 'File render sementara untuk otomasi upload Meja Guru (boleh dihapus setelah tayang).',
+        body: 'File render + thumbnail/cover sementara untuk otomasi upload Meja Guru.',
         draft: false,
         prerelease: true,
       }),
     });
     if (!buat.ok) {
       console.warn('⚠️ Gagal membuat GitHub Release:', await buat.text());
-      return {downloadUrl: null, releaseTag: null};
+      return {downloadUrl: null, coverUrl: null, releaseTag: null};
     }
     release = await buat.json();
   }
 
-  const namaFile = path.basename(fileVideo);
-  // Hapus asset lama dengan nama yang sama jika ada
-  for (const a of release.assets || []) {
-    if (a.name === namaFile) {
-      await fetch(`https://api.github.com/repos/${repo}/releases/assets/${a.id}`, {method: 'DELETE', headers});
-    }
-  }
+  const downloadUrl = await unggahAssetKeRelease(release, fileVideo, 'video/mp4', headers);
+  const coverUrl = fileCover && fs.existsSync(fileCover)
+    ? await unggahAssetKeRelease(release, fileCover, 'image/jpeg', headers)
+    : null;
 
-  const uploadBase = release.upload_url.replace(/\{.*$/, '');
-  const buf = fs.readFileSync(fileVideo);
-  const up = await fetch(`${uploadBase}?name=${encodeURIComponent(namaFile)}`, {
-    method: 'POST',
-    headers: {
-      ...headers,
-      'Content-Type': 'video/mp4',
-      'Content-Length': String(buf.length),
+  return {downloadUrl, coverUrl, releaseTag: tagNama};
+}
+
+function pecahJudulHook(judulAsli = '') {
+  // Bersihkan akhiran "| Meja Guru #shorts" dan emoji supaya rapi di thumbnail besar
+  const bersih = judulAsli
+    .replace(/\|.*$/g, '')
+    .replace(/#\w+/g, '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+    .replace(/^Video \d+\s*·\s*[^·]+·\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toUpperCase();
+  const kata = bersih.split(' ').filter(Boolean);
+  if (kata.length <= 2) return {barisAtas: 'CERITA KELAS 3B', barisSorot: bersih || 'MEJA GURU'};
+  const tengah = Math.ceil(kata.length / 2);
+  return {
+    barisAtas: kata.slice(0, tengah).join(' ').slice(0, 26),
+    barisSorot: kata.slice(tengah).join(' ').slice(0, 26),
+  };
+}
+
+function pilihEkspresiCover(teks = '') {
+  const s = teks.toLowerCase();
+  if (/lupa|bingung|salah|rebutan|jeblok|masalah|\?/.test(s)) return 'bingung';
+  if (/cara|solusi|tips|kurikulum|langkah|kartu|strategi/.test(s)) return 'ide';
+  if (/praktik|berhasil|seru|siap|senang/.test(s)) return 'senang';
+  return 'ide';
+}
+
+function renderCoverOtomatis(jenis, target, judulHook, label) {
+  const komposisi = jenis === 'short' ? 'CoverShort' : 'ThumbnailYT';
+  const {barisAtas, barisSorot} = pecahJudulHook(judulHook);
+  const propsCover = {
+    barisAtas,
+    barisSorot,
+    label: label.toUpperCase().slice(0, 34),
+    ekspresi: pilihEkspresiCover(judulHook),
+  };
+  const outDir = path.join(MESIN, 'out');
+  fs.mkdirSync(outDir, {recursive: true});
+  const fileProps = path.join(outDir, `props-cover-${jenis}-${target}.json`);
+  const fileCover = path.join(outDir, `cover-${jenis}-${target}.jpg`);
+  fs.writeFileSync(fileProps, JSON.stringify(propsCover, null, 2));
+
+  console.log(`🖼️ Merender ${komposisi} otomatis (${barisAtas} / ${barisSorot})...`);
+  const r = spawnSync(
+    'npx',
+    ['remotion', 'still', 'src/index.ts', komposisi, `"${fileCover}"`, `--props="${fileProps}"`, '--image-format=jpeg'],
+    {
+      cwd: MESIN,
+      stdio: 'inherit',
+      shell: true,
+      env: {...process.env, CI: process.env.CI || 'true'},
     },
-    body: buf,
-  });
-
-  if (!up.ok) {
-    console.warn('⚠️ Gagal unggah asset ke GitHub Release:', await up.text());
-    return {downloadUrl: null, releaseTag: tagNama};
+  );
+  if (r.status !== 0 || !fs.existsSync(fileCover)) {
+    console.warn('⚠️ Render cover/thumbnail gagal, lanjut tanpa cover.');
+    return null;
   }
-  const asset = await up.json();
-  return {downloadUrl: asset.browser_download_url, releaseTag: tagNama};
+  return fileCover;
 }
 
 try {
@@ -146,8 +214,13 @@ try {
     throw new Error(`File video hasil render tidak ditemukan: ${fileVideo}`);
   }
 
+  // Render otomatis Thumbnail YouTube (16:9) atau Cover Hook Short (9:16 4:5-safe)
+  const labelCover = jenis === 'short' ? `CERITA KELAS 3B · SHORT #${target}` : 'PANDUAN GURU BARU · KELAS 3B';
+  const judulHook = caption?.ytJudul || judul;
+  const fileCover = renderCoverOtomatis(jenis, target, judulHook, labelCover);
+
   const tagNama = `render-${jenis}-${String(target).replace(/[^a-zA-Z0-9._-]/g, '-')}`;
-  const {downloadUrl, releaseTag} = await unggahKeGitHubRelease(fileVideo, tagNama);
+  const {downloadUrl, coverUrl, releaseTag} = await unggahKeGitHubRelease(fileVideo, fileCover, tagNama);
   const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
   const ukuranMB = (fs.statSync(fileVideo).size / (1024 * 1024)).toFixed(1);
 
@@ -161,6 +234,7 @@ try {
     jadwalLabel: jadwal.labelWIB,
     fileRelatif: path.relative(ROOT, fileVideo).replace(/\\/g, '/'),
     videoUrl: downloadUrl,
+    coverUrl,
     releaseTag,
     ukuranMB: Number(ukuranMB),
     platform: antrean.jadwal[jenis].platform,
@@ -170,11 +244,12 @@ try {
   fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
 
   const pesanSiap = [
-    `✅ <b>VIDEO SELESAI DIRENDER! (${jenis.toUpperCase()})</b>`,
+    `✅ <b>VIDEO + ${jenis === 'short' ? 'COVER HOOK' : 'THUMBNAIL'} SELESAI DIRENDER!</b>`,
     `🎬 <b>${escHTML(judul)}</b>`,
     `📦 Ukuran: ${ukuranMB} MB`,
     `📅 Jadwal tayang: <b>${escHTML(jadwal.labelWIB)}</b>`,
-    downloadUrl ? `🔗 Pratinjau MP4: ${escHTML(downloadUrl)}` : '',
+    downloadUrl ? `🔗 Video MP4: ${escHTML(downloadUrl)}` : '',
+    coverUrl ? `🖼️ ${jenis === 'short' ? 'Cover Hook' : 'Thumbnail'}: ${escHTML(coverUrl)}` : '',
     '',
     `<b>Judul YT:</b> ${escHTML(caption.ytJudul)}`,
     '',
@@ -192,6 +267,12 @@ try {
   ];
 
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    if (fileCover && fs.existsSync(fileCover)) {
+      await kirimFotoTelegram(
+        fileCover,
+        `🖼️ <b>Pratinjau ${jenis === 'short' ? 'Cover Hook (4:5-safe)' : 'Thumbnail YouTube (16:9)'}</b> · ${escHTML(caption.ytJudul)}`,
+      );
+    }
     await kirimVideoTelegram(fileVideo, pesanSiap, {tombol});
   }
   console.log(`✅ Render selesai & pratinjau terkirim ke Telegram HP: ${fileVideo}`);

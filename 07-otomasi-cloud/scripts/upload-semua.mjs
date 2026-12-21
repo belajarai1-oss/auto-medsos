@@ -61,6 +61,23 @@ async function pastikanFileVideoLokal(kerja) {
   return tujuan;
 }
 
+async function unduhCoverJikaAda(kerja) {
+  if (!kerja.coverUrl) return null;
+  const folderTmp = path.join(ROOT, '07-otomasi-cloud', '.tmp');
+  fs.mkdirSync(folderTmp, {recursive: true});
+  const tujuan = path.join(folderTmp, `cover-${kerja.jenis}-${kerja.target}.jpg`);
+  try {
+    const headers = {};
+    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    const res = await fetch(kerja.coverUrl, {headers, redirect: 'follow'});
+    if (!res.ok) return null;
+    fs.writeFileSync(tujuan, Buffer.from(await res.arrayBuffer()));
+    return tujuan;
+  } catch {
+    return null;
+  }
+}
+
 async function prosesSatuPekerjaan(jenis, mode) {
   const kerja = antrean.pekerjaanAktif?.[jenis];
   if (!kerja) {
@@ -70,6 +87,7 @@ async function prosesSatuPekerjaan(jenis, mode) {
 
   const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00', kerja.tanggalTargetWIB);
   const fileVideo = await pastikanFileVideoLokal(kerja);
+  const fileCover = await unduhCoverJikaAda(kerja);
   const platforms = kerja.platform || antrean.jadwal[jenis].platform;
   const hasil = kerja.hasilUpload || {};
   const belumDiatur = [];
@@ -92,6 +110,7 @@ async function prosesSatuPekerjaan(jenis, mode) {
       if (p === 'youtube') {
         hasil.youtube = await uploadYouTube({
           fileVideo,
+          fileCover: jenis === 'panjang' ? fileCover : null,
           judul: kerja.caption?.ytJudul || kerja.judul,
           deskripsi: kerja.caption?.ytDeskripsi || kerja.judul,
           mode,
@@ -109,6 +128,7 @@ async function prosesSatuPekerjaan(jenis, mode) {
       } else if (p === 'instagram') {
         hasil.instagram = await uploadInstagram({
           videoUrl: kerja.videoUrl,
+          coverUrl: kerja.coverUrl || null,
           caption: kerja.caption?.ig || kerja.judul,
         });
       } else if (p === 'tiktok') {
@@ -177,11 +197,12 @@ async function prosesSatuPekerjaan(jenis, mode) {
   if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
     await kirimPesanTelegram(pesanLaporan);
 
-    // Jika ada platform yang token API-nya belum diisi, kirim paket caption siap salin ke HP!
+    // Jika ada platform yang token API-nya belum diisi, kirim paket caption + cover siap salin ke HP!
     if (belumDiatur.length > 0) {
       const pesanManual = [
         `📋 <b>PAKET SIAP SALIN (untuk platform yang API-nya belum dihubungkan: ${belumDiatur.join(', ')})</b>`,
         kerja.videoUrl ? `⬇️ Video MP4: ${escHTML(kerja.videoUrl)}` : '',
+        kerja.coverUrl ? `🖼️ Cover Hook: ${escHTML(kerja.coverUrl)}` : '',
         '',
         `<b>Caption IG / FB:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>`,
         '',
