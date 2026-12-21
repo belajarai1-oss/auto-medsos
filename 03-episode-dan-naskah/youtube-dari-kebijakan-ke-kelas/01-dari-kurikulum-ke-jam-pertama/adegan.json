@@ -1,0 +1,209 @@
+{
+  "judul": "Dari Kurikulum ke Jam Pelajaran Pertama",
+  "catatan": "Babak 1-2 dari naskah-draf-1.md. Gaya: sama dengan video \"5 Salah Paham Kurikulum MI\" (2D penuh).",
+  "segmen": [
+    {
+      "babak": "Babak 1/5 · Masalah di Kelas",
+      "teks": "Hari pertama jadi wali kelas, Pak Hadi menaruh map setebal bantal di mejaku. \"Ini kurikulumnya, Pak. Senin mulai ngajar.\"",
+      "jenis": "2d",
+      "ikon": "🗂️",
+      "label": "SENIN MULAI NGAJAR!",
+      "ucapan": {
+        "siapa": "Pak Hadi",
+        "teks": "\"Ini kurikulumnya, Pak.\"",
+        "ikon": "👴"
+      }
+    },
+    {
+      "babak": "Babak 1/5 · Masalah di Kelas",
+      "teks": "Hai, aku Pak Arif. Guru baru yang belajar memahami kebijakan sampai ke cara mengajarnya di kelas.",
+      "jenis": "2d",
+      "judul": "Hai, aku Pak Arif 👓",
+      "baris": [
+        {
+          "teks": "Guru baru, wali **Kelas 3B**"
+        },
+        {
+          "teks": "Belajar dari **kebijakan** sampai **kelas**"
+        }
+      ]
+    },
+    {
+      "babak": "Babak 1/5 · Masalah di Kelas",
+      "jenis": "2d",
+      "judul": "Isi map dari Pak Hadi",
+      "baris": [
+        {
+          "teks": "**CP** ?"
+        },
+        {
+          "teks": "**TP** ?"
+        },
+        {
+          "teks": "**ATP** ?"
+        },
+        {
+          "teks": "**Modul ajar** ?"
+        }
+      ],
+      "teks": "Aku buka mapnya. Ada CP, ada TP, ada ATP, ada modul ajar. Singkatannya banyak sekali."
+    },
+    {
+      "babak": "Babak 1/5 · Masalah di Kelas",
+      "teks": "Terus Senin pagi, dua puluh murid sudah duduk. Dimas sudah berdiri. Dan aku masih bingung, sebenarnya aku harus mulai dari mana?",
+      "jenis": "2d",
+      "ikon": "🏫",
+      "label": "SENIN PAGI · 20 MURID",
+      "ucapan": {
+        "siapa": "Pak Arif",
+        "teks": "Sebenarnya aku harus mulai dari mana?",
+        "ikon": "😵‍💫"
+      }
+    },
+    {
+      "babak": "Babak 1/5 · Masalah di Kelas",
+      "teks": "Di video ini, kita telusuri bareng. Dari dokumen di meja pemerintah, sampai jam pelajaran pertama di kelas.",
+      "jenis": "2d",
+      "judul": "Di video ini",
+      "baris": [
+        {
+          "teks": "📄 Dokumen di **meja pemerintah**"
+        },
+        {
+          "teks": "⬇",
+          "gaya": "catatan"
+        },
+        {
+          "teks": "🏫 **Jam pelajaran pertama** di kelas"
+        }
+      ]
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "Tangga dari kebijakan ke kelas",
+      "tangga": [
+        {
+          "teks": "CP"
+        },
+        {
+          "teks": "TP"
+        },
+        {
+          "teks": "ATP"
+        },
+        {
+          "teks": "Modul ajar"
+        }
+      ],
+      "teks": "Ternyata semuanya seperti tangga. Kita mulai dari anak tangga paling atas."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "1. CP · Capaian Pembelajaran",
+      "baris": [
+        {
+          "teks": "Ditetapkan **pemerintah**"
+        },
+        {
+          "teks": "Kemampuan di **akhir fase**"
+        },
+        {
+          "teks": "Bukan per tahun",
+          "gaya": "catatan"
+        }
+      ],
+      "teks": "Pertama, CP. Capaian Pembelajaran. Ini ditetapkan pemerintah. Isinya kemampuan yang diharapkan di akhir sebuah fase. Bukan per tahun, tapi per fase."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "Fase di SD/MI",
+      "baris": [
+        {
+          "teks": "Fase A · kelas 1-2"
+        },
+        {
+          "teks": "**Fase B · kelas 3-4**"
+        },
+        {
+          "teks": "Fase C · kelas 5-6"
+        },
+        {
+          "teks": "Kelas 3 → target sampai akhir kelas 4",
+          "gaya": "catatan"
+        }
+      ],
+      "teks": "SD dan MI punya tiga fase. Fase A untuk kelas satu dan dua. Fase B untuk kelas tiga dan empat. Fase C untuk kelas lima dan enam. Kelasku, kelas tiga, masuk Fase B. Jadi CP yang kubaca adalah target sampai akhir kelas empat. Bukan target bulan ini."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "2. TP · Tujuan Pembelajaran",
+      "baris": [
+        {
+          "teks": "CP besar → dipecah jadi **tujuan kecil**"
+        },
+        {
+          "teks": "Yang memecah: **guru / sekolah**"
+        }
+      ],
+      "teks": "Kedua, TP. Tujuan Pembelajaran. CP itu besar, jadi dipecah jadi tujuan-tujuan kecil. Yang memecah adalah guru atau sekolah."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "3. ATP · Alur Tujuan Pembelajaran",
+      "baris": [
+        {
+          "teks": "Tujuan kecil **diurutkan**"
+        },
+        {
+          "teks": "Mana dulu, mana kemudian, sepanjang fase"
+        }
+      ],
+      "teks": "Ketiga, ATP. Alur Tujuan Pembelajaran. Tujuan-tujuan kecil tadi diurutkan, mana dulu, mana kemudian, sepanjang fase."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "4. Modul ajar",
+      "baris": [
+        {
+          "teks": "Rencana **1 atau beberapa pertemuan**"
+        },
+        {
+          "teks": "Tujuan hari itu · kegiatan · cara cek paham",
+          "gaya": "kutipan"
+        }
+      ],
+      "teks": "Keempat, modul ajar. Ini rencana untuk satu atau beberapa pertemuan. Isinya: tujuan hari itu, kegiatan, dan cara melihat apakah murid sudah paham."
+    },
+    {
+      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "judul": "Siapa membuat apa?",
+      "tangga": [
+        {
+          "teks": "CP",
+          "catatan": "pemerintah",
+          "sorot": true
+        },
+        {
+          "teks": "TP",
+          "catatan": "sekolah / guru"
+        },
+        {
+          "teks": "ATP",
+          "catatan": "sekolah / guru"
+        },
+        {
+          "teks": "Modul ajar",
+          "catatan": "sekolah / guru"
+        }
+      ],
+      "teks": "Jadi yang mengatur pemerintah hanya anak tangga paling atas. Tiga anak tangga di bawahnya dibuat di sekolah, oleh kita."
+    }
+  ]
+}

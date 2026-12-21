@@ -1,0 +1,27 @@
+{
+  "zonaWaktu": "Asia/Jakarta",
+  "jamTayangWIB": "17:00",
+  "jadwal": {
+    "short": {
+      "aktif": true,
+      "hari": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      "nomorBerikutnya": 2,
+      "platform": ["youtube", "tiktok", "instagram", "facebook"]
+    },
+    "panjang": {
+      "aktif": true,
+      "hari": ["Sel", "Jum"],
+      "antreanEpisode": [
+        "01-dari-kurikulum-ke-jam-pertama"
+      ],
+      "episodeBerikutnyaIndex": 0,
+      "nomorOtomatisBerikutnya": 2,
+      "platform": ["youtube", "facebook"]
+    }
+  },
+  "pekerjaanAktif": {
+    "short": null,
+    "panjang": null
+  },
+  "riwayat": []
+}

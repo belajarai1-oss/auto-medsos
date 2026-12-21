@@ -1,0 +1,65 @@
+name: 03 - Upload ke 4 Platform (YT, FB, IG, TikTok)
+
+on:
+  workflow_dispatch:
+    inputs:
+      jenis:
+        description: 'short atau panjang'
+        required: true
+        default: 'short'
+      target:
+        description: 'Nomor video atau slug episode'
+        required: true
+      mode:
+        description: 'jadwal (17:00 WIB) atau sekarang'
+        required: false
+        default: 'jadwal'
+
+permissions:
+  contents: write
+
+jobs:
+  upload-semua:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Jalankan Upload ke Semua Platform
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          INSTAGRAM_ACCOUNT_ID: ${{ secrets.INSTAGRAM_ACCOUNT_ID }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_PUBLISH_MODE: ${{ secrets.TIKTOK_PUBLISH_MODE || 'INBOX' }}
+          INPUT_JENIS: ${{ github.event.inputs.jenis }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+          INPUT_MODE: ${{ github.event.inputs.mode || 'jadwal' }}
+        run: |
+          node 07-otomasi-cloud/scripts/upload-semua.mjs --jenis="${INPUT_JENIS}" --target="${INPUT_TARGET}" --mode="${INPUT_MODE}"
+
+      - name: Simpan status & riwayat upload
+        run: |
+          git config user.name "Meja Guru Bot"
+          git config user.email "bot@mejaguru.local"
+          git add 07-otomasi-cloud/antrean-jadwal.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): perbarui status upload [skip ci]"
+            git push
+          fi

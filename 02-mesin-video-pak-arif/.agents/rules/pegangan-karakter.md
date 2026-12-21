@@ -1,0 +1,80 @@
+---
+trigger: always_on
+---
+
+<!-- SALINAN OTOMATIS dari CLAUDE.md. Jangan edit di sini: edit CLAUDE.md lalu jalankan npm run sinkron-agen -->
+
+# Meja Guru · Pegangan Karakter
+
+Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jangan membuat ulang dari nol; tugasnya menguatkan dan menjaga konsistensi.
+
+## Konsep akun
+- Akun: Meja Guru (Instagram dari.mejaguru · "Meja Guru | Pendidikan Dasar"). Faceless: tidak ada wajah, nama asli, nama sekolah, atau data murid asli pemilik akun.
+- Audiens: guru SD/MI, terutama guru baru.
+- Tagline: "Sekolah Kita, Cerita Kita".
+- Follower = **teman semeja**: mereka membantu Pak Arif belajar mengajar dengan merekomendasikan metode/media yang cocok untuk muridnya. "1 follow = 1 teman semeja".
+- Netizen hanya mengusulkan topik (metode yang dipraktikkan, isi meja guru, dekor kelas/kantor, kegiatan kelas, sifat murid baru). Keputusan tetap di Pak Arif. Bukan konsep "diatur netizen".
+- Video perkenalan: Kelas 3B masih hampa (hanya meja guru dan papan tulis), Pak Arif minta teman semeja membantu mengisinya. Komentar terbaik dipraktikkan di video berikutnya, pengusul diberi kredit.
+- Ritme: 1 seri (3 episode) per minggu. Eps 1 masalah (CTA komen), Eps 2 solusi + rujukan riset (CTA simpan), Eps 3 praktik dengan media (CTA simpan), lalu gabungan 3-5 menit untuk YouTube (CTA follow).
+
+## Gaya visual
+- Animasi 3D **low poly chibi**: kepala sekitar 1/3 tinggi badan, badan dan kaki pendek, permukaan bersudut (flat shading), warna lembut. Vertikal 9:16 (1080 x 1920).
+- BUKAN voxel/kotak (sudah dipakai Simo di DibuatSimpel dan Pak Da di Waktu Anak).
+- Palet: Hijau Papan #1F4E45, Krem Kertas #FBF5E9, Kuning Pensil #F2B33D, Coklat Meja #8A5A3B, Teal #2F6B5F. Merah Koreksi #E2574C hanya untuk tanda salah.
+- Huruf: Fredoka (judul) dan Nunito (isi). Subtitle di atas kertas bergaris.
+- Gaya buatan sendiri, bukan turunan style yang dibeli atau ditiru.
+
+## Tokoh
+
+### Pak Arif (host, satu-satunya guru yang tampil)
+- Guru baru sekitar 30 tahun, wali Kelas 3B.
+- **Ciri khas utama: kacamata putih berkilat.** Bingkai bulat hitam tebal, lensa putih penuh, mata tidak pernah terlihat. Emosi lewat kilatan di lensa, dibantu alis tebal di atas bingkai dan mulut:
+  - Netral: satu kilatan miring kecil di pojok lensa
+  - Dapat ide: kilatan bintang terang menyapu kedua lensa
+  - Bingung: lensa berkabut dengan pusaran kecil
+  - Gugup/malu: kilatan berkedip cepat, alis turun, setetes keringat
+  - Senang/terharu: pantulan cahaya hangat kekuningan
+  - Kaget: lensa putih polos tanpa kilatan, alis naik tinggi
+- Rambut hitam pendek rapi, kemeja teal lengan digulung, celana coklat, sepatu hitam, selalu memegang pensil kuning.
+- Sifat: baik, agak gugup, jujur kalau belum tahu. Mencoba, gagal, lalu menemukan cara. Tidak pernah sempurna dan tidak menggurui.
+- Sapaan tetap di detik ke-5: "Hai, aku Pak Arif. Guru baru yang [belajar ... sesuai topik]." Perkenalan umum: "guru baru yang belajar jadi lebih baik".
+- Suara: Brio (Google AI Studio). Jangan berganti suara.
+
+### Murid Kelas 3B (20 murid, baru 4 yang punya sifat)
+| Nama | Sifat | Ciri tetap |
+| --- | --- | --- |
+| Dimas | paling aktif, tidak bisa diam | rambut hitam berdiri, seragam putih, celana merah, satu kaus kaki melorot |
+| Nara | pemalu | dua kuncir, seragam putih, rok merah, memeluk buku, menunduk |
+| Bima | selalu bertanya | kacamata bulat kecil, tas kebesaran, tangan terangkat |
+| Sasa | cepat bosan | rambut pendek, bando kuning, seragam putih, rok merah, menguap |
+
+- 16 murid lain belum punya sifat. Sifatnya diisi dari usulan teman semeja di komentar.
+- Murid tidak pernah diejek. Humor datang dari situasi dan dari Pak Arif sendiri.
+
+### Tokoh pendukung (jarang tampil)
+- Bu Laras: TIDAK tampil untuk saat ini.
+- Pak Hadi: guru paling senior, gagap teknologi, peci hitam, batik coklat, kumis abu-abu, memegang teh.
+- Kepala sekolah: jas gelap di atas batik, serius tapi adil.
+
+## Lokasi
+- Kelas 3B: mulai hampa (dinding polos, rak kosong berdebu, papan aturan hanya berisi paku). Isinya bertambah sesuai usulan teman semeja, jadi penonton melihat kemajuan.
+- Kantor guru: meja Pak Arif di pojok, meja Pak Hadi penuh kertas, printer tua.
+
+## Lelucon berulang
+- Kipas angin berderit saat kelas hening.
+- Kaus kaki Dimas melorot.
+- Saldo kas kelas Rp12.000: setiap ide perbaikan fasilitas berbenturan dengan saldo ini.
+- Printer Pak Hadi macet.
+
+## Aturan tetap
+- Pakaian, warna, dan bentuk wajah tokoh tidak pernah berubah antar video.
+- Setiap naskah punya sapaan detik ke-5 dan satu CTA di akhir, diucapkan Pak Arif dan tampil sebagai teks.
+- VO ditulis untuk didengar: "aku", kalimat pendek, bahasa lisan, bercerita ("Awalnya... Terus... Ternyata...").
+- Tidak pernah: politik, gaji/honorer, kritik lembaga, ejekan pada murid.
+- Setiap prompt pembuatan karakter selalu menyertakan: "buatkan versiku sendiri, jangan dijiplak".
+
+## Catatan teknis (kode)
+- Pak Arif: `src/karakter/PakArif.tsx`. Pakai `<PakArif ekspresi="ide" />`. Pilihan: netral, ide, bingung, gugup, senang, kaget.
+- Cahaya: selalu pasang `<CahayaStandar />` di setiap adegan 3D.
+- Huruf: impor `FREDOKA` dan `NUNITO` dari `src/huruf.ts`, jangan memuat Google Fonts langsung di file lain (render bisa macet karena terlalu banyak varian huruf).
+- Lembar cek: komposisi `PakArif-Model` (depan/samping) dan `PakArif-Ekspresi` (6 ekspresi).

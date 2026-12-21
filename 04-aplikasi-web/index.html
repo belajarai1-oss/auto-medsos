@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Strategi mengajar, media siap cetak, dan belajar membaca untuk guru SD/MI.">
+<title>Meja Guru | Pendidikan Dasar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{--hijau:#1F4E45;--muda:#2F6B5F;--krem:#FBF5E9;--kuning:#F2B33D;--merah:#E2574C;--tinta:#2B2B2B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--krem);color:var(--tinta);font:16px/1.5 Nunito,system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3,button.big,.soal{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.25}
+header{background:var(--hijau);color:var(--krem);padding:20px 16px;border-bottom:6px solid var(--kuning)}
+header div,main{max-width:640px;margin:auto}
+main{padding:16px}
+h2{color:var(--hijau);margin:8px 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--hijau);background:#fff;border-radius:12px;padding:10px 14px;min-height:46px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.primer{background:var(--hijau);color:var(--krem)}
+.kartu{background:#fff;border-radius:14px;padding:14px;margin:12px 0;box-shadow:0 2px 8px #0001;border-left:6px solid var(--kuning)}
+.tag{display:inline-block;background:var(--krem);border-radius:20px;padding:1px 10px;font-size:13px;margin:4px 4px 0 0}
+.baris{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+input,select{width:100%;padding:11px;border:2px solid var(--muda);border-radius:12px;background:#fff;margin-bottom:8px}
+ol{padding-left:22px;margin:8px 0}
+details summary{cursor:pointer;color:var(--muda);font-weight:700;padding:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{font-size:18px;min-height:64px}
+.soal{font-size:36px;text-align:center;padding:26px 8px;overflow-wrap:anywhere}
+.benar{background:#2e8b57!important;color:#fff;border-color:#2e8b57}
+.salah{background:var(--merah)!important;color:#fff;border-color:var(--merah)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--hijau);display:flex;gap:8px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border-color:transparent}
+nav button[aria-current=page]{background:var(--kuning);font-weight:700}
+.media{margin:4px 0 10px}.media button{margin-top:6px}
+#st{position:fixed;left:12px;right:12px;bottom:96px;background:var(--tinta);color:#fff;padding:12px;border-radius:12px;z-index:2}
+header a{color:var(--kuning);font-weight:700;display:inline-block;padding:10px 0}
+.pv>div{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px}.pv canvas{width:82%;height:auto;align-self:flex-start;flex-shrink:0;border:1px solid #999;scroll-snap-align:start}
+</style>
+</head>
+<body>
+<header><div><h1>Meja Guru | Pendidikan Dasar</h1><p><a href="https://www.instagram.com/dari.mejaguru/" target="_blank" rel="noopener">IG @dari.mejaguru</a></p></div></header>
+<main id="isi"></main>
+<div id="st" role="status" hidden></div>
+<nav id="nav"></nav>
+<script>
+// [nama, masalah, kelas, menit, bahan, langkah[], tips]
+const S=[
+["Tepuk Sinyal","Kelas ribut","Rendah",2,"Tanpa alat",["Sepakati satu pola tepuk dan balasannya.","Saat ribut, tepukkan pola itu sekali.","Anak membalas, lalu diam dan menatap guru.","Puji kelompok yang paling cepat siap."],"Latih saat kelas tenang, jangan pertama kali saat sudah gaduh."],
+["Kesepakatan Kelas","Kelas ribut","Semua",20,"Kertas besar, spidol",["Tanya anak: kelas yang nyaman itu seperti apa?","Tulis usul mereka dengan kalimat positif.","Pilih 3–5 kesepakatan.","Semua membubuhkan tanda, lalu tempel di dinding."],"Rujuk kembali kesepakatan saat ada yang lupa."],
+["Lampu Suara","Kelas ribut","Semua",3,"Tiga kartu warna",["Merah: diam. Kuning: berbisik. Hijau: diskusi.","Tunjukkan kartu sebelum tiap kegiatan.","Ganti kartu saat kegiatan berubah."],"Tunjuk satu anak bergiliran sebagai penjaga lampu."],
+["Jeda Gerak","Anak bosan","Semua",3,"Tanpa alat",["Anak berdiri di samping bangku.","Beri 4 gerakan sesuai materi, misalnya lompat sejumlah jawaban.","Akhiri dengan tarik napas, lalu duduk."],"Pakai saat perhatian mulai turun."],
+["Cerita Pembuka","Anak bosan","Rendah",5,"Benda atau gambar",["Tunjukkan satu benda yang terkait materi.","Ceritakan masalah singkat yang dialami tokoh.","Berhenti di bagian seru dan tanya: menurutmu bagaimana?","Hubungkan jawaban anak ke pelajaran."],"Satu tokoh tetap membuat anak menunggu kelanjutannya."],
+["Cari Pasangan","Anak bosan","Semua",15,"Kartu soal dan jawaban",["Bagikan satu kartu per anak.","Anak mencari pemilik pasangan kartunya.","Tiap pasangan membacakan hasilnya.","Bahas bersama yang belum tepat."],"Atur batas waktu agar tetap tertib."],
+["Think-Pair-Share","Anak pasif","Semua",10,"Satu pertanyaan terbuka",["Beri waktu 1 menit berpikir sendiri.","Diskusikan 3 menit dengan teman sebangku.","Beberapa pasangan berbagi ke kelas."],"Anak pemalu lebih berani setelah mencoba ke satu teman."],
+["Kepala Bernomor","Anak pasif","Tinggi",15,"Nomor kepala 1–4",["Bentuk kelompok berempat, tiap anak bernomor.","Beri soal dan pastikan semua anggota paham.","Panggil satu nomor secara acak untuk menjawab."],"Semua anak bersiap karena belum tahu siapa dipanggil."],
+["Bola Pertanyaan","Anak pasif","Tinggi",15,"Kertas bekas",["Tiap kelompok menulis satu pertanyaan.","Remas jadi bola, lempar pelan ke kelompok lain.","Penerima membuka dan menjawab."],"Sepakati lemparan hanya setinggi dada ke bawah."],
+["Demonstrasi 3 Langkah","Sulit paham","Semua",15,"Benda nyata",["Aku contohkan sambil menjelaskan.","Kita kerjakan bersama.","Kamu coba sendiri, guru berkeliling."],"Jangan lanjut ke langkah mandiri bila banyak yang masih keliru."],
+["Gerak Kata (TPR)","Sulit paham","Rendah",10,"Daftar kosakata",["Ucapkan kata sambil memberi gerakan.","Anak meniru kata dan gerakannya.","Ucapkan kata saja, anak memperagakan.","Tukar peran: anak memberi perintah."],"Cocok untuk kosakata bahasa Arab dan Inggris."],
+["Jigsaw","Sulit paham","Tinggi",35,"Materi dipecah 4 bagian",["Bentuk kelompok asal, tiap anak dapat satu bagian.","Anak dengan bagian sama berkumpul sebagai kelompok ahli.","Kembali ke kelompok asal dan saling mengajarkan.","Beri kuis singkat."],"Siapkan bacaan pendek sesuai kemampuan anak."],
+["Tiket Pulang","Cek pemahaman","Semua",5,"Kertas kecil",["Beri satu pertanyaan di akhir pelajaran.","Anak menjawab di kertas dan menyerahkannya.","Pisahkan: paham, hampir, perlu bantuan."],"Pakai hasilnya untuk membuka pelajaran berikutnya."],
+["Jempol Tiga Arah","Cek pemahaman","Semua",2,"Tanpa alat",["Jempol atas: paham. Samping: ragu. Bawah: belum.","Minta anak menunjukkan di depan dada.","Dampingi yang ragu dan belum."],"Hargai anak yang jujur mengatakan belum paham."],
+["Jalan Galeri","Cek pemahaman","Tinggi",30,"Kertas karya, catatan tempel",["Tiap kelompok memajang karyanya.","Kelompok berkeliling bergiliran.","Tempel satu pujian dan satu saran.","Kelompok membaca dan memperbaiki."],"Beri contoh saran yang sopan terlebih dahulu."]];
+
+const U=[["Hewan yang bertelur adalah…","Ayam","Kucing","Sapi","Kambing"],["Matahari terbit dari arah…","Timur","Barat","Utara","Selatan"],["Bagian tumbuhan yang menyerap air adalah…","Akar","Daun","Bunga","Buah"],["Kita mendengar dengan…","Telinga","Mata","Hidung","Lidah"],["Air yang dibekukan menjadi…","Es","Uap","Asap","Embun"],["Lambang sila pertama Pancasila adalah…","Bintang","Rantai","Pohon beringin","Kepala banteng"],["Ibu kota Provinsi Jawa Timur adalah…","Surabaya","Semarang","Bandung","Serang"],["Satu minggu ada … hari","7","5","6","10"],["Sampah daun termasuk sampah…","Organik","Plastik","Logam","Kaca"],["Warna campuran biru dan kuning adalah…","Hijau","Ungu","Jingga","Cokelat"]];
+const K=["BUKU","MEJA","KURSI","PENSIL","SEKOLAH","GURU","KELAS","BOLA","IKAN","BUNGA","RUMAH","SEPEDA"];
+
+
+S.unshift(["Sambut di Pintu","Hari pertama","Semua",10,"Kartu Kenali Aku dan papan salam",["Berdiri di pintu sebelum anak masuk, lalu sebut namanya.","Anak memilih salam di papan: tos, salaman, lambai, atau jempol.","Ucapkan satu kalimat pendek yang positif.","Isi kartu Kenali Aku bersama, pakai isinya untuk sapaan besok."],"Riset sambutan di pintu (Cook dkk., 2018) dilakukan di SMP di Amerika. Papan salam adalah tambahan Meja Guru, bukan bagian riset."]);
+
+// Media: K = kartu potong [kolom, baris, daftar], P = poster, L = lembar isian
+const G=(c,r,i)=>({t:"K",c,r,i}),P=(j,i)=>({t:"P",j,i}),L=(j,i,u=1)=>({t:"L",j,i,u}),ulang=(x,k)=>Array(k).fill(x);
+const lipat=[];for(let i=0;i<20;i++)lipat.push(["KENALI AKU","Nama:\n\n______________"],["","Aku suka: ________\n\nAku nggak suka: ________\n\nPanggil aku: ________"]);
+const M={
+"Sambut di Pintu":["Kartu Kenali Aku (20) + papan salam. Gunting per baris, lipat di garis tengah.",[G(2,5,lipat),P("Pilih salammu!",["TOS","SALAMAN","LAMBAI","JEMPOL"])]],
+"Tepuk Sinyal":["Poster sinyal tepuk",[P("Dengar tepukan?",["Balas tepukannya","Berhenti bicara","Tatap guru"])]],
+"Kesepakatan Kelas":["Poster kesepakatan",[L("Kesepakatan Kelas Kami",["1.","2.","3.","4.","5.","Tanda tangan kami:"])]],
+"Lampu Suara":["3 kartu lampu",[{...P("MERAH",["Diam"]),w:".89 .34 .30"},{...P("KUNING",["Berbisik"]),w:".95 .70 .24"},{...P("HIJAU",["Diskusi"]),w:".35 .72 .45"}]],
+"Jeda Gerak":["8 kartu gerakan",[G(2,4,["Lompat","Tepuk tangan","Putar bahu","Jalan di tempat","Jongkok berdiri","Regangkan tangan","Goyang pinggang","Jinjit"].map(x=>[x,"Sebanyak jawaban:\n3 + 2 = ?\natau angka dari guru"]))]],
+"Cerita Pembuka":["Lembar rencana cerita",[L("Rencana Cerita Pembuka",["Benda yang ditunjukkan:","Tokoh cerita:","Masalah tokoh:","Berhenti di bagian:","Pertanyaan untuk anak:","Hubungan dengan pelajaran:"])]],
+"Cari Pasangan":["16 kartu perkalian",[G(2,4,[[3,4],[6,7],[8,5],[9,3],[4,4],[7,8],[6,6],[9,9]].flatMap(([a,b])=>[[a+" x "+b,"SOAL"],[""+a*b,"JAWABAN"]]))]],
+"Think-Pair-Share":["Lembar pikir berpasangan",[L("Pikir - Pasangan - Bagikan",["Nama:","Pertanyaan:","Pikiranku:","Pikiran temanku:","Yang kami bagikan:"])]],
+"Kepala Bernomor":["Nomor 1-4 untuk 6 kelompok",[G(2,4,ulang(["1","2","3","4"],6).flat().map(x=>[x,"Nomorku"]))]],
+"Bola Pertanyaan":["Lembar bola pertanyaan",[L("Bola Pertanyaan",["Dari kelompok:","Pertanyaan kami:","Dijawab oleh:","Jawaban:"],2)]],
+"Demonstrasi 3 Langkah":["Poster 3 langkah",[P("Belajar 3 langkah",["1. Guru contohkan","2. Kita kerjakan bersama","3. Kamu coba sendiri"])]],
+"Gerak Kata (TPR)":["8 kartu kata (Arab latin, Inggris)",[G(2,4,[["Duduk","ijlis / sit down"],["Berdiri","qum / stand up"],["Baca","iqra' / read"],["Tulis","uktub / write"],["Buka","iftah / open"],["Tutup","aghliq / close"],["Lihat","unzhur / look"],["Dengar","isma' / listen"]])]],
+"Jigsaw":["Lembar kelompok ahli",[L("Lembar Kelompok Ahli",["Nama dan kelompok asal:","Bagianku:","3 hal penting:","Contoh:","Cara aku menjelaskan:"])]],
+"Tiket Pulang":["4 tiket per halaman",[L("Tiket Pulang",["Nama:","Hari ini aku belajar:","Yang masih bingung:"],4)]],
+"Jempol Tiga Arah":["Poster tiga jempol",[P("Sudah paham?",["Jempol ATAS: paham","Jempol SAMPING: ragu","Jempol BAWAH: belum"])]],
+"Jalan Galeri":["Catatan pujian dan saran",[L("Jalan Galeri",["Untuk kelompok:","Satu pujian:","Satu saran:"],4)]]};
+
+// Pembuat PDF A4 sederhana
+function buatPDF(spec,mentah){const pages=[],cv=document.createElement("canvas").getContext("2d");let o="";
+const bersih=s=>s.replace(/[–—]/g,"-").replace(/[^\x20-\x7e]/g,"");
+const lebar=(s,z)=>{cv.font="bold "+z+"px Helvetica,Arial,sans-serif";return cv.measureText(s).width*1.04};
+const teks=(s,x,y,z,tengah)=>{s=bersih(s);if(tengah)x-=lebar(s,z)/1.04/2;o+=`BT /F1 ${z} Tf ${x.toFixed(1)} ${(842-y).toFixed(1)} Td (${s.replace(/[\\()]/g,"\\$&")}) Tj ET\n`};
+const bungkus=(s,z,w)=>s.split("\n").flatMap(b=>{const r=[];let c="";for(const k of b.split(" ")){const t=c?c+" "+k:k;if(c&&lebar(t,z)>w){r.push(c);c=k}else c=t}r.push(c);return r});
+const pas=(s,z,w)=>{while(z>8&&lebar(s,z)>w)z--;return z};
+const kotak=(x,y,w,h)=>o+=`${x} ${842-y-h} ${w} ${h} re S\n`;
+const baru=()=>{if(o)pages.push(o);o="0.12 0.31 0.27 RG 1.5 w 0.12 0.12 0.12 rg\n"};
+for(const m of spec){
+if(m.t==="K"){const n=m.c*m.r,w=535/m.c,h=782/m.r;m.i.forEach(([a,b],i)=>{if(i%n===0){baru();teks(m.c===2&&m.r===5?"Meja Guru - gunting per baris, lipat di garis tengah":"Meja Guru - gunting mengikuti garis",30,22,9)}const x=30+(i%m.c)*w,y=30+Math.floor(i%n/m.c)*h,cx=x+w/2;kotak(x,y,w,h);const z=a?pas(a,a.length<3?64:24,w-24):0,br=bungkus(b,13,w-24),t=y+(h-z-12-br.length*17)/2+z;teks(a,cx,t,z,1);br.forEach((l,j)=>teks(l,cx,t+26+j*17,13,1))})}
+else if(m.t==="P"){baru();if(m.w)o+=`q ${m.w} rg 30 30 535 782 re f Q\n`;kotak(30,30,535,782);teks(m.j,297,120,pas(m.j,54,490),1);const h=620/m.i.length;m.i.forEach((s,i)=>{const y=170+i*h;kotak(55,y,485,h-14);teks(s,297,y+(h-14)/2+12,pas(s,40,455),1)});teks("Meja Guru",297,800,11,1)}
+else{baru();const h=782/m.u;for(let u=0;u<m.u;u++){const y=30+u*h;kotak(30,y,535,h);teks(m.j,297,y+32,pas(m.j,22,500),1);const g=(h-55)/m.i.length;m.i.forEach((s,i)=>{const a=y+58+i*g;teks(s,48,a+6,m.u>2?11:14);const dasar=a+g-12;o+=`0.4 w 48 ${842-dasar} m 547 ${842-dasar} l S 1.5 w\n`})}}}
+pages.push(o);if(mentah)return pages;
+const obj=["<</Type/Catalog/Pages 2 0 R>>",`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>4+i*2+" 0 R").join(" ")}]>>`,"<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>"];
+pages.forEach((c,i)=>obj.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R>>>>/Contents ${5+i*2} 0 R>>`,`<</Length ${c.length}>>\nstream\n${c}endstream`));
+let d="%PDF-1.4\n";const off=obj.map((b,i)=>{const p=d.length;d+=`${i+1} 0 obj\n${b}\nendobj\n`;return p});const x=d.length;
+d+=`xref\n0 ${obj.length+1}\n0000000000 65535 f \n${off.map(p=>String(p).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<</Size ${obj.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;return d}
+// Preview: gambar ulang perintah halaman PDF ke canvas
+function gambar(isi){const c=document.createElement("canvas");c.width=595;c.height=842;const x=c.getContext("2d"),w=a=>`rgb(${a.map(v=>v*255|0)})`;x.fillStyle="#fff";x.fillRect(0,0,595,842);x.textBaseline="alphabetic";
+for(const b of isi.split("\n")){let r;
+if(r=b.match(/^q ([\d. ]+) rg ([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+) re f Q$/)){const[a,y,l,t]=r.slice(2).map(Number);x.fillStyle=w(r[1].trim().split(" ").map(Number));x.fillRect(a,842-y-t,l,t)}
+else if(r=b.match(/^BT \/F1 ([\d.]+) Tf ([\d.-]+) ([\d.-]+) Td \((.*)\) Tj ET$/)){x.fillStyle="#1f1f1f";x.font=`bold ${r[1]}px Helvetica,Arial,sans-serif`;x.fillText(r[4].replace(/\\(.)/g,"$1"),+r[2],842-r[3])}
+else if(r=b.match(/^([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) re S$/)){const[a,y,l,t]=r.slice(1).map(Number);x.strokeStyle="#1F4E45";x.lineWidth=1.5;x.strokeRect(a,842-y-t,l,t)}
+else if(r=b.match(/^0\.4 w ([\d.-]+) ([\d.-]+) m ([\d.-]+) ([\d.-]+) l S/)){x.strokeStyle="#1F4E45";x.lineWidth=.6;x.beginPath();x.moveTo(+r[1],842-r[2]);x.lineTo(+r[3],842-r[4]);x.stroke()}}
+return c}
+function lihat(b){const box=b.parentNode,lama=box.querySelector(".pv"),buka=!lama;b.setAttribute("aria-expanded",buka);b.textContent=buka?"Tutup preview":"👁 Lihat preview";if(!buka)return lama.remove();
+const h=buatPDF(M[b.dataset.lihat][1],true),v=document.createElement("div");v.className="pv";v.innerHTML=`<small>${h.length} halaman A4${h.length>1?", geser ke samping":""}</small><div></div>`;h.forEach((p,i)=>{const c=gambar(p);c.setAttribute("role","img");c.setAttribute("aria-label","Preview halaman "+(i+1));v.lastChild.append(c)});box.append(v)}
+let unduh=window.claude?null:{save({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{unduh=d;if(tab!=="anak")render()});
+async function ambil(nama){const info=$("#st");const kabar=t=>{info.textContent=t;info.hidden=false;clearTimeout(info.t);info.t=setTimeout(()=>info.hidden=true,5000)};
+if(!unduh)return kabar("Unduhan belum tersedia di tampilan ini. Buka lewat aplikasi atau situs Claude.");
+try{await unduh.save({filename:"MejaGuru-"+nama.replace(/[^A-Za-z0-9]+/g,"-")+".pdf",data:new Blob([buatPDF(M[nama][1])],{type:"application/pdf"})});kabar("File siap. Buka PDF-nya, lalu pilih Cetak.")}catch(e){kabar("Unduhan dibatalkan atau gagal. Coba lagi.")}}
+
+// Belajar membaca: [judul, petunjuk, daftar [tampil, keterangan, ucapan]]
+const kata=t=>t.split(",").map(x=>[x.replace(/-/g,""),x.replace(/-/g," - "),x.replace(/-/g,"")]);
+const B=[
+["Huruf Vokal","Tunjuk hurufnya, ucapkan bersama.",[["A a","Ayam","a"],["I i","Ikan","i"],["U u","Ular","u"],["E e","Ember","e"],["O o","Obat","o"]]],
+["Huruf A sampai Z","Kenali huruf besar dan kecil.","Apel,Bola,Cacing,Dadu,Ember,Foto,Gajah,Hujan,Ikan,Jeruk,Kuda,Lampu,Meja,Nanas,Obat,Payung,Quran,Rumah,Sapu,Topi,Ular,Vas,Wortel,Xilofon,Yoyo,Zebra".split(",").map(w=>[w[0]+" "+w[0].toLowerCase(),w,w[0].toLowerCase()])],
+["Suku Kata","Gabungkan huruf mati dengan vokal.",[..."bcdghjklmnprstwy"].flatMap(k=>[..."aiueo"].map(v=>[k+v,k+" + "+v,k+v]))],
+["Kata Dua Suku","Baca per suku kata, lalu satukan.",kata("bo-la,bu-ku,ma-ta,sa-pu,to-pi,ku-da,me-ja,ro-ti,gi-gi,su-su,na-si,ka-ki")],
+["Huruf Mati di Akhir","Tahan bunyi huruf terakhir.",kata("i-kan,a-yam,ru-mah,bu-lan,pin-tu,man-di,sen-dok,ker-tas,kam-bing,tem-pat")],
+["Bunyi ng dan ny","Dua huruf, satu bunyi.",kata("bu-nga,si-nga,ta-ngan,pa-yung,nya-muk,nya-nyi,bu-nyi,pe-nyu")],
+["Kalimat Pendek","Tunjuk tiap kata sambil membaca.",["Ini bola.","Itu buku Ani.","Ibu masak nasi.","Ayah baca koran.","Adik minum susu.","Budi pergi ke sekolah.","Bunga itu wangi.","Kami bermain di taman."].map(x=>[x,"",x])]];
+let bc=null;
+let suara=null;
+function cariSuara(){try{const v=speechSynthesis.getVoices().find(v=>/^(id|in)([-_]|$)/i.test(v.lang))||null;if(v!==suara){suara=v;if(bc&&tab==="anak")render()}}catch(e){}}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=cariSuara;setTimeout(cariSuara,0)}
+function ucap(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=suara;u.lang=suara.lang;u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+function layarBaca(m){const t=B[bc.t],d=t[2],x=d[bc.i];m.innerHTML=`<div class="baris" style="justify-content:space-between;align-items:center"><button data-keluar>← Kembali</button><b>${bc.i+1} / ${d.length}</b></div><h2>Tahap ${bc.t+1}: ${t[0]}</h2><p>${t[1]}</p><div class="kartu" style="text-align:center"><p class="soal" style="font-size:${x[0].length>10?34:72}px">${x[0]}</p><p style="font-size:24px">${x[1]}</p></div>${suara?'<button class="primer" data-dengar style="width:100%">🔊 Dengar</button><p><small>Suara bahasa Indonesia dari HP. Bila kurang tepat, guru yang membacakan.</small></p>':""}<div class="grid" style="margin-top:10px"><button data-geser="-1" ${bc.i?"":"disabled style='opacity:.3'"}>Sebelumnya</button><button data-geser="1">${bc.i<d.length-1?"Berikutnya":bc.t<B.length-1?"Tahap berikutnya":"Selesai"}</button></div>`}
+
+const UNDUH=false; // ubah ke true untuk memunculkan tombol unduh
+let fav=[];try{fav=JSON.parse(localStorage.getItem("mg-fav"))||[]}catch(e){}
+let tab="beranda",f={q:"",m:"",k:"",fav:false},g=null;
+const $=s=>document.querySelector(s),acak=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),n=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+function kartu(s,buka){const on=fav.includes(s[0]);return `<article class="kartu"><h3>${s[0]}</h3><span class="tag">${s[1]}</span><span class="tag">Kelas ${s[2]==="Rendah"?"1–3":s[2]==="Tinggi"?"4–6":"1–6"}</span><span class="tag">${s[3]} menit</span><details ${buka?"open":""}><summary>Lihat langkah</summary><p><b>Siapkan:</b> ${s[4]}</p><ol>${s[5].map(x=>`<li>${x}</li>`).join("")}</ol><p><b>Tips:</b> ${s[6]}</p></details><div class="media"><b>Media:</b> ${M[s[0]][0]}<br><button data-lihat="${s[0]}" aria-expanded="false">👁 Lihat preview</button> ${UNDUH?`<button class="primer" data-unduh="${s[0]}">⬇ Unduh PDF siap cetak</button>`:"<small>Unduhan segera hadir</small>"}</div><button data-fav="${s[0]}" aria-pressed="${on}">${on?"★ Tersimpan":"☆ Simpan"}</button></article>`}
+
+function daftar(){const h=S.filter(s=>(!f.m||s[1]===f.m)&&(!f.k||s[2]===f.k||s[2]==="Semua")&&(!f.fav||fav.includes(s[0]))&&s.join(" ").toLowerCase().includes(f.q.toLowerCase()));
+$("#daftar").innerHTML=h.length?h.map(s=>kartu(s)).join(""):"<p>Belum ada strategi yang cocok. Ubah pencarian atau saringan.</p>"}
+
+const masalah=[...new Set(S.map(s=>s[1]))];
+function render(){
+const m=$("#isi");
+$("#nav").innerHTML=[["beranda","Beranda"],["strategi","Strategi"],["anak","Belajar Anak"]].map(([i,t])=>`<button data-tab="${i}" ${tab===i?'aria-current="page"':""}>${t}</button>`).join("");
+if(tab==="beranda"){m.innerHTML=`<h2>Hari ini kelasmu kenapa?</h2><div class="grid">${masalah.map(x=>`<button data-masalah="${x}">${x}</button>`).join("")}</div><h2>Strategi hari ini</h2>${kartu(S[Math.floor((Date.now()+25200000)/864e5)%S.length])}<button class="big primer" data-tab="anak" style="width:100%">Mulai belajar bersama anak</button>`}
+else if(tab==="strategi"){m.innerHTML=`<h2>Strategi mengajar</h2><input id="q" type="search" placeholder="Cari strategi…" aria-label="Cari strategi" value="${f.q.replace(/"/g,"&quot;")}"><select id="m" aria-label="Masalah"><option value="">Semua masalah</option>${masalah.map(x=>`<option ${f.m===x?"selected":""}>${x}</option>`).join("")}</select><select id="k" aria-label="Kelas"><option value="">Semua kelas</option><option value="Rendah" ${f.k==="Rendah"?"selected":""}>Kelas 1–3</option><option value="Tinggi" ${f.k==="Tinggi"?"selected":""}>Kelas 4–6</option></select><button data-simpan class="${f.fav?"primer":""}" aria-pressed="${f.fav}">★ Hanya tersimpan</button><div id="daftar"></div>`;daftar()}
+else if(bc){layarBaca(m)}
+else if(!g){m.innerHTML=`<h2>Belajar membaca</h2><p>Mulai dari tahap 1, lanjutkan bila anak sudah lancar.</p>${B.map((t,i)=>`<button data-baca="${i}" style="width:100%;text-align:left;margin-bottom:8px">${i+1}. ${t[0]}</button>`).join("")}<h2>Pilih permainan</h2>${[["hitung","Berhitung","Tambah dan kurang sampai 20"],["kali","Perkalian","Perkalian 1 sampai 10"],["kata","Susun Kata","Ketuk huruf sesuai urutan"],["umum","Tahu Tidak?","Pengetahuan sehari-hari"]].map(x=>`<div class="kartu"><h3>${x[1]}</h3><p>${x[2]}</p><button class="primer" data-main="${x[0]}">Main</button></div>`).join("")}`}
+else if(g.no>10){m.innerHTML=`<div class="kartu" style="text-align:center"><h2>Selesai!</h2><p class="soal">${g.skor} / 10</p><p>${g.skor>=8?"Hebat sekali!":g.skor>=5?"Bagus, terus berlatih!":"Ayo coba lagi, kamu pasti bisa!"}</p><div class="baris" style="justify-content:center"><button class="primer" data-main="${g.j}">Main lagi</button><button data-keluar>Pilih permainan</button></div></div>`}
+else{const s=g.s;m.innerHTML=`<div class="baris" style="justify-content:space-between;align-items:center"><button data-keluar>← Kembali</button><b>Soal ${g.no}/10 · Benar ${g.skor}</b></div><div class="kartu"><p class="soal">${g.j==="kata"?(g.ketik||"_ ".repeat(s.a.length)):s.t}</p></div><div class="grid">${s.o.map((o,i)=>`<button data-jawab="${i}" ${g.pakai.includes(i)?"disabled style='opacity:.3'":""}>${o}</button>`).join("")}</div>${g.j==="kata"?'<div class="baris"><button data-hapus>Ulangi huruf</button></div>':""}<p id="info" role="status" class="soal" style="font-size:22px"></p>`}
+}
+function soal(){const j=g.j;g.ketik="";g.pakai=[];g.kunci=false;
+if(j==="kata"){const a=g.bank[g.no-1];if(!a)return;let o=acak([...a]);if(o.join("")===a)o.reverse();g.s={a,o}}
+else if(j==="umum"){const u=g.bank[g.no-1];if(!u)return;g.s={t:u[0],a:u[1],o:acak(u.slice(1))}}
+else{let a=n(1,10),b=n(1,10),op="×",r=a*b;if(j==="hitung"){if(Math.random()<.5){op="+";r=a+b}else{if(b>a)[a,b]=[b,a];op="−";r=a-b}}
+const o=new Set([r]);while(o.size<4)o.add(Math.max(0,r+n(-5,5)));g.s={t:`${a} ${op} ${b} = ?`,a:String(r),o:acak([...o]).map(String)}}
+if(j==="umum")g.s.t=`<span style="font-size:24px">${g.s.t}</span>`}
+function nilai(ok){g.kunci=true;if(ok)g.skor++;const cur=g;$("#info").textContent=ok?"Benar!":"Jawabannya: "+g.s.a;setTimeout(()=>{if(g!==cur)return;g.no++;if(g.no<=10)soal();if(tab==="anak")render()},1500)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.unduh){ambil(d.unduh)}
+else if(d.lihat){lihat(b)}
+else if(d.baca){bc={t:+d.baca,i:0};render();scrollTo(0,0)}
+else if("dengar" in d){ucap(B[bc.t][2][bc.i][2])}
+else if(d.geser){const j=bc.i+ +d.geser;if(j<B[bc.t][2].length)bc.i=Math.max(0,j);else bc=bc.t<B.length-1?{t:bc.t+1,i:0}:null;render()}
+else if(d.tab){tab=d.tab;render();scrollTo(0,0)}
+else if(d.masalah){f={q:"",m:d.masalah,k:"",fav:false};tab="strategi";render();scrollTo(0,0)}
+else if(d.fav){fav=fav.includes(d.fav)?fav.filter(x=>x!==d.fav):[...fav,d.fav];try{localStorage.setItem("mg-fav",JSON.stringify(fav))}catch(e){}
+const on=fav.includes(d.fav);b.textContent=on?"★ Tersimpan":"☆ Simpan";b.setAttribute("aria-pressed",on);if(f.fav&&tab==="strategi")daftar()}
+else if("simpan" in d){f.fav=!f.fav;render()}
+else if(d.main){g={j:d.main,no:1,skor:0,bank:acak(d.main==="kata"?K:U)};soal();render();scrollTo(0,0)}
+else if("keluar" in d){g=null;bc=null;render()}
+else if("hapus" in d){if(!g.kunci){g.ketik="";g.pakai=[];render()}}
+else if(d.jawab&&!g.kunci){const i=+d.jawab,s=g.s;
+if(g.j==="kata"){g.ketik+=s.o[i];g.pakai.push(i);render();if(g.ketik.length===s.a.length)nilai(g.ketik===s.a)}
+else{const ok=s.o[i]===s.a;b.classList.add(ok?"benar":"salah");document.querySelectorAll("[data-jawab]")[s.o.indexOf(s.a)].classList.add("benar");nilai(ok)}}
+});
+document.addEventListener("input",e=>{const i=e.target.id;if(["q","m","k"].includes(i)){f[i]=e.target.value;daftar()}});
+render();
+</script>
+</body>
+</html>

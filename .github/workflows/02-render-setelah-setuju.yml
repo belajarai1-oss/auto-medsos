@@ -1,0 +1,62 @@
+name: 02 - Render Video di Cloud (Setelah Disetujui HP)
+
+on:
+  workflow_dispatch:
+    inputs:
+      jenis:
+        description: 'short atau panjang'
+        required: true
+        default: 'short'
+      target:
+        description: 'Nomor video (mis. 2) atau slug episode panjang'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  render-cloud:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Ambil kode proyek
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: '02-mesin-video-pak-arif/package-lock.json'
+
+      - name: Instal dependensi Remotion
+        working-directory: 02-mesin-video-pak-arif
+        run: npm ci
+
+      - name: Pastikan browser headless Remotion siap
+        working-directory: 02-mesin-video-pak-arif
+        run: npx remotion browser ensure
+
+      - name: Render Video & Kirim Pratinjau ke Telegram HP
+        env:
+          CI: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TTS_MODEL: ${{ secrets.GEMINI_TTS_MODEL }}
+          SUARA: ${{ secrets.SUARA || 'Achird' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_JENIS: ${{ github.event.inputs.jenis }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+        run: |
+          node 07-otomasi-cloud/scripts/render-video.mjs --jenis="${INPUT_JENIS}" --target="${INPUT_TARGET}"
+
+      - name: Simpan status hasil render & cache suara WAV
+        run: |
+          git config user.name "Meja Guru Bot"
+          git config user.email "bot@mejaguru.local"
+          git add 07-otomasi-cloud/antrean-jadwal.json 03-episode-dan-naskah/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(otomasi): hasil render & cache audio [skip ci]"
+            git push
+          fi

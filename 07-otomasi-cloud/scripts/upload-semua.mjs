@@ -1,0 +1,214 @@
+// Tahap 3 & 4 Otomasi: Mengunggah video yang sudah disetujui ke 4 platform
+// (YouTube, Facebook, Instagram, TikTok) dengan jadwal 17:00 WIB.
+//
+// Pemakaian:
+//   node 07-otomasi-cloud/scripts/upload-semua.mjs --jenis=short --target=2 --mode=jadwal
+//   node 07-otomasi-cloud/scripts/upload-semua.mjs --jenis=short --target=2 --mode=sekarang
+//   node 07-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-17wib
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
+import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
+import {uploadYouTube} from './upload-youtube.mjs';
+import {uploadFacebook} from './upload-facebook.mjs';
+import {uploadInstagram} from './upload-instagram.mjs';
+import {uploadTikTok} from './upload-tiktok.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const FILE_ANTREAN = path.join(ROOT, '07-otomasi-cloud', 'antrean-jadwal.json');
+
+for (const envFile of [
+  path.join(ROOT, '07-otomasi-cloud', '.env'),
+  path.join(ROOT, '02-mesin-video-pak-arif', '.env'),
+]) {
+  if (fs.existsSync(envFile) && typeof process.loadEnvFile === 'function') {
+    process.loadEnvFile(envFile);
+  }
+}
+
+const args = process.argv.slice(2);
+const ambilArg = (kunci, def = '') => {
+  const pref = `--${kunci}=`;
+  const hit = args.find((a) => a.startsWith(pref));
+  return hit ? hit.slice(pref.length) : def;
+};
+
+const modeCron17 = args.includes('--khusus-tayang-17wib');
+const jenisArg = ambilArg('jenis', '');
+const modeArg = ambilArg('mode', 'jadwal');
+
+const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
+
+async function pastikanFileVideoLokal(kerja) {
+  if (kerja.fileRelatif) {
+    const lokal = path.join(ROOT, kerja.fileRelatif);
+    if (fs.existsSync(lokal)) return lokal;
+  }
+  if (!kerja.videoUrl) {
+    throw new Error('File video lokal tidak ditemukan dan videoUrl kosong.');
+  }
+  const folderTmp = path.join(ROOT, '07-otomasi-cloud', '.tmp');
+  fs.mkdirSync(folderTmp, {recursive: true});
+  const tujuan = path.join(folderTmp, `${kerja.jenis}-${kerja.target}.mp4`);
+  console.log(`⬇️ Mengunduh video dari ${kerja.videoUrl}...`);
+  const headers = {};
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const res = await fetch(kerja.videoUrl, {headers, redirect: 'follow'});
+  if (!res.ok) throw new Error(`Gagal unduh MP4 sementara (${res.status})`);
+  const arr = Buffer.from(await res.arrayBuffer());
+  fs.writeFileSync(tujuan, arr);
+  return tujuan;
+}
+
+async function prosesSatuPekerjaan(jenis, mode) {
+  const kerja = antrean.pekerjaanAktif?.[jenis];
+  if (!kerja) {
+    console.log(`ℹ️ Tidak ada pekerjaan aktif untuk ${jenis}.`);
+    return;
+  }
+
+  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00', kerja.tanggalTargetWIB);
+  const fileVideo = await pastikanFileVideoLokal(kerja);
+  const platforms = kerja.platform || antrean.jadwal[jenis].platform;
+  const hasil = kerja.hasilUpload || {};
+  const belumDiatur = [];
+
+  for (const p of platforms) {
+    // Jika sudah berhasil di tahap sebelumnya, lewati
+    if (hasil[p]?.status === 'BERHASIL') continue;
+
+    // Untuk mode 'jadwal' sebelum jam 17:00 WIB:
+    // YouTube & Facebook mendukung jadwal native; IG & TikTok ditandai antre jam 17:00 WIB!
+    if (mode === 'jadwal' && (p === 'instagram' || p === 'tiktok')) {
+      hasil[p] = {
+        status: 'TERJADWAL_17WIB',
+        pesan: `Akan dipublish otomatis oleh cron cloud tepat pukul ${antrean.jamTayangWIB || '17:00'} WIB (${jadwal.tanggalWIB})`,
+      };
+      continue;
+    }
+
+    try {
+      if (p === 'youtube') {
+        hasil.youtube = await uploadYouTube({
+          fileVideo,
+          judul: kerja.caption?.ytJudul || kerja.judul,
+          deskripsi: kerja.caption?.ytDeskripsi || kerja.judul,
+          mode,
+          jadwalISO: mode === 'jadwal' ? jadwal.isoUTC : null,
+        });
+      } else if (p === 'facebook') {
+        hasil.facebook = await uploadFacebook({
+          fileVideo,
+          judul: kerja.caption?.ytJudul || kerja.judul,
+          deskripsi: kerja.caption?.fb || kerja.caption?.ig || kerja.judul,
+          jenis,
+          mode,
+          unixJadwal: mode === 'jadwal' ? jadwal.unixSeconds : null,
+        });
+      } else if (p === 'instagram') {
+        hasil.instagram = await uploadInstagram({
+          videoUrl: kerja.videoUrl,
+          caption: kerja.caption?.ig || kerja.judul,
+        });
+      } else if (p === 'tiktok') {
+        hasil.tiktok = await uploadTikTok({
+          fileVideo,
+          caption: kerja.caption?.tiktok || kerja.judul,
+        });
+      }
+
+      if (hasil[p]?.status === 'BELUM_DIATUR') belumDiatur.push(p);
+    } catch (err) {
+      hasil[p] = {status: 'GAGAL', pesan: err.message};
+    }
+  }
+
+  kerja.hasilUpload = hasil;
+  const masihAdaAntre17 = Object.values(hasil).some((h) => h?.status === 'TERJADWAL_17WIB');
+  kerja.status = masihAdaAntre17 ? 'TERJADWAL_17WIB' : 'SELESAI';
+  kerja.diperbaruiPada = new Date().toISOString();
+
+  // Majukan nomor antrean bila baru pertama kali diproses upload
+  if (!kerja.antreanSudahDimajukan) {
+    if (jenis === 'short') {
+      const n = Number(kerja.target);
+      if (n >= antrean.jadwal.short.nomorBerikutnya) {
+        antrean.jadwal.short.nomorBerikutnya = n + 1;
+      }
+    } else if (jenis === 'panjang') {
+      antrean.jadwal.panjang.episodeBerikutnyaIndex =
+        (antrean.jadwal.panjang.episodeBerikutnyaIndex || 0) + 1;
+    }
+    kerja.antreanSudahDimajukan = true;
+  }
+
+  if (kerja.status === 'SELESAI') {
+    antrean.riwayat.unshift({
+      jenis: kerja.jenis,
+      target: kerja.target,
+      judul: kerja.judul,
+      selesaiPada: kerja.diperbaruiPada,
+      hasil,
+    });
+    antrean.riwayat = antrean.riwayat.slice(0, 60);
+    antrean.pekerjaanAktif[jenis] = null;
+  }
+
+  fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
+
+  // Kirim laporan rapi ke Telegram HP
+  const ikon = {BERHASIL: '✅', TERJADWAL_17WIB: '🕔', BELUM_DIATUR: '⚙️', GAGAL: '❌'};
+  const barisHasil = platforms.map((p) => {
+    const h = hasil[p] || {status: 'GAGAL', pesan: '-'};
+    const link = h.url ? ` → ${h.url}` : '';
+    return `${ikon[h.status] || '•'} <b>${p.toUpperCase()}</b>: ${escHTML(h.pesan || h.status)}${escHTML(link)}`;
+  });
+
+  const pesanLaporan = [
+    modeCron17
+      ? `🕔 <b>LAPORAN TAYANG 17:00 WIB (${jenis.toUpperCase()})</b>`
+      : `🚀 <b>LAPORAN UPLOAD (${jenis.toUpperCase()})</b>`,
+    `🎬 <b>${escHTML(kerja.judul)}</b>`,
+    '',
+    ...barisHasil,
+  ].join('\n');
+
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    await kirimPesanTelegram(pesanLaporan);
+
+    // Jika ada platform yang token API-nya belum diisi, kirim paket caption siap salin ke HP!
+    if (belumDiatur.length > 0) {
+      const pesanManual = [
+        `📋 <b>PAKET SIAP SALIN (untuk platform yang API-nya belum dihubungkan: ${belumDiatur.join(', ')})</b>`,
+        kerja.videoUrl ? `⬇️ Video MP4: ${escHTML(kerja.videoUrl)}` : '',
+        '',
+        `<b>Caption IG / FB:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>`,
+        '',
+        `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`,
+      ]
+        .filter(Boolean)
+        .join('\n');
+      await kirimPesanTelegram(pesanManual);
+    }
+  }
+  console.log(pesanLaporan.replace(/<[^>]+>/g, ''));
+}
+
+// ---------- Eksekusi utama ----------
+if (modeCron17) {
+  const wib = sekarangWIB();
+  console.log(`🕔 Cron 17:00 WIB aktif (${wib.tanggalISO})`);
+  for (const jenis of ['short', 'panjang']) {
+    const kerja = antrean.pekerjaanAktif?.[jenis];
+    if (kerja && kerja.status === 'TERJADWAL_17WIB' && kerja.tanggalTargetWIB <= wib.tanggalISO) {
+      await prosesSatuPekerjaan(jenis, 'sekarang');
+    }
+  }
+} else {
+  if (!jenisArg) {
+    console.error('⛔ Sertakan --jenis=short atau --jenis=panjang (atau --khusus-tayang-17wib).');
+    process.exit(1);
+  }
+  await prosesSatuPekerjaan(jenisArg, modeArg);
+}

@@ -1,0 +1,30 @@
+# Node & build
+node_modules/
+02-mesin-video-pak-arif/node_modules/
+02-mesin-video-pak-arif/out/
+07-otomasi-cloud/bot-telegram-worker/node_modules/
+07-otomasi-cloud/bot-telegram-worker/.wrangler/
+
+# Rahasia lokal (JANGAN pernah di-push ke GitHub)
+.env
+*.env
+02-mesin-video-pak-arif/.env
+07-otomasi-cloud/.env
+07-otomasi-cloud/bot-telegram-worker/.dev.vars
+
+# File video hasil render lokal (besar; di cloud disimpan di GitHub Release sementara)
+*.mp4
+*.mov
+*.zip
+
+# Folder pribadi / produk berbayar (tidak ikut ke repo GitHub publik)
+05-produk-digital/
+06-dokumen-dan-skill-claude/
+03-episode-dan-naskah/paket-bulan-1/_ARSIP-LAMA/
+03-episode-dan-naskah/rekaman-suara/
+03-episode-dan-naskah/youtube-kurikulum-MI/
+07-otomasi-cloud/.tmp/
+
+# Sampah OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,28 @@
+{
+  "akun": "mejaguru.id",
+  "style": "style-mejaguru",
+  "warna": {
+    "hijauPapan": "#1F4E45",
+    "hijauMuda": "#2F6B5F",
+    "kremKertas": "#FBF5E9",
+    "kuningPensil": "#F2B33D",
+    "coklatMeja": "#8A5A3B",
+    "merahKoreksi": "#E2574C",
+    "tinta": "#2B2B2B"
+  },
+  "font": { "judul": "Fredoka", "isi": "Nunito" },
+  "ukuran": { "w": 1080, "h": 1920, "fps": 30 },
+  "durasi": { "target": 45, "min": 40, "max": 55 },
+  "label": "MEJA GURU · Ep {n}",
+  "tokoh": {
+    "host": "Pak Arif",
+    "mentor": "Bu Laras",
+    "pendukung": ["Pak Hadi", "Dimas", "Nara", "Bima", "Sasa", "Kepala sekolah", "Ibu Dimas"]
+  },
+  "suara": {
+    "Pak Arif": "pria, tenang, hangat (juga narator)",
+    "Bu Laras": "wanita, hangat, sabar"
+  },
+  "ajakan_per_konten": 1,
+  "tagar_tetap": ["#mejaguru", "#gurusd", "#gurubaru", "#tipsmengajar"]
+}
