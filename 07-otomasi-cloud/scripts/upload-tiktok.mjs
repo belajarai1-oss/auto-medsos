@@ -17,16 +17,29 @@ async function ambilTokenTikTok() {
       body,
     });
     const data = await res.json().catch(() => ({}));
-    if (res.ok && data.access_token) return data.access_token;
+    if (res.ok && data.access_token) {
+      const rotasi = Boolean(data.refresh_token && data.refresh_token !== process.env.TIKTOK_REFRESH_TOKEN);
+      if (rotasi) {
+        console.warn('⚠️ TikTok mengembalikan refresh_token baru (rotasi token). Jika upload berikutnya gagal, jalankan ulang dapatkan-token-tiktok.mjs.');
+      }
+      return {accessToken: data.access_token, rotasi};
+    }
+    if (!process.env.TIKTOK_ACCESS_TOKEN) {
+      throw new Error(`TikTok refresh token gagal: ${data.error_description || data.error || res.status}`);
+    }
   }
-  return process.env.TIKTOK_ACCESS_TOKEN || null;
+  if (process.env.TIKTOK_ACCESS_TOKEN) {
+    return {accessToken: process.env.TIKTOK_ACCESS_TOKEN, rotasi: false};
+  }
+  return null;
 }
 
 export async function uploadTikTok({fileVideo, caption}) {
-  const accessToken = await ambilTokenTikTok();
-  if (!accessToken) {
+  const tokenInfo = await ambilTokenTikTok();
+  if (!tokenInfo?.accessToken) {
     return {status: 'BELUM_DIATUR', pesan: 'Secret TIKTOK_ACCESS_TOKEN / REFRESH_TOKEN belum diisi.'};
   }
+  const accessToken = tokenInfo.accessToken;
 
   const videoBuf = fs.readFileSync(fileVideo);
   const ukuran = videoBuf.length;
@@ -93,12 +106,17 @@ export async function uploadTikTok({fileVideo, caption}) {
     throw new Error(`TikTok upload MP4 gagal (${putRes.status}): ${errText.slice(0, 250)}`);
   }
 
+  const catatanRotasi = tokenInfo.rotasi
+    ? ' (Catatan: TikTok merotasi refresh_token; jika upload berikutnya gagal, jalankan ulang dapatkan-token-tiktok.mjs)'
+    : '';
+
   return {
     status: 'BERHASIL',
     id: publishId,
     url: 'https://www.tiktok.com/',
-    pesan: modeDirect
-      ? 'TikTok langsung tayang publik'
-      : 'Terkirim ke Inbox/Draft TikTok di HP (tinggal tap Post)',
+    pesan:
+      (modeDirect
+        ? 'TikTok langsung tayang publik'
+        : 'Terkirim ke Inbox/Draft TikTok di HP (tinggal tap Post)') + catatanRotasi,
   };
 }

@@ -1,7 +1,7 @@
-// Upload resmi ke Instagram Reels lewat Instagram Graph API v21.0 (100% gratis).
+// Upload resmi ke Instagram Reels lewat Instagram Graph API v24.0 (100% gratis).
 // Membutuhkan akun IG Profesional yang terhubung ke Facebook Page + URL MP4 publik
 // (disediakan otomatis oleh GitHub Release di render-video.mjs).
-const GRAPH_VER = 'v21.0';
+const GRAPH_VER = 'v24.0';
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function uploadInstagram({videoUrl, coverUrl = null, caption}) {

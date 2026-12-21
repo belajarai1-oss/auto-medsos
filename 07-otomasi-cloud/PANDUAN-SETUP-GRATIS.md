@@ -90,17 +90,32 @@ Kamu **tidak wajib** mengisi keempatnya sekaligus. Platform yang belum diisi tid
 
 ### 2. Facebook Page & Instagram Reels (Meta Graph API — Gratis)
 1. Pastikan akun **Instagram Profesional (Business/Creator)** sudah terhubung ke **Facebook Page** Meja Guru.
-2. Buka [developers.facebook.com](https://developers.facebook.com) → buat App (Business) → gunakan **Graph API Explorer** untuk mendapatkan **Long-Lived Page Access Token** dengan izin: `pages_manage_posts`, `pages_read_engagement`, `instagram_basic`, `instagram_content_publish`.
-3. Masukkan 3 nilai ke **GitHub Secrets**:
+2. Buka [developers.facebook.com](https://developers.facebook.com) → buat App (Business) → tambahkan **Facebook Login for Business** / **Facebook Login** → di *Valid OAuth Redirect URIs* masukkan:
+   ```
+   https://mejaguru-bot-persetujuan.belajarai124.workers.dev/oauth/callback
+   ```
+3. Jalankan sekali di laptop (skrip akan meminta `META_APP_ID` & `META_APP_SECRET`, membuka browser Login → Allow, lalu otomatis menghasilkan Never-Expiring Page Token + ID FB & IG):
+   ```powershell
+   node 07-otomasi-cloud/scripts/dapatkan-token-meta.mjs
+   ```
+4. Masukkan 3 nilai hasil skrip ke **GitHub Secrets**:
    - `META_PAGE_ACCESS_TOKEN`
    - `FACEBOOK_PAGE_ID`
    - `INSTAGRAM_ACCOUNT_ID`
    *(Facebook langsung dijadwalkan 17:00 WIB saat kamu klik setuju; Instagram otomatis dipublish oleh cron cloud tepat jam 17:00 WIB!)*
 
 ### 3. TikTok (TikTok Content Posting API — Gratis)
-1. Buka [developers.tiktok.com](https://developers.tiktok.com) → buat App → aktifkan **Content Posting API**.
-2. Dapatkan token OAuth (`TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`) dan simpan ke **GitHub Secrets**.
-3. Mode bawaan adalah `TIKTOK_PUBLISH_MODE=INBOX`: video masuk ke **Inbox/Draft aplikasi TikTok di HP kamu tepat jam 17:00 WIB** (langsung jalan gratis tanpa harus menunggu audit app). Setelah app lolos audit TikTok, ubah secret `TIKTOK_PUBLISH_MODE` menjadi `DIRECT` agar langsung tayang publik otomatis.
+1. Buka [developers.tiktok.com](https://developers.tiktok.com) → buat App (Sandbox) → aktifkan **Login Kit** & **Content Posting API** → tambahkan akun TikTok Meja Guru di **Target Users**.
+2. Di pengaturan App / Login Kit (Web), masukkan URL HTTPS berikut (sudah aktif di Cloudflare Worker):
+   - **Redirect URI:** `https://mejaguru-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
+   - **Terms of Service URL:** `https://mejaguru-bot-persetujuan.belajarai124.workers.dev/terms`
+   - **Privacy Policy URL:** `https://mejaguru-bot-persetujuan.belajarai124.workers.dev/privacy`
+3. Jalankan sekali di laptop (skrip akan meminta `TIKTOK_CLIENT_KEY` & `TIKTOK_CLIENT_SECRET`, membuka browser Login → Authorize, lalu mencetak 4 secret siap salin):
+   ```powershell
+   node 07-otomasi-cloud/scripts/dapatkan-token-tiktok.mjs
+   ```
+4. Masukkan 4 nilai ke **GitHub Secrets**: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`, `TIKTOK_REFRESH_TOKEN`, `TIKTOK_PUBLISH_MODE` (`INBOX`).
+   Mode `INBOX` membuat video masuk ke **Inbox/Draft aplikasi TikTok di HP kamu tepat jam 17:00 WIB** (langsung jalan gratis tanpa harus menunggu audit app). Setelah app lolos audit TikTok, ubah `TIKTOK_PUBLISH_MODE` menjadi `DIRECT` (dan jalankan skrip ulang dengan `--direct`).
 
 ---
 

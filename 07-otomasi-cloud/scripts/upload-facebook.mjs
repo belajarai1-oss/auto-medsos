@@ -1,9 +1,9 @@
 // Upload resmi ke Facebook Page (Reels untuk Short & Video untuk Video Panjang)
-// lewat Meta Graph API v21.0 (100% gratis). Mendukung jadwal tayang jam 17:00 WIB.
+// lewat Meta Graph API v24.0 (100% gratis). Mendukung jadwal tayang jam 17:00 WIB.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const GRAPH_VER = 'v21.0';
+const GRAPH_VER = 'v24.0';
 
 export async function uploadFacebook({fileVideo, judul, deskripsi, jenis = 'short', mode = 'jadwal', unixJadwal = null}) {
   const token = process.env.META_PAGE_ACCESS_TOKEN;

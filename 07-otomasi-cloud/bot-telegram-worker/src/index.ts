@@ -104,6 +104,137 @@ const MENU_UTAMA = [
   [{text: '📊 Cek Status Antrean', callback_data: 'status:all:now'}],
 ];
 
+function escHtml(teks: string): string {
+  return teks
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function halamanInfoLegal(judul: string, isiHtml: string): Response {
+  const html = `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${escHtml(judul)} — Meja Guru</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    h1 { color: #111827; margin-bottom: 8px; }
+    .meta { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <h1>${escHtml(judul)}</h1>
+  <div class="meta">Aplikasi Otomasi Publikasi Konten Internal · Meja Guru</div>
+  ${isiHtml}
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: {'Content-Type': 'text/html; charset=utf-8'},
+  });
+}
+
+function tanganiOAuthCallback(url: URL): Response {
+  const code = url.searchParams.get('code') || '';
+  const state = url.searchParams.get('state') || '';
+  const error = url.searchParams.get('error') || '';
+  const errorDesc = url.searchParams.get('error_description') || url.searchParams.get('error_reason') || '';
+
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Referrer-Policy': 'no-referrer',
+  };
+
+  if (!code && !error) {
+    return new Response(
+      `<!doctype html><html lang="id"><head><meta charset="utf-8"><title>OAuth Callback — Meja Guru</title></head><body style="font-family:system-ui,sans-serif;max-width:600px;margin:48px auto;padding:0 20px"><h2>Meja Guru OAuth Callback</h2><p>Endpoint callback HTTPS aktif dan siap digunakan oleh skrip token lokal Meta &amp; TikTok.</p></body></html>`,
+      {status: 200, headers},
+    );
+  }
+
+  let portLokal: number | null = null;
+  let namaPlatform = 'Platform';
+  if (state.startsWith('meta_')) {
+    portLokal = 53683;
+    namaPlatform = 'Meta (Facebook Page & Instagram Reels)';
+  } else if (state.startsWith('tiktok_')) {
+    portLokal = 53684;
+    namaPlatform = 'TikTok';
+  }
+
+  const localUrl = portLokal ? `http://localhost:${portLokal}/callback?${url.searchParams.toString()}` : '';
+  const fullCallbackUrl = url.toString();
+  const safeLocalJson = JSON.stringify(localUrl).replace(/</g, '\\u003c');
+
+  if (error) {
+    const htmlError = `<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OAuth Dibatalkan — Meja Guru</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#1f2937">
+  <h2>❌ Persetujuan ${escHtml(namaPlatform)} Gagal / Dibatalkan</h2>
+  <p><b>Error:</b> <code>${escHtml(error)}</code></p>
+  ${errorDesc ? `<p><b>Detail:</b> ${escHtml(errorDesc)}</p>` : ''}
+  <p>Silakan kembali ke terminal di laptop dan ulangi skripnya.</p>
+</body>
+</html>`;
+    return new Response(htmlError, {status: 200, headers});
+  }
+
+  const htmlOk = `<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Izin OAuth Diterima — Meja Guru</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    .card { border: 1px solid #d1d5db; border-radius: 12px; padding: 24px; background: #f9fafb; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #2563eb; color: #fff; text-decoration: none; border: none; cursor: pointer; font-size: 14px; font-weight: 600; }
+    .btn-sec { background: #374151; margin-left: 8px; }
+    textarea { width: 100%; height: 92px; margin-top: 12px; font-family: ui-monospace, monospace; font-size: 12px; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db; box-sizing: border-box; }
+    .hint { color: #4b5563; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Izin ${escHtml(namaPlatform)} Diterima!</h2>
+    ${
+      localUrl
+        ? `<p>Sedang meneruskan otomatis ke skrip lokal di laptop (<code>localhost:${portLokal}</code>)...</p>
+           <p><a class="btn" href="${escHtml(localUrl)}">Kirim ke Skrip Laptop</a> <button class="btn btn-sec" type="button" onclick="salin()">Salin URL Callback</button></p>`
+        : `<p>Salin URL di bawah lalu tempel ke terminal laptop untuk menyelesaikan pengambilan token.</p>
+           <p><button class="btn" type="button" onclick="salin()">Salin URL Callback</button></p>`
+    }
+    <p class="hint">Jika halaman tidak berpindah otomatis (atau kamu klik Allow dari HP), salin seluruh isi kotak di bawah lalu tempel langsung ke terminal laptop:</p>
+    <textarea id="cb" readonly>${escHtml(fullCallbackUrl)}</textarea>
+    <p id="status" class="hint"></p>
+  </div>
+  <script>
+    function salin() {
+      var el = document.getElementById('cb');
+      el.select();
+      navigator.clipboard?.writeText(el.value).then(function() {
+        document.getElementById('status').textContent = '✅ URL callback tersalin! Tempel ke terminal lalu tekan Enter.';
+      }).catch(function() {
+        document.execCommand('copy');
+        document.getElementById('status').textContent = '✅ URL callback tersalin!';
+      });
+    }
+    var target = ${safeLocalJson};
+    if (target) {
+      setTimeout(function() { window.location.replace(target); }, 350);
+    }
+  </script>
+</body>
+</html>`;
+  return new Response(htmlOk, {status: 200, headers});
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -111,6 +242,30 @@ export default {
     // Healthcheck
     if (request.method === 'GET' && url.pathname === '/') {
       return new Response('Meja Guru Bot Persetujuan aktif 24/7.');
+    }
+
+    // Jembatan OAuth Callback HTTPS untuk Meta (FB/IG) & TikTok (meneruskan code ke skrip lokal)
+    if (request.method === 'GET' && (url.pathname === '/oauth/callback' || url.pathname === '/oauth/callback/')) {
+      return tanganiOAuthCallback(url);
+    }
+
+    // Halaman Privacy Policy & Terms of Service (dibutuhkan oleh portal Meta & TikTok Developer)
+    if (request.method === 'GET' && (url.pathname === '/privacy' || url.pathname === '/privacy/')) {
+      return halamanInfoLegal(
+        'Kebijakan Privasi (Privacy Policy)',
+        `<p>Aplikasi otomasi <b>Meja Guru</b> adalah alat internal milik pengelola kanal edukasi Meja Guru yang digunakan semata-mata untuk menjadwalkan dan mempublikasikan konten video resmi ke akun YouTube, Facebook Page, Instagram, dan TikTok milik sendiri.</p>
+         <p>Aplikasi ini tidak mengumpulkan, menyimpan, menjual, atau membagikan data pribadi pengguna publik pihak ketiga. Token akses OAuth hanya digunakan untuk publikasi konten oleh pemilik akun dan dapat dicabut kapan saja melalui pengaturan akun Meta/TikTok.</p>
+         <p>Kontak pengelola: <b>belajarai124@gmail.com</b>.</p>`,
+      );
+    }
+
+    if (request.method === 'GET' && (url.pathname === '/terms' || url.pathname === '/terms/')) {
+      return halamanInfoLegal(
+        'Ketentuan Layanan (Terms of Service)',
+        `<p>Aplikasi otomasi <b>Meja Guru</b> digunakan secara eksklusif oleh pemilik kanal Meja Guru untuk membantu proses penjadwalan dan publikasi konten edukasi orisinal ke kanal resmi Meja Guru.</p>
+         <p>Penggunaan API mematuhi kebijakan resmi masing-masing platform (YouTube, Meta/Facebook/Instagram, dan TikTok). Tidak ada layanan komersial pihak ketiga yang disediakan melalui aplikasi ini.</p>
+         <p>Kontak pengelola: <b>belajarai124@gmail.com</b>.</p>`,
+      );
     }
 
     // Sekali klik di browser untuk mendaftarkan webhook Telegram ke Worker ini
