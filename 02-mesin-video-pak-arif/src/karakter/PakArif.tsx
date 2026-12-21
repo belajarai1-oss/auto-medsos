@@ -442,15 +442,17 @@ const POSE = {
  * sisi -1 = tangan kanan Pak Arif (kiri layar saat menghadap kamera).
  * Lengan punya siku: lengan atas → siku → lengan bawah → tangan.
  */
-const Lengan: React.FC<{sisi: 1 | -1; pose: PoseTanganKanan; pegangPensil: boolean}> = ({
+const Lengan: React.FC<{sisi: 1 | -1; pose: PoseTanganKanan; pegangPensil: boolean; gerak?: number}> = ({
   sisi,
   pose,
   pegangPensil,
+  gerak = 0,
 }) => {
   const p = POSE[pose];
+  const ayun = pegangPensil ? gerak : -gerak * 0.35;
   return (
     <group position={[sisi * 0.35, 1.33, 0]} rotation={[0, -sisi * p.bahuY, 0]}>
-      <group rotation={[p.bahuX, 0, sisi * p.bahuZ]}>
+      <group rotation={[p.bahuX + ayun * 0.6, 0, sisi * (p.bahuZ + ayun * 0.35)]}>
         {/* lengan atas, kemeja teal */}
         <mesh position={[0, -0.13, 0]}>
           <cylinderGeometry args={[0.1, 0.09, 0.27, 6]} />
@@ -494,7 +496,7 @@ const Lengan: React.FC<{sisi: 1 | -1; pose: PoseTanganKanan; pegangPensil: boole
   );
 };
 
-const Badan: React.FC<{napas: number; tanganKanan: PoseTanganKanan}> = ({napas, tanganKanan}) => (
+const Badan: React.FC<{napas: number; tanganKanan: PoseTanganKanan; gerakTangan: number}> = ({napas, tanganKanan, gerakTangan}) => (
   <group>
     {/* sepatu hitam: badan sepatu + ujung membulat + sol */}
     {([-1, 1] as const).map((s) => (
@@ -569,8 +571,8 @@ const Badan: React.FC<{napas: number; tanganKanan: PoseTanganKanan}> = ({napas, 
       <cylinderGeometry args={[0.1, 0.11, 0.16, 6]} />
       <Bahan warna={W.kulitGelap} />
     </mesh>
-    <Lengan sisi={-1} pose={tanganKanan} pegangPensil />
-    <Lengan sisi={1} pose="turun" pegangPensil={false} />
+    <Lengan sisi={-1} pose={tanganKanan} pegangPensil gerak={gerakTangan} />
+    <Lengan sisi={1} pose="turun" pegangPensil={false} gerak={gerakTangan} />
   </group>
 );
 
@@ -588,8 +590,12 @@ export const PakArif: React.FC<PakArifProps> = ({
   const t = idle ? frame / fps : 0;
   const tEkspresi = frame / fps;
 
-  const napas = Math.sin(t * 2.2) * 0.012;
-  const angguk = Math.sin(t * 2.2 - 0.6) * 0.012;
+  const sedangBicara = bicara > 0.08 ? 1 : 0;
+  const napas = Math.sin(t * 2.4) * 0.015;
+  const angguk = Math.sin(t * 2.6 - 0.5) * (0.025 + sedangBicara * 0.035);
+  const tengok = Math.sin(t * 1.4) * (0.055 + sedangBicara * 0.045);
+  const miringKepala = Math.sin(t * 1.9 + 0.8) * (0.028 + sedangBicara * 0.025);
+  const gerakTangan = Math.sin(t * (sedangBicara ? 4.2 : 2.1)) * (0.06 + sedangBicara * 0.12);
   const denyut = (Math.sin(t * 1.6) + 1) / 2;
 
   return (
@@ -600,8 +606,8 @@ export const PakArif: React.FC<PakArifProps> = ({
           <meshBasicMaterial color="#000000" transparent opacity={0.13} />
         </mesh>
       )}
-      <Badan napas={napas} tanganKanan={tanganKanan} />
-      <group position={[0, 1.98 + napas * 0.8, 0]} rotation={[angguk, 0, 0]}>
+      <Badan napas={napas} tanganKanan={tanganKanan} gerakTangan={gerakTangan} />
+      <group position={[0, 1.98 + napas * 0.8, 0]} rotation={[angguk, tengok, miringKepala]}>
         <Kepala denyut={denyut} ekspresi={ekspresi} t={tEkspresi} frame={frame} bicara={bicara} />
       </group>
     </group>

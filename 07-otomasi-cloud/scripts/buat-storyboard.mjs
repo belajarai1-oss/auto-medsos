@@ -100,13 +100,15 @@ async function generateShortBaru(nomor, catatanRevisi = '') {
   const prompt = `Kamu penulis naskah akun Meja Guru (@dari.mejaguru). Ikuti pegangan karakter berikut:
 ${aturan.slice(0, 3500)}
 
-Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target 45-55 detik) untuk guru SD/MI.
+Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target WAJIB 48-55 detik) untuk guru SD/MI.
 ${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
 
 Aturan ketat:
-- Sapaan di detik 5-9 WAJIB: "Hai, aku Pak Arif. Guru baru yang belajar..."
-- Naskah suara 105-130 kata (supaya durasi suara minimal 45 detik, maksimal 55 detik), bahasa lisan akrab ("aku"), kalimat pendek, ada contoh dialog murid/situasi kelas yang hidup.
-- Hanya gunakan kode gambar ini: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, atau "kotak teks".
+- JANGAN PERNAH sebut nama "Pak Arif" di mana pun! Host tidak punya nama pribadi.
+- Sapaan di detik 5-10 WAJIB: "Halo, aku guru baru yang belajar..." (sesuai topik).
+- Naskah suara WAJIB 115-135 kata (agar durasi minimal 45-55 detik dengan suara Achird), bahasa lisan akrab ("aku"), kalimat pendek, bercerita ("Awalnya... Terus... Ternyata...").
+- Buat 6-7 adegan dengan kamera variatif agar tidak monoton! Hanya gunakan kode gambar ini: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", atau "kotak teks".
+- Teks layar WAJIB singkat (maks 5-7 kata, 1 baris bersih). Sertakan juga "papanTulis" (teks kapur singkat untuk papan tulis 3D, pisahkan baris dengan " / ").
 - Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid.
 
 Balas HANYA dalam JSON valid dengan skema:
@@ -115,13 +117,15 @@ Balas HANYA dalam JSON valid dengan skema:
   "judulRingkas": "Judul Topik",
   "ctaJenis": "komen",
   "adegan": [
-    {"dari": 0, "sampai": 5, "gambar": "[B] bima", "teks": "**HOOK SINGKAT**"},
-    {"dari": 5, "sampai": 10, "gambar": "[A] arif_netral", "teks": "Hai, aku Pak Arif 👓"},
-    {"dari": 10, "sampai": 22, "gambar": "[C] kelas-dari-mata-guru", "teks": "Isi adegan 3"},
-    {"dari": 22, "sampai": 36, "gambar": "[A] arif_ide", "teks": "Isi adegan 4"},
-    {"dari": 36, "sampai": 48, "gambar": "[A] arif_senang", "teks": "**CTA AKHIR**"}
+    {"dari": 0, "sampai": 6, "gambar": "[B] bima", "teks": "**HOOK SINGKAT**", "papanTulis": "JUDUL / **POIN UTAMA**"},
+    {"dari": 6, "sampai": 12, "gambar": "[A] arif_netral", "teks": "Halo, aku **guru baru** 👓", "papanTulis": "KELAS 3B / **TOPIK**"},
+    {"dari": 12, "sampai": 21, "gambar": "[C] kelas-dari-mata-guru", "teks": "Cerita awal di kelas", "papanTulis": "AWALNYA / **LANCAR ✓**"},
+    {"dari": 21, "sampai": 30, "gambar": "papan tulis [A] arif_bingung", "teks": "Masalah yang muncul", "papanTulis": "MASALAH / **KENAPA?!**"},
+    {"dari": 30, "sampai": 38, "gambar": "[B] sasa", "teks": "Reaksi murid di kelas", "papanTulis": "KELAS HENING / **...**"},
+    {"dari": 38, "sampai": 44, "gambar": "[A] arif_ide", "teks": "Poin kunci / refleksi", "papanTulis": "KUNCI / **PRAKTIK**"},
+    {"dari": 44, "sampai": 50, "gambar": "[A] arif_senang", "teks": "**CTA AKHIR 👇**", "papanTulis": "MEJA GURU / **KOMEN 👇**"}
   ],
-  "naskahSuara": "Teks lengkap yang dibacakan suara Achird...",
+  "naskahSuara": "Teks lengkap 115-135 kata yang dibacakan suara Achird...",
   "captionIG": "Caption lengkap untuk IG & Facebook beserta tagar",
   "captionTikTok": "Caption pendek TikTok beserta tagar",
   "ytJudul": "Judul YouTube Shorts maks 90 karakter #shorts",
@@ -137,11 +141,11 @@ Balas HANYA dalam JSON valid dengan skema:
     `# OTOMATIS · Seri "${hasil.seri || 'Catatan Kelas 3B'}"`,
     '',
     `## Video ${nomor} · ${wib.hariKode}, ${wib.tanggalISO} · ${hasil.judulRingkas} · CTA ${hasil.ctaJenis || 'komen'}`,
-    'Durasi target: 33 detik',
+    'Durasi target: 50 detik',
     '',
-    '| Detik | Gambar | Teks layar |',
-    '|---|---|---|',
-    ...(hasil.adegan || []).map((a) => `| ${a.dari}-${a.sampai} | ${a.gambar} | ${a.teks} |`),
+    '| Detik | Gambar | Teks layar | Papan tulis |',
+    '|---|---|---|---|',
+    ...(hasil.adegan || []).map((a) => `| ${a.dari}-${a.sampai} | ${a.gambar} | ${a.teks} | ${a.papanTulis || ''} |`),
     '',
     '**Naskah suara (dibuat otomatis AI):**',
     hasil.naskahSuara,
@@ -205,9 +209,15 @@ ${aturan.slice(0, 2800)}
 Daftar ide episode yang tersedia:
 ${daftarIde}
 
-Tugas: Buat 1 storyboard video YouTube panjang (gaya 2D penuh seperti "5 Salah Paham Kurikulum MI") dalam format adegan.json yang langsung bisa dirender mesin Remotion.
-Buat 8-10 segmen yang utuh (Pembukaan, Masalah di Kelas 3B, Penjelasan Praktis 3 Poin, Contoh Penerapan, Penutup + CTA) agar durasi pas (~3-5 menit, ramah kuota Gemini TTS gratis 10 permintaan/hari!).
+Tugas: Buat 1 storyboard video YouTube panjang 16:9 bergaya campuran 3D Kelas 3B + 2D Infografis & Simulasi Benda dalam format adegan.json.
+Buat 8-10 segmen yang utuh (durasi ~3-5 menit, ramah kuota Gemini TTS gratis 10 permintaan/hari!).
 ${catatanRevisi ? `Catatan revisi pemilik: ${catatanRevisi}` : `Pilih ide episode ke-${nomorUrut} yang belum dibahas.`}
+
+Aturan WAJIB:
+- JANGAN PERNAH sebut nama "Pak Arif"! Gunakan sapaan "Halo, aku guru baru yang belajar...".
+- Segmen 1 (Hook) dan Segmen terakhir (Penutup) gunakan "jenis": "3d" dengan "fokus" ("arif" / "kelas" / "arifDekat"), "ekspresiArif", dan "papanTulis" (array 2 baris tulisan kapur).
+- Segmen tengah gunakan "jenis": "2d" dengan variasi layout: "alur" (diagram 4 kotak panah), "kolom" (3 kartu berjajar), "banding" (perbandingan 2 kolom ❌ vs ✅), dan "simulasi" (benda konkret: "map-kurikulum" | "kartu-kilat" | "jam-kelas" | "buku-modul" | "kalender-jarak").
+- PENTING: Karakter utama ("host": "netral"|"ide"|"senang") TIDAK BOLEH tampil di semua segmen! Tampilkan "host" hanya di 2-3 segmen (mis. intro & perbandingan); di segmen simulasi benda & diagram fokus tampilkan visual benda/diagramnya saja tanpa "host".
 
 Balas HANYA JSON valid:
 {
@@ -217,18 +227,34 @@ Balas HANYA JSON valid:
   "segmen": [
     {
       "babak": "Babak 1/4 · Masalah di Kelas",
-      "jenis": "2d",
-      "ikon": "🏫",
-      "label": "LABEL BESAR",
-      "ucapan": {"siapa": "Pak Arif", "teks": "Kutipan singkat di layar", "ikon": "👓"},
-      "teks": "Narasi lengkap 35-55 kata yang akan dibacakan suara Achird."
+      "jenis": "3d",
+      "fokus": [{"jenis": "arif"}, {"jenis": "kelas"}],
+      "ekspresiArif": "bingung",
+      "papanTulis": ["MASALAH KELAS", "**MULAI DARI MANA?**"],
+      "teks": "Narasi hook 40-55 kata..."
     },
     {
-      "babak": "Babak 2/4 · Langkah Praktis",
+      "babak": "Babak 1/4 · Intro",
       "jenis": "2d",
-      "judul": "Judul Kartu",
-      "baris": [{"teks": "Poin **pertama** yang disorot"}, {"teks": "Poin **kedua**"}],
-      "teks": "Narasi lengkap 40-60 kata yang menjelaskan poin tersebut."
+      "label": "Halo, aku guru baru 👓",
+      "host": "netral",
+      "posisiHost": "kiri",
+      "baris": [{"teks": "Wali **Kelas 3B**"}, {"teks": "Topik hari ini: **...**"}],
+      "teks": "Halo, aku guru baru yang belajar..."
+    },
+    {
+      "babak": "Babak 2/4 · Diagram Alur",
+      "jenis": "2d",
+      "judul": "Langkah **Utama**",
+      "alur": [{"nomor": "1", "judul": "Langkah 1", "sub": "Penjelasan"}, {"nomor": "2", "judul": "Langkah 2", "sub": "Penjelasan"}, {"nomor": "3", "judul": "Langkah 3", "sub": "Penjelasan"}],
+      "teks": "Narasi menjelaskan alur..."
+    },
+    {
+      "babak": "Babak 3/4 · Simulasi Kelas",
+      "jenis": "2d",
+      "judul": "Simulasi **Praktik di Kelas**",
+      "simulasi": {"benda": "jam-kelas", "label": ["5 mnt|Pembuka", "20 mnt|Inti", "10 mnt|Refleksi"], "catatan": "Cukup 1 aktivitas fokus!"},
+      "teks": "Narasi simulasi konkret..."
     }
   ]
 }`;

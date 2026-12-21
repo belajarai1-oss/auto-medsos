@@ -1,209 +1,114 @@
 {
   "judul": "Dari Kurikulum ke Jam Pelajaran Pertama",
-  "catatan": "Babak 1-2 dari naskah-draf-1.md. Gaya: sama dengan video \"5 Salah Paham Kurikulum MI\" (2D penuh).",
+  "catatan": "Versi upgrade hybrid 3D Kelas 3B + 2D infografis & simulasi benda konkret (tanpa nama Pak Arif).",
   "segmen": [
     {
       "babak": "Babak 1/5 · Masalah di Kelas",
-      "teks": "Hari pertama jadi wali kelas, Pak Hadi menaruh map setebal bantal di mejaku. \"Ini kurikulumnya, Pak. Senin mulai ngajar.\"",
-      "jenis": "2d",
-      "ikon": "🗂️",
-      "label": "SENIN MULAI NGAJAR!",
-      "ucapan": {
-        "siapa": "Pak Hadi",
-        "teks": "\"Ini kurikulumnya, Pak.\"",
-        "ikon": "👴"
-      }
+      "jenis": "3d",
+      "fokus": [{"jenis": "arif"}, {"jenis": "kelas"}],
+      "ekspresiArif": "bingung",
+      "aturMurid": {"dimas": {"pose": "berdiri", "ekspresi": "semangat"}},
+      "papanTulis": ["HARI PERTAMA NGAJAR", "**MULAI DARI MANA?!**"],
+      "teks": "Hari pertama jadi wali kelas, Pak Hadi menaruh map kurikulum setebal bantal di mejaku. Katanya, Senin mulai mengajar. Padahal dua puluh murid sudah menunggu di kelas, dan aku masih bingung harus mulai dari mana."
     },
     {
-      "babak": "Babak 1/5 · Masalah di Kelas",
-      "teks": "Hai, aku Pak Arif. Guru baru yang belajar memahami kebijakan sampai ke cara mengajarnya di kelas.",
+      "babak": "Babak 1/5 · Intro",
       "jenis": "2d",
-      "judul": "Hai, aku Pak Arif 👓",
+      "label": "Halo, aku guru baru 👓",
+      "host": "netral",
+      "posisiHost": "kiri",
       "baris": [
-        {
-          "teks": "Guru baru, wali **Kelas 3B**"
-        },
-        {
-          "teks": "Belajar dari **kebijakan** sampai **kelas**"
-        }
-      ]
-    },
-    {
-      "babak": "Babak 1/5 · Masalah di Kelas",
-      "jenis": "2d",
-      "judul": "Isi map dari Pak Hadi",
-      "baris": [
-        {
-          "teks": "**CP** ?"
-        },
-        {
-          "teks": "**TP** ?"
-        },
-        {
-          "teks": "**ATP** ?"
-        },
-        {
-          "teks": "**Modul ajar** ?"
-        }
+        {"teks": "Wali **Kelas 3B** (20 murid)"},
+        {"teks": "Belajar dari **dokumen kebijakan** sampai **jam pertama di kelas**"}
       ],
-      "teks": "Aku buka mapnya. Ada CP, ada TP, ada ATP, ada modul ajar. Singkatannya banyak sekali."
+      "teks": "Halo, aku guru baru yang lagi belajar memahami kurikulum sampai benar-benar bisa dipraktikkan di kelas. Di video ini, kita telusuri bareng secara pelan-pelan."
     },
     {
-      "babak": "Babak 1/5 · Masalah di Kelas",
-      "teks": "Terus Senin pagi, dua puluh murid sudah duduk. Dimas sudah berdiri. Dan aku masih bingung, sebenarnya aku harus mulai dari mana?",
+      "babak": "Babak 2/5 · Isi Map Kurikulum",
       "jenis": "2d",
-      "ikon": "🏫",
-      "label": "SENIN PAGI · 20 MURID",
-      "ucapan": {
-        "siapa": "Pak Arif",
-        "teks": "Sebenarnya aku harus mulai dari mana?",
-        "ikon": "😵‍💫"
-      }
+      "judul": "Empat Dokumen di **Meja Guru**",
+      "simulasi": {
+        "benda": "map-kurikulum",
+        "label": ["CP", "TP", "ATP", "Modul Ajar"],
+        "catatan": "Semua saling menyambung — tidak perlu dihafal sekaligus"
+      },
+      "teks": "Begitu mapnya kubuka, isinya penuh singkatan. Ada CP, ada TP, ada ATP, dan ada modul ajar. Awalnya bikin pusing, tapi ternyata keempat dokumen ini punya urutan yang sangat logis."
     },
     {
-      "babak": "Babak 1/5 · Masalah di Kelas",
-      "teks": "Di video ini, kita telusuri bareng. Dari dokumen di meja pemerintah, sampai jam pelajaran pertama di kelas.",
+      "babak": "Babak 2/5 · Alur Utama",
       "jenis": "2d",
-      "judul": "Di video ini",
-      "baris": [
-        {
-          "teks": "📄 Dokumen di **meja pemerintah**"
-        },
-        {
-          "teks": "⬇",
-          "gaya": "catatan"
-        },
-        {
-          "teks": "🏫 **Jam pelajaran pertama** di kelas"
-        }
-      ]
-    },
-    {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
-      "jenis": "2d",
-      "judul": "Tangga dari kebijakan ke kelas",
-      "tangga": [
-        {
-          "teks": "CP"
-        },
-        {
-          "teks": "TP"
-        },
-        {
-          "teks": "ATP"
-        },
-        {
-          "teks": "Modul ajar"
-        }
+      "judul": "Empat Langkah dari **Kebijakan ke Kelas**",
+      "alur": [
+        {"nomor": "1", "judul": "CP", "sub": "Target pemerintah"},
+        {"nomor": "2", "judul": "TP", "sub": "Dipecah tujuan kecil"},
+        {"nomor": "3", "judul": "ATP", "sub": "Urutan mengajar"},
+        {"nomor": "4", "judul": "Modul", "sub": "Aktivitas di kelas"}
       ],
-      "teks": "Ternyata semuanya seperti tangga. Kita mulai dari anak tangga paling atas."
+      "teks": "Bayangkan empat langkah berurutan. Pemerintah memberi CP sebagai garis finis besar. Lalu guru memecahnya jadi TP, mengurutkannya jadi ATP, dan menuangkannya ke modul ajar untuk dibawa masuk kelas."
     },
     {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "babak": "Babak 3/5 · Memahami Fase",
       "jenis": "2d",
-      "judul": "1. CP · Capaian Pembelajaran",
-      "baris": [
-        {
-          "teks": "Ditetapkan **pemerintah**"
-        },
-        {
-          "teks": "Kemampuan di **akhir fase**"
-        },
-        {
-          "teks": "Bukan per tahun",
-          "gaya": "catatan"
-        }
+      "judul": "Pembagian **Fase SD / MI**",
+      "kolom": [
+        {"judul": "Fase A", "sub": "Kelas 1 – 2", "isi": "Fondasi membaca, menulis, dan berhitung"},
+        {"judul": "Fase B", "sub": "Kelas 3 – 4", "isi": "Target Kelas 3B dicapai sampai akhir kelas 4", "sorot": true},
+        {"judul": "Fase C", "sub": "Kelas 5 – 6", "isi": "Pendalaman nalar dan proyek mandiri"}
       ],
-      "teks": "Pertama, CP. Capaian Pembelajaran. Ini ditetapkan pemerintah. Isinya kemampuan yang diharapkan di akhir sebuah fase. Bukan per tahun, tapi per fase."
+      "teks": "Kabar baiknya, CP di SD dan MI dibagi menjadi tiga fase. Kelas tiga berada di Fase B bersama kelas empat. Artinya kita punya waktu dua tahun ajaran penuh, bukan harus selesai dalam satu minggu."
     },
     {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "babak": "Babak 3/5 · Cara Praktis",
       "jenis": "2d",
-      "judul": "Fase di SD/MI",
-      "baris": [
-        {
-          "teks": "Fase A · kelas 1-2"
-        },
-        {
-          "teks": "**Fase B · kelas 3-4**"
-        },
-        {
-          "teks": "Fase C · kelas 5-6"
-        },
-        {
-          "teks": "Kelas 3 → target sampai akhir kelas 4",
-          "gaya": "catatan"
-        }
-      ],
-      "teks": "SD dan MI punya tiga fase. Fase A untuk kelas satu dan dua. Fase B untuk kelas tiga dan empat. Fase C untuk kelas lima dan enam. Kelasku, kelas tiga, masuk Fase B. Jadi CP yang kubaca adalah target sampai akhir kelas empat. Bukan target bulan ini."
+      "judul": "Biar Nggak Pusing di **Jam Pertama**",
+      "host": "ide",
+      "posisiHost": "kanan",
+      "banding": {
+        "kiriJudul": "Jangan Langsung",
+        "kiriIsi": "Membaca **200 halaman** dokumen sekaligus sebelum tidur",
+        "kananJudul": "Cara Praktis",
+        "kananIsi": "Ambil **1 TP kecil** lalu ubah jadi satu aktivitas 35 menit"
+      },
+      "teks": "Kesalahan paling sering di awal adalah mencoba membaca ratusan halaman dokumen sekaligus. Cara yang jauh lebih menolong: ambil satu tujuan pembelajaran kecil saja untuk besok pagi."
     },
     {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "babak": "Babak 4/5 · Simulasi Modul",
       "jenis": "2d",
-      "judul": "2. TP · Tujuan Pembelajaran",
-      "baris": [
-        {
-          "teks": "CP besar → dipecah jadi **tujuan kecil**"
-        },
-        {
-          "teks": "Yang memecah: **guru / sekolah**"
-        }
-      ],
-      "teks": "Kedua, TP. Tujuan Pembelajaran. CP itu besar, jadi dipecah jadi tujuan-tujuan kecil. Yang memecah adalah guru atau sekolah."
+      "judul": "Simulasi **Modul 1 Halaman** Siap Kelas",
+      "simulasi": {
+        "benda": "buku-modul",
+        "judul": "Catatan Jam Pertama · Kelas 3B",
+        "label": [
+          "1 Tujuan: Murid paham konsep perkalian berulang",
+          "1 Aktivitas: Hitung pakai sedotan/kartu di bangku",
+          "1 Cek Akhir: 3 soal singkat sebelum bel istirahat"
+        ],
+        "catatan": "Ringkas 1 halaman sudah cukup untuk mulai mengajar!"
+      },
+      "teks": "Modul ajar tidak wajib berlembar-lembar tebal. Cukup satu halaman yang berisi tiga hal: satu tujuan jelas, satu aktivitas konkret yang dilakukan murid, dan tiga soal cek pemahaman di akhir."
     },
     {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
+      "babak": "Babak 4/5 · Simulasi 35 Menit",
       "jenis": "2d",
-      "judul": "3. ATP · Alur Tujuan Pembelajaran",
-      "baris": [
-        {
-          "teks": "Tujuan kecil **diurutkan**"
-        },
-        {
-          "teks": "Mana dulu, mana kemudian, sepanjang fase"
-        }
-      ],
-      "teks": "Ketiga, ATP. Alur Tujuan Pembelajaran. Tujuan-tujuan kecil tadi diurutkan, mana dulu, mana kemudian, sepanjang fase."
+      "judul": "Simulasi **Alur 1 Jam Pelajaran** (35 Menit)",
+      "simulasi": {
+        "benda": "jam-kelas",
+        "label": [
+          "5 mnt|Cerita pemantik",
+          "20 mnt|Praktik benda nyata",
+          "10 mnt|Cek 3 soal & refleksi"
+        ],
+        "catatan": "Struktur ini bikin kelas lebih tenang & terarah"
+      },
+      "teks": "Saat masuk kelas, bagi tiga puluh lima menit jadi tiga bagian sederhana. Lima menit cerita pemantik, dua puluh menit murid mencoba langsung, dan sepuluh menit terakhir untuk cek pemahaman singkat."
     },
     {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
-      "jenis": "2d",
-      "judul": "4. Modul ajar",
-      "baris": [
-        {
-          "teks": "Rencana **1 atau beberapa pertemuan**"
-        },
-        {
-          "teks": "Tujuan hari itu · kegiatan · cara cek paham",
-          "gaya": "kutipan"
-        }
-      ],
-      "teks": "Keempat, modul ajar. Ini rencana untuk satu atau beberapa pertemuan. Isinya: tujuan hari itu, kegiatan, dan cara melihat apakah murid sudah paham."
-    },
-    {
-      "babak": "Babak 2/5 · Aturannya Bilang Apa",
-      "jenis": "2d",
-      "judul": "Siapa membuat apa?",
-      "tangga": [
-        {
-          "teks": "CP",
-          "catatan": "pemerintah",
-          "sorot": true
-        },
-        {
-          "teks": "TP",
-          "catatan": "sekolah / guru"
-        },
-        {
-          "teks": "ATP",
-          "catatan": "sekolah / guru"
-        },
-        {
-          "teks": "Modul ajar",
-          "catatan": "sekolah / guru"
-        }
-      ],
-      "teks": "Jadi yang mengatur pemerintah hanya anak tangga paling atas. Tiga anak tangga di bawahnya dibuat di sekolah, oleh kita."
+      "babak": "Babak 5/5 · Penutup",
+      "jenis": "3d",
+      "fokus": [{"jenis": "arifDekat"}],
+      "ekspresiArif": "senang",
+      "papanTulis": ["JAM PERTAMA: SIAP ✓", "**TULIS DI KOMEN 👇**"],
+      "teks": "Pelan-pelan saja, nggak perlu langsung sempurna di hari pertama. Bagian kurikulum mana yang masih paling bikin bingung di kelasmu? Tulis di komentar ya, nanti kita bahas bareng di video berikutnya!"
     }
   ]
 }

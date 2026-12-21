@@ -6,10 +6,10 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
 - Akun: Meja Guru (Instagram dari.mejaguru · "Meja Guru | Pendidikan Dasar"). Faceless: tidak ada wajah, nama asli, nama sekolah, atau data murid asli pemilik akun.
 - Audiens: guru SD/MI, terutama guru baru.
 - Tagline: "Sekolah Kita, Cerita Kita".
-- Follower = **teman semeja**: mereka membantu Pak Arif belajar mengajar dengan merekomendasikan metode/media yang cocok untuk muridnya. "1 follow = 1 teman semeja".
-- Netizen hanya mengusulkan topik (metode yang dipraktikkan, isi meja guru, dekor kelas/kantor, kegiatan kelas, sifat murid baru). Keputusan tetap di Pak Arif. Bukan konsep "diatur netizen".
-- Video perkenalan: Kelas 3B masih hampa (hanya meja guru dan papan tulis), Pak Arif minta teman semeja membantu mengisinya. Komentar terbaik dipraktikkan di video berikutnya, pengusul diberi kredit.
-- Ritme: 1 seri (3 episode) per minggu. Eps 1 masalah (CTA komen), Eps 2 solusi + rujukan riset (CTA simpan), Eps 3 praktik dengan media (CTA simpan), lalu gabungan 3-5 menit untuk YouTube (CTA follow).
+- Follower = **teman semeja**: mereka membantu guru baru ini belajar mengajar dengan merekomendasikan metode/media yang cocok untuk muridnya. "1 follow = 1 teman semeja".
+- Netizen hanya mengusulkan topik (metode yang dipraktikkan, isi meja guru, dekor kelas/kantor, kegiatan kelas, sifat murid baru). Keputusan tetap di host guru baru. Bukan konsep "diatur netizen".
+- Video perkenalan: Kelas 3B masih hampa (hanya meja guru dan papan tulis), host minta teman semeja membantu mengisinya. Komentar terbaik dipraktikkan di video berikutnya, pengusul diberi kredit.
+- Ritme: Short setiap hari (minimal **45–55 detik**, 115–135 kata VO) + Video Panjang 16:9 seminggu 2x (Selasa & Jumat), tayang pukul **17:00 WIB**.
 
 ## Gaya visual
 - Animasi 3D **low poly chibi**: kepala sekitar 1/3 tinggi badan, badan dan kaki pendek, permukaan bersudut (flat shading), warna lembut. Vertikal 9:16 (1080 x 1920).
@@ -20,7 +20,8 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
 
 ## Tokoh
 
-### Pak Arif (host, satu-satunya guru yang tampil)
+### Host: Guru Baru (tanpa nama pribadi — universal untuk semua guru)
+- **JANGAN sebut nama "Pak Arif" di naskah suara maupun teks layar!** (Di kode lama nama komponen tetap `PakArif.tsx` secara teknis, tapi di video tidak pernah menyebut nama pribadi.)
 - Guru baru sekitar 30 tahun, wali Kelas 3B.
 - **Ciri khas utama: kacamata putih berkilat.** Bingkai bulat hitam tebal, lensa putih penuh, mata tidak pernah terlihat. Emosi lewat kilatan di lensa, dibantu alis tebal di atas bingkai dan mulut:
   - Netral: satu kilatan miring kecil di pojok lensa
@@ -31,8 +32,8 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
   - Kaget: lensa putih polos tanpa kilatan, alis naik tinggi
 - Rambut hitam pendek rapi, kemeja teal lengan digulung, celana coklat, sepatu hitam, selalu memegang pensil kuning.
 - Sifat: baik, agak gugup, jujur kalau belum tahu. Mencoba, gagal, lalu menemukan cara. Tidak pernah sempurna dan tidak menggurui.
-- Sapaan tetap di detik ke-5: "Hai, aku Pak Arif. Guru baru yang [belajar ... sesuai topik]." Perkenalan umum: "guru baru yang belajar jadi lebih baik".
-- Suara: **Achird** (Gemini API TTS), dipakai sejak 19 Des 2026 karena "Brio" tidak tersedia di API. Video lama (sebelum Paket Bulan 1) memakai Brio. Jangan berganti suara lagi.
+- **Sapaan tetap di detik ke-5:** `"Halo, aku guru baru yang belajar ..."` (sesuai topik).
+- Suara: **Achird** (Gemini API TTS), dipakai sejak 19 Des 2026. Jangan berganti suara lagi.
 
 ### Murid Kelas 3B (20 murid, baru 4 yang punya sifat)
 | Nama | Sifat | Ciri tetap |
@@ -74,5 +75,5 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
 - Lembar cek: komposisi `PakArif-Model` (depan/samping) dan `PakArif-Ekspresi` (6 ekspresi).
 - Murid 3D: `src/karakter/Murid.tsx`. Pakai `<Murid nama="dimas" pose="duduk" />`. Nama: dimas, nara, bima, sasa, umum (+ `varian` 0-3). Pose: berdiri, duduk (pas di kursi `Bangku`). Lembar cek: `Murid-Model`.
 - Kelas berisi murid: `<Kelas3B murid aturMurid={{sasa: {ekspresi: "menguap"}}} />`. Murid memakai kalung kartu nama (nama atau "?"); papan nama di meja hanya muncul kalau `murid` mati (video lama, kelas hampa). Posisi kursi murid bernama: `posisiMurid("sasa")`. Lembar cek: `Kelas-Penuh`.
-- Video YouTube 16:9: komposisi `YoutubeCampuran`. Gaya dipakai: **2D penuh seperti video "5 Salah Paham Kurikulum MI"** (kertas bergaris, margin merah, pil @dari.mejaguru, subtitle kotak gelap); mode 3D masih ada tapi tidak dipakai. Perintah `npm run buat-youtube -- <folder-episode>` membaca `03-episode-dan-naskah/youtube-dari-kebijakan-ke-kelas/<folder>/adegan.json`. Flag: `--cek`, `--ya`, `--tanpa-render`, `--sampai=N`.
+- Video YouTube 16:9: komposisi `YoutubeCampuran`. Gaya dipakai: **campuran 3D Kelas 3B (Hook & Penutup) + 2D Buku Catatan visual** (diagram `alur`, kartu `kolom`, `banding` 2 kolom, dan `simulasi` benda konkret seperti `map-kurikulum`, `kartu-kilat`, `jam-kelas`, `buku-modul`, `kalender-jarak`). **PENTING:** Karakter utama (host chibi) TIDAK selalu ditampilkan di setiap segmen video panjang — saat simulasi atau penjelasan alat peraga, fokus tampilkan visual bendanya saja. Perintah `npm run buat-youtube -- <folder-episode>` membaca `03-episode-dan-naskah/youtube-dari-kebijakan-ke-kelas/<folder>/adegan.json`. Flag: `--cek`, `--ya`, `--tanpa-render`, `--sampai=N`.
 - Jatah suara Gemini gratis: 10 permintaan/hari (gemini-2.5-flash-tts). Suara yang sudah jadi disimpan dan tidak diminta ulang.

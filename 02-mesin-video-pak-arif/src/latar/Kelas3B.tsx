@@ -288,22 +288,79 @@ const DebuKapur: React.FC<{t: number}> = ({t}) => (
   </group>
 );
 
-// ---------- Dinding depan: papan tulis, jam ----------
-const PapanTulis: React.FC = () => (
-  <group position={[0, 0, L.depan + 0.03]}>
-    <Kotak p={[0, 1.95, 0]} s={[4.3, 1.55, 0.06]} w={K.kayuTua} />
-    <Kotak p={[0, 1.95, 0.035]} s={[4.1, 1.37, 0.02]} w={WARNA.hijauPapan} />
-    {/* bekas hapusan samar */}
-    <mesh position={[-0.8, 2.1, 0.048]} rotation={[0, 0, 0.1]}>
-      <planeGeometry args={[1.4, 0.35]} />
-      <meshBasicMaterial color="#3A6A5F" transparent opacity={0.55} toneMapped={false} />
-    </mesh>
-    {/* tempat kapur + kapur + penghapus */}
-    <Kotak p={[0, 1.22, 0.08]} s={[4.1, 0.04, 0.14]} w={K.kayuTua} />
-    <Kotak p={[1.2, 1.26, 0.09]} s={[0.12, 0.03, 0.03]} w={WARNA.kremKertas} />
-    <Kotak p={[1.45, 1.27, 0.09]} s={[0.22, 0.06, 0.08]} w="#4B4B4B" />
-  </group>
-);
+// ---------- Dinding depan: papan tulis dengan tulisan kapur dinamis ----------
+const useTeksturPapan = (baris?: string[]) =>
+  useMemo(() => {
+    if (!baris || baris.length === 0) return null;
+    const c = document.createElement('canvas');
+    c.width = 1024;
+    c.height = 360;
+    const g = c.getContext('2d')!;
+    g.fillStyle = WARNA.hijauPapan;
+    g.fillRect(0, 0, c.width, c.height);
+
+    // Tekstur bekas hapusan kapur halus
+    g.fillStyle = 'rgba(255, 250, 235, 0.05)';
+    g.fillRect(60, 40, 360, 120);
+    g.fillRect(540, 170, 380, 110);
+
+    // Garis bawah dekoratif untuk judul baris pertama bila lebih dari 1 baris
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const jumlah = baris.length;
+    const ukuranDasar = jumlah === 1 ? 82 : jumlah === 2 ? 64 : 50;
+    const jarak = c.height / (jumlah + 1);
+
+    baris.forEach((raw, idx) => {
+      const sorot = raw.includes('**');
+      const teks = raw.replace(/\*\*/g, '');
+      const ukuran = idx === 0 && jumlah > 1 ? Math.round(ukuranDasar * 0.9) : sorot ? Math.round(ukuranDasar * 1.15) : ukuranDasar;
+      g.font = `700 ${ukuran}px Fredoka, Nunito, sans-serif`;
+      g.fillStyle = sorot ? WARNA.kuningPensil : '#FBF5E9';
+      g.shadowColor = 'rgba(0,0,0,0.28)';
+      g.shadowBlur = 4;
+      g.fillText(teks, c.width / 2, jarak * (idx + 1), c.width - 80);
+      if (idx === 0 && jumlah > 1) {
+        g.shadowBlur = 0;
+        g.strokeStyle = 'rgba(251,245,233,0.45)';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(c.width * 0.28, jarak * 1.45);
+        g.lineTo(c.width * 0.72, jarak * 1.45);
+        g.stroke();
+      }
+    });
+
+    const t = new CanvasTexture(c);
+    t.colorSpace = SRGBColorSpace;
+    return t;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baris?.join('|') ?? '']);
+
+const PapanTulis: React.FC<{teks?: string[]}> = ({teks}) => {
+  const teksturPapan = useTeksturPapan(teks);
+  return (
+    <group position={[0, 0, L.depan + 0.03]}>
+      <Kotak p={[0, 1.95, 0]} s={[4.3, 1.55, 0.06]} w={K.kayuTua} />
+      <Kotak p={[0, 1.95, 0.035]} s={[4.1, 1.37, 0.02]} w={WARNA.hijauPapan} />
+      {teksturPapan ? (
+        <mesh position={[0, 1.95, 0.05]}>
+          <planeGeometry args={[4.02, 1.32]} />
+          <meshBasicMaterial map={teksturPapan} toneMapped={false} />
+        </mesh>
+      ) : (
+        <mesh position={[-0.8, 2.1, 0.048]} rotation={[0, 0, 0.1]}>
+          <planeGeometry args={[1.4, 0.35]} />
+          <meshBasicMaterial color="#3A6A5F" transparent opacity={0.55} toneMapped={false} />
+        </mesh>
+      )}
+      {/* tempat kapur + kapur + penghapus */}
+      <Kotak p={[0, 1.22, 0.08]} s={[4.1, 0.04, 0.14]} w={K.kayuTua} />
+      <Kotak p={[1.2, 1.26, 0.09]} s={[0.12, 0.03, 0.03]} w={WARNA.kremKertas} />
+      <Kotak p={[1.45, 1.27, 0.09]} s={[0.22, 0.06, 0.08]} w="#4B4B4B" />
+    </group>
+  );
+};
 
 // ---------- Meja guru (masih kosong: hanya satu gelas pensil) ----------
 const MejaGuru: React.FC = () => (
@@ -419,6 +476,8 @@ export type Kelas3BProps = {
   murid?: boolean;
   /** Atur murid bernama per video, mis. {sasa: {ekspresi: 'menguap'}, dimas: {pose: 'berdiri'}}. */
   aturMurid?: Partial<Record<NamaKhusus, Partial<MuridProps>>>;
+  /** Tulisan kapur dinamis di papan tulis (pakai **teks** untuk sorot kuning). */
+  papanTulis?: string[];
 };
 
 /** Posisi dunia kursi murid bernama (titik duduk), untuk diarahkan kamera. */
@@ -428,7 +487,7 @@ export const posisiMurid = (nama: NamaKhusus): [number, number, number] => {
   return [KOLOM_X[k], 0, BARIS_Z[b] + 0.5];
 };
 
-export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, aturMurid = {}}) => {
+export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, aturMurid = {}, papanTulis}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -436,7 +495,7 @@ export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, a
     <group>
       <Ruangan />
       <DindingJendela />
-      <PapanTulis />
+      <PapanTulis teks={papanTulis} />
       <MejaGuru />
       <DindingKanan />
       <Kipas t={t} />

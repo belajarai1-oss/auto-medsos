@@ -66,16 +66,23 @@ const teksSuara = bagian.slice(iNaskah + 1).find((b) => b.trim())?.trim();
 if (iNaskah < 0 || !teksSuara) berhenti('Naskah suara tidak ditemukan.');
 const catatan = bagian.filter((b) => b.startsWith('> ') || b.startsWith('⚠️')).map((b) => b.replace(/^> /, ''));
 
-// tabel adegan: | 0-5 | gambar | teks |
+// tabel adegan: | 0-5 | gambar | teks | [opsional: papan tulis] |
 const adegan = [];
 for (const b of bagian) {
-  const m = b.match(/^\|\s*(\d+)-(\d+)\s*\|(.+)\|(.+)\|\s*$/);
+  const m = b.match(/^\|\s*(\d+)-(\d+)\s*\|([^|]+)\|([^|]+)(?:\|([^|]+))?\|\s*$/);
   if (!m) continue;
   const sel = m[3].trim();
   const teks = m[4]
     .trim()
     .replace(/\s*·?\s*\*\(perlu dicek\)\*/g, '')
     .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1$2');
+  const papanRaw = m[5]?.trim() || '';
+  const papanTulis = papanRaw
+    ? papanRaw
+        .split(' / ')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : null;
   const gambar = [];
   for (const g of sel.matchAll(/\[(A|B|C|S)\]\s*([\w-]+)/g)) {
     const file = path.join(FOLDER_GAMBAR[g[1]], `${g[2]}.png`);
@@ -83,7 +90,7 @@ for (const b of bagian) {
     gambar.push(file);
   }
   const kartu = /kotak teks/.test(sel) ? teks.replace(/\*\*/g, '').split(' · ').map((s) => s.trim()) : null;
-  adegan.push({dari: Number(m[1]), sampai: Number(m[2]), teks, gambar, kartu});
+  adegan.push({dari: Number(m[1]), sampai: Number(m[2]), teks, gambar, kartu, papanTulis, sel});
 }
 if (!adegan.length) berhenti('Tabel adegan tidak ditemukan.');
 
@@ -194,7 +201,7 @@ for (let p = 12; p + 8 <= wav.length; ) {
 if (!byteRate || !dataLen) berhenti('Header WAV tidak terbaca.');
 durasiAudio = dataLen / byteRate;
 console.log(`⏱️ Durasi suara: ${durasiAudio.toFixed(1)} detik`);
-if (durasiAudio < 20 || durasiAudio > 65) console.log('⚠️ Durasi di luar 20-65 detik. Cek kecepatan suara.');
+if (durasiAudio < 42 || durasiAudio > 65) console.log('⚠️ Durasi di luar 45-60 detik. Cek panjang naskah suara.');
 }
 
 // ---------- 5. Salin aset ke public/ (disalin, bukan dipindah) ----------
@@ -254,30 +261,57 @@ const subtitle = potongan.map((p) => {
   return isi;
 });
 
-// ---------- Naskah -> adegan 3D ----------
-// Gambar di tabel naskah dipakai sebagai petunjuk: siapa yang disorot kamera dan ekspresinya.
+// ---------- Naskah -> adegan 3D (Upgrade kamera variatif, papan tulis hidup & gerak murid) ----------
 const EKSPRESI_ARIF = {netral: 'netral', bingung: 'bingung', capek: 'gugup', ide: 'ide', senang: 'senang'};
 const MURID_BERNAMA = ['dimas', 'nara', 'bima', 'sasa'];
 const namaFile = (g) => path.basename(g, '.png');
-const petaAdegan = (a) => {
+const petaAdegan = (a, indeks, totalAdegan) => {
   const nama = a.gambar.map(namaFile);
   const murid = nama.filter((n) => MURID_BERNAMA.includes(n));
   const arif = nama.find((n) => n.startsWith('arif_'));
   const ekspresiArif = arif ? EKSPRESI_ARIF[arif.replace('arif_', '')] ?? 'netral' : 'netral';
+  const adalahAkhir = indeks === totalAdegan - 1;
+  const selLower = (a.sel || '').toLowerCase();
+
   let fokus;
-  if (murid.length) fokus = murid.slice(0, 2).map((n) => ({jenis: 'murid', nama: n}));
-  else if (arif || nama.includes('hadi_netral') || a.kartu) fokus = [{jenis: 'arif'}];
-  else if (nama.includes('kelas-dari-belakang')) fokus = [{jenis: 'belakang'}];
-  else if (nama.includes('kelas-dari-mata-guru') || nama.includes('kelas-dari-mata-guru-tanpa-jendela')) fokus = [{jenis: 'kelas'}];
-  else fokus = [{jenis: 'arif'}];
+  if (selLower.includes('papan')) {
+    fokus = [{jenis: 'papan'}, {jenis: 'arifDekat'}];
+  } else if (murid.length) {
+    fokus = murid.slice(0, 2).map((n) => ({jenis: 'murid', nama: n}));
+  } else if (nama.includes('kelas-dari-belakang')) {
+    fokus = [{jenis: 'belakang'}];
+  } else if (nama.includes('kelas-dari-mata-guru') || nama.includes('kelas-dari-mata-guru-tanpa-jendela')) {
+    fokus = [{jenis: 'kelas'}];
+  } else if (adalahAkhir || ekspresiArif === 'bingung' || ekspresiArif === 'gugup') {
+    fokus = [{jenis: 'arifDekat'}];
+  } else {
+    fokus = [{jenis: 'arif'}];
+  }
+
+  // Atur ekspresi/gerak murid 3D agar kelas hidup
+  const aturMurid = {};
+  if (murid.includes('bima')) aturMurid.bima = {tanganKanan: 'angkat', ekspresi: 'tanya'};
+  if (murid.includes('sasa')) aturMurid.sasa = {ekspresi: 'menguap'};
+  if (murid.includes('dimas')) aturMurid.dimas = {pose: 'berdiri', ekspresi: 'semangat'};
+  if (murid.includes('nara')) aturMurid.nara = {ekspresi: 'malu'};
+
+  // Papan tulis dinamis: dari kolom tabel ke-4 jika ada, atau fallback ringkas dari seri & teks layar
+  const papanTulis =
+    a.papanTulis ??
+    [
+      seri ? seri.toUpperCase() : 'KELAS 3B',
+      `**${a.teks.replace(/\*\*/g, '').slice(0, 32)}**`,
+    ];
+
   return {
     mulai: a.dari * skala,
     durasi: (a.sampai - a.dari) * skala,
     judul: a.kartu ? '' : a.teks,
     fokus,
     ekspresiArif: a.kartu ? 'ide' : ekspresiArif,
-    aturMurid: {},
+    aturMurid,
     kartu: a.kartu,
+    papanTulis,
   };
 };
 
@@ -286,8 +320,9 @@ const props = {
   logo: logoPublik,
   audio: audioPublik,
   sfx: fs.existsSync(path.join(MESIN, 'public', 'sfx', 'whoosh-short.wav')),
+  bgm: fs.existsSync(path.join(MESIN, 'public', 'sfx', 'bgm-santai.wav')),
   durasi: total,
-  adegan: adegan.map((a) => petaAdegan(a)),
+  adegan: adegan.map((a, i) => petaAdegan(a, i, adegan.length)),
   subtitle,
 };
 
