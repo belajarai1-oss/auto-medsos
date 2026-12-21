@@ -100,12 +100,12 @@ async function generateShortBaru(nomor, catatanRevisi = '') {
   const prompt = `Kamu penulis naskah akun Meja Guru (@dari.mejaguru). Ikuti pegangan karakter berikut:
 ${aturan.slice(0, 3500)}
 
-Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target 30-35 detik) untuk guru SD/MI.
+Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target 45-55 detik) untuk guru SD/MI.
 ${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
 
 Aturan ketat:
 - Sapaan di detik 5-9 WAJIB: "Hai, aku Pak Arif. Guru baru yang belajar..."
-- Naskah suara 65-85 kata, bahasa lisan akrab ("aku"), kalimat pendek.
+- Naskah suara 105-130 kata (supaya durasi suara minimal 45 detik, maksimal 55 detik), bahasa lisan akrab ("aku"), kalimat pendek, ada contoh dialog murid/situasi kelas yang hidup.
 - Hanya gunakan kode gambar ini: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, atau "kotak teks".
 - Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid.
 
@@ -116,10 +116,10 @@ Balas HANYA dalam JSON valid dengan skema:
   "ctaJenis": "komen",
   "adegan": [
     {"dari": 0, "sampai": 5, "gambar": "[B] bima", "teks": "**HOOK SINGKAT**"},
-    {"dari": 5, "sampai": 9, "gambar": "[A] arif_netral", "teks": "Hai, aku Pak Arif 👓"},
-    {"dari": 9, "sampai": 17, "gambar": "[C] kelas-dari-mata-guru", "teks": "Isi adegan 3"},
-    {"dari": 17, "sampai": 25, "gambar": "[A] arif_ide", "teks": "Isi adegan 4"},
-    {"dari": 25, "sampai": 33, "gambar": "[A] arif_senang", "teks": "**CTA AKHIR**"}
+    {"dari": 5, "sampai": 10, "gambar": "[A] arif_netral", "teks": "Hai, aku Pak Arif 👓"},
+    {"dari": 10, "sampai": 22, "gambar": "[C] kelas-dari-mata-guru", "teks": "Isi adegan 3"},
+    {"dari": 22, "sampai": 36, "gambar": "[A] arif_ide", "teks": "Isi adegan 4"},
+    {"dari": 36, "sampai": 48, "gambar": "[A] arif_senang", "teks": "**CTA AKHIR**"}
   ],
   "naskahSuara": "Teks lengkap yang dibacakan suara Achird...",
   "captionIG": "Caption lengkap untuk IG & Facebook beserta tagar",

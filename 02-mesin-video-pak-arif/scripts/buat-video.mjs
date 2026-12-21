@@ -194,7 +194,7 @@ for (let p = 12; p + 8 <= wav.length; ) {
 if (!byteRate || !dataLen) berhenti('Header WAV tidak terbaca.');
 durasiAudio = dataLen / byteRate;
 console.log(`⏱️ Durasi suara: ${durasiAudio.toFixed(1)} detik`);
-if (durasiAudio < 15 || durasiAudio > 45) console.log('⚠️ Durasi di luar 20-40 detik. Cek kecepatan suara.');
+if (durasiAudio < 20 || durasiAudio > 65) console.log('⚠️ Durasi di luar 20-65 detik. Cek kecepatan suara.');
 }
 
 // ---------- 5. Salin aset ke public/ (disalin, bukan dipindah) ----------
