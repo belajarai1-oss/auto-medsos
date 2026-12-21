@@ -66,7 +66,27 @@
       "releaseTag": "render-short-2",
       "ukuranMB": 13.3
     },
-    "panjang": null
+    "panjang": {
+      "jenis": "panjang",
+      "target": "01-dari-kurikulum-ke-jam-pertama",
+      "judul": "Dari Kurikulum ke Jam Pelajaran Pertama",
+      "sumber": "episode-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-21",
+      "jadwalLabel": "Sen, 2026-12-21 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "facebook"
+      ],
+      "caption": {
+        "ytJudul": "Dari Kurikulum ke Jam Pelajaran Pertama | Meja Guru",
+        "ytDeskripsi": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nBabak 1-2 dari naskah-draf-1.md. Gaya: sama dengan video \"5 Salah Paham Kurikulum MI\" (2D penuh).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "fb": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nBabak 1-2 dari naskah-draf-1.md. Gaya: sama dengan video \"5 Salah Paham Kurikulum MI\" (2D penuh).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "ig": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nBabak 1-2 dari naskah-draf-1.md. Gaya: sama dengan video \"5 Salah Paham Kurikulum MI\" (2D penuh).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "tiktok": "Dari Kurikulum ke Jam Pelajaran Pertama #mejaguru #gurusd #tipsmengajar"
+      },
+      "diperbaruiPada": "2026-12-21T07:57:50.876Z"
+    }
   },
   "riwayat": []
 }
