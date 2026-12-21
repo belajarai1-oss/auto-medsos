@@ -68,6 +68,21 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
 - Tidak pernah: politik, gaji/honorer, kritik lembaga, ejekan pada murid.
 - Setiap prompt pembuatan karakter selalu menyertakan: "buatkan versiku sendiri, jangan dijiplak".
 
+## Strategi Monetisasi YouTube Partner Program (YPP-Safe & High-Retention)
+- **Anti-Ditolak Monetisasi (*Inauthentic / Repetitive Content*):**
+  - Setiap video WAJIB punya cerita, contoh kelas, dan variasi visual unik (dilarang template slide putih monoton berulang).
+  - Selalu melewati persetujuan manusia di Telegram HP sebelum render/upload.
+  - Gunakan hanya aset 3D/2D & BGM/SFX original proyek ini (0% klaim hak cipta).
+- **Retensi Short (45–55 dtk, target ≥ 75% retensi):**
+  - 0–3 detik pertama WAJIB *hook* konflik nyata di kelas (tanpa salam bertele-tele).
+  - Ganti sudut kamera / papan tulis / reaksi murid tiap 4–6 detik.
+  - Akhiri dengan 1 CTA jelas + jembatan ke Video Panjang (*Related Video*).
+- **Retensi & Jam Tayang Video Panjang (16:9, target 4.000 jam tayang):**
+  - 30 detik pertama langsung validasi judul/thumbnail & sebutkan manfaat konkret yang didapat guru.
+  - Wajib *pattern interrupt* visual tiap segmen: 3D Kelas → Simulasi Benda (`map-kurikulum`, `buku-modul`, `jam-kelas`, `kartu-kilat`, `kalender-jarak`) → Diagram Alur → Perbandingan 2 Kolom. Karakter host hanya tampil ~30–40% segmen.
+  - Judul memakai kata kunci yang dicari guru SD/MI (60% SEO *Evergreen* Kurikulum/Mengajar, 40% cerita relatable).
+  - **Bridge CTA:** Dilarang menutup dengan "sekian terima kasih" — langsung arahkan ke masalah & video berikutnya untuk memicu *End Screen* / *Playlist binge*.
+
 ## Catatan teknis (kode)
 - Pak Arif: `src/karakter/PakArif.tsx`. Pakai `<PakArif ekspresi="ide" />`. Pilihan: netral, ide, bingung, gugup, senang, kaget.
 - Cahaya: selalu pasang `<CahayaStandar />` di setiap adegan 3D.

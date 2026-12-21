@@ -103,13 +103,15 @@ ${aturan.slice(0, 3500)}
 Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target WAJIB 48-55 detik) untuk guru SD/MI.
 ${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
 
-Aturan ketat:
+Aturan ketat (YPP-Safe & High-Retention YouTube):
 - JANGAN PERNAH sebut nama "Pak Arif" di mana pun! Host tidak punya nama pribadi.
-- Sapaan di detik 5-10 WAJIB: "Halo, aku guru baru yang belajar..." (sesuai topik).
-- Naskah suara WAJIB 115-135 kata (agar durasi minimal 45-55 detik dengan suara Achird), bahasa lisan akrab ("aku"), kalimat pendek, bercerita ("Awalnya... Terus... Ternyata...").
-- Buat 6-7 adegan dengan kamera variatif agar tidak monoton! Hanya gunakan kode gambar ini: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", atau "kotak teks".
-- Teks layar WAJIB singkat (maks 5-7 kata, 1 baris bersih). Sertakan juga "papanTulis" (teks kapur singkat untuk papan tulis 3D, pisahkan baris dengan " / ").
-- Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid.
+- 0-3 detik pertama WAJIB langsung HOOK konflik/pertanyaan nyata di kelas (tanpa basa-basi/salam pembuka!).
+- Sapaan di detik 5-10 WAJIB ringkas (1 kalimat): "Halo, aku guru baru yang belajar..." (sesuai topik).
+- Naskah suara WAJIB 115-135 kata (agar durasi 45-55 detik dengan suara Achird), bahasa lisan akrab ("aku"), kalimat pendek, bercerita ("Awalnya... Terus... Ternyata..."), dengan sudut pandang orisinal (hindari narasi klise/template agar lolos review monetisasi YouTube).
+- Buat 6-7 adegan dengan kamera BERBEDA-BEDA (anti monoton!): [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", atau "kotak teks".
+- Teks layar WAJIB singkat (maks 5-7 kata, 1 baris bersih). Sertakan "papanTulis" (teks kapur singkat, pisahkan baris dengan " / ").
+- Judul YouTube harus memicu rasa penasaran (CTR tinggi) + deskripsi mencantumkan ajakan tonton versi lengkap (Related Video).
+- Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid, tanpa nasihat medis/hukum/finansial.
 
 Balas HANYA dalam JSON valid dengan skema:
 {
@@ -213,17 +215,22 @@ Tugas: Buat 1 storyboard video YouTube panjang 16:9 bergaya campuran 3D Kelas 3B
 Buat 8-10 segmen yang utuh (durasi ~3-5 menit, ramah kuota Gemini TTS gratis 10 permintaan/hari!).
 ${catatanRevisi ? `Catatan revisi pemilik: ${catatanRevisi}` : `Pilih ide episode ke-${nomorUrut} yang belum dibahas.`}
 
-Aturan WAJIB:
+Aturan WAJIB (Strategi 4.000 Jam Tayang & Lolos Monetisasi YPP):
 - JANGAN PERNAH sebut nama "Pak Arif"! Gunakan sapaan "Halo, aku guru baru yang belajar...".
+- Judul WAJIB ramah pencarian YouTube (SEO Evergreen yang sering dicari guru SD/MI: Kurikulum Merdeka, CP/TP/ATP, Modul Ajar, manajemen kelas, asesmen, dll.).
+- Segmen 1 (Hook 3D, 30 detik pertama) WAJIB langsung memvalidasi judul & menyebutkan manfaat konkret yang didapat penonton di akhir video (Cold Open, tanpa intro bertele-tele!).
 - Segmen 1 (Hook) dan Segmen terakhir (Penutup) gunakan "jenis": "3d" dengan "fokus" ("arif" / "kelas" / "arifDekat"), "ekspresiArif", dan "papanTulis" (array 2 baris tulisan kapur).
-- Segmen tengah gunakan "jenis": "2d" dengan variasi layout: "alur" (diagram 4 kotak panah), "kolom" (3 kartu berjajar), "banding" (perbandingan 2 kolom ❌ vs ✅), dan "simulasi" (benda konkret: "map-kurikulum" | "kartu-kilat" | "jam-kelas" | "buku-modul" | "kalender-jarak").
+- Segmen tengah gunakan "jenis": "2d" dengan variasi visual yang BERBEDA antar segmen (pattern interrupt, anti monoton/Inauthentic Content!): "alur" (diagram 4 kotak panah), "kolom" (3 kartu berjajar), "banding" (perbandingan 2 kolom ❌ vs ✅), dan "simulasi" (benda konkret: "map-kurikulum" | "kartu-kilat" | "jam-kelas" | "buku-modul" | "kalender-jarak").
 - PENTING: Karakter utama ("host": "netral"|"ide"|"senang") TIDAK BOLEH tampil di semua segmen! Tampilkan "host" hanya di 2-3 segmen (mis. intro & perbandingan); di segmen simulasi benda & diagram fokus tampilkan visual benda/diagramnya saja tanpa "host".
+- Segmen terakhir WAJIB memakai Bridge CTA (JANGAN bilang "sekian terima kasih"! Langsung pancing ke topik/video berikutnya agar penonton klik End Screen / Playlist).
+- Sertakan juga 1 "idePolling" singkat untuk Tab Community YouTube (pertanyaan + 3 pilihan jawaban untuk guru SD/MI).
 
 Balas HANYA JSON valid:
 {
   "slug": "02-judul-singkat-kebab-case",
-  "judul": "Judul Menarik Untuk Guru SD/MI",
+  "judul": "Judul SEO Menarik Untuk Guru SD/MI",
   "catatan": "Ringkasan singkat episode",
+  "idePolling": "Pertanyaan singkat Tab Community? (A: ... / B: ... / C: ...)",
   "segmen": [
     {
       "babak": "Babak 1/4 · Masalah di Kelas",
@@ -271,6 +278,7 @@ Balas HANYA JSON valid:
   const adeganData = {
     judul: hasil.judul || `Episode ${nomorUrut} Meja Guru`,
     catatan: hasil.catatan || 'Dibuat otomatis oleh Gemini AI untuk Meja Guru.',
+    ...(hasil.idePolling ? {idePolling: hasil.idePolling} : {}),
     segmen: Array.isArray(hasil.segmen) ? hasil.segmen.slice(0, 10) : [],
   };
   fs.writeFileSync(path.join(folderEps, 'adegan.json'), JSON.stringify(adeganData, null, 2) + '\n', 'utf8');
@@ -398,8 +406,9 @@ async function prosesPanjang(antrean) {
     '',
     `<b>📑 Alur Segmen:</b>`,
     ...ringkasSegmen.map((s) => escHTML(s)),
+    ...(data.idePolling ? ['', `<b>📊 Ide Polling Community YouTube:</b>`, `<i>${escHTML(data.idePolling)}</i>`] : []),
     '',
-    `Ketuk tombol di bawah dari HP untuk lanjut render otomatis di cloud:`,
+    `💡 <i>Tips YPP: cek alur & kalau mau ubah sentuhan bahasamu balas /revisi_panjang ..., atau langsung ketuk Setuju di bawah:</i>`,
   ].join('\n');
 
   const tombol = [
