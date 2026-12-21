@@ -11,6 +11,7 @@ import {fileURLToPath} from 'node:url';
 import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
+import {cariRisetGratis, ambilRujukanTersimpan, simpanRisetTerverifikasi} from './lib/riset.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE_ANTREAN = path.join(ROOT, '07-otomasi-cloud', 'antrean-jadwal.json');
@@ -95,10 +96,62 @@ async function panggilGeminiTeks(prompt) {
   return JSON.parse(teks);
 }
 
+const TOPIK_RISET_SD = [
+  'retrieval practice spaced repetition elementary classroom',
+  'formative assessment feedback primary school students',
+  'classroom management positive behavior elementary',
+  'peer tutoring reading fluency elementary school',
+  'concrete pictorial abstract math elementary',
+  'growth mindset praise motivation elementary students',
+  'active learning engagement primary school',
+  'parent teacher communication student engagement',
+];
+
+function blokPromptRiset(daftarRiset) {
+  if (!daftarRiset || !daftarRiset.length) return '';
+  return [
+    '\nRUJUKAN RISET ASLI TERVERIFIKASI (Open Access Gratis — WAJIB pakai HANYA data ini bila menyebut riset, DILARANG mengarang nama peneliti/tahun lain!):',
+    ...daftarRiset.map(
+      (r, i) =>
+        `${i + 1}. ${r.sitasi} — "${r.judul}" (${r.jurnal})\n   Link gratis: ${r.urlGratis}\n   Ringkasan abstrak: ${r.abstrak}`,
+    ),
+  ].join('\n');
+}
+
+function formatBlokRisetTelegram(daftarRiset = []) {
+  if (!daftarRiset.length) return [];
+  return [
+    '',
+    `<b>📚 Rujukan Riset Asli (Gratis Bisa Dibuka):</b>`,
+    ...daftarRiset.map(
+      (r) =>
+        `• <b>${escHTML(r.sitasi)}</b> (${escHTML(r.jenisTautan || 'Gratis ✅')})\n  🔗 <a href="${escHTML(r.urlGratis)}">${escHTML(r.urlGratis)}</a>`,
+    ),
+  ];
+}
+
 async function generateShortBaru(nomor, catatanRevisi = '') {
   const aturan = fs.existsSync(FILE_ATURAN) ? fs.readFileSync(FILE_ATURAN, 'utf8') : '';
+
+  // Cari & cek riset Open Access gratis secara otomatis sebelum menulis naskah
+  const queryRiset = catatanRevisi
+    ? `${catatanRevisi} primary school teaching`
+    : TOPIK_RISET_SD[(nomor - 1) % TOPIK_RISET_SD.length];
+  let risetTerverifikasi = [];
+  try {
+    console.log(`🔎 Mencari & memverifikasi riset gratis di OpenAlex ("${queryRiset}")...`);
+    risetTerverifikasi = await cariRisetGratis(queryRiset, {jumlah: 2});
+    if (risetTerverifikasi.length) {
+      simpanRisetTerverifikasi(ROOT, {labelVideo: `Short #${nomor}`, daftarRiset: risetTerverifikasi});
+      console.log(`📚 ${risetTerverifikasi.length} rujukan gratis terverifikasi & tersimpan.`);
+    }
+  } catch (err) {
+    console.warn(`⚠️ Pencarian riset OpenAlex dilewati sementara: ${err.message}`);
+  }
+
   const prompt = `Kamu penulis naskah akun Meja Guru (@dari.mejaguru). Ikuti pegangan karakter berikut:
 ${aturan.slice(0, 3500)}
+${blokPromptRiset(risetTerverifikasi)}
 
 Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target WAJIB 48-55 detik) untuk guru SD/MI.
 ${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
@@ -166,7 +219,10 @@ Balas HANYA dalam JSON valid dengan skema:
   }
   fs.writeFileSync(FILE_NASKAH_SHORT, isiLama, 'utf8');
 
-  // Simpan juga caption ke caption-dan-tagar.md
+  // Simpan juga caption ke caption-dan-tagar.md (termasuk rujukan riset gratis bila ada)
+  const barisRujukanDesc = risetTerverifikasi.length
+    ? `\n\nRujukan gratis:\n${risetTerverifikasi.map((r) => `- ${r.sitasi}: ${r.urlGratis}`).join('\n')}`
+    : '';
   const blokCaption = [
     '',
     '---',
@@ -183,7 +239,7 @@ Balas HANYA dalam JSON valid dengan skema:
     '**YT**',
     '```',
     `Judul: ${hasil.ytJudul || hasil.judulRingkas}`,
-    `Deskripsi: ${hasil.ytDeskripsi || hasil.judulRingkas}`,
+    `Deskripsi: ${(hasil.ytDeskripsi || hasil.judulRingkas) + barisRujukanDesc}`,
     '```',
     '',
   ].join('\n');
@@ -199,14 +255,28 @@ Balas HANYA dalam JSON valid dengan skema:
   }
   fs.writeFileSync(FILE_CAPTION_SHORT, isiCap, 'utf8');
 
-  return bacaShortDariMarkdown(nomor);
+  const hasilBaca = bacaShortDariMarkdown(nomor);
+  return {...hasilBaca, rujukan: risetTerverifikasi};
 }
 
 async function generatePanjangBaru(nomorUrut, catatanRevisi = '') {
   const aturan = fs.existsSync(FILE_ATURAN) ? fs.readFileSync(FILE_ATURAN, 'utf8') : '';
   const daftarIde = fs.existsSync(FILE_IDE_YT) ? fs.readFileSync(FILE_IDE_YT, 'utf8').slice(0, 3000) : '';
+
+  const queryRiset = catatanRevisi
+    ? `${catatanRevisi} elementary school curriculum pedagogy`
+    : TOPIK_RISET_SD[(nomorUrut + 2) % TOPIK_RISET_SD.length];
+  let risetTerverifikasi = [];
+  try {
+    console.log(`🔎 Mencari & memverifikasi riset gratis Video Panjang di OpenAlex ("${queryRiset}")...`);
+    risetTerverifikasi = await cariRisetGratis(queryRiset, {jumlah: 2});
+  } catch (err) {
+    console.warn(`⚠️ Pencarian riset OpenAlex dilewati sementara: ${err.message}`);
+  }
+
   const prompt = `Kamu penulis skrip YouTube 16:9 Meja Guru (@dari.mejaguru). Ikuti pegangan karakter:
 ${aturan.slice(0, 2800)}
+${blokPromptRiset(risetTerverifikasi)}
 
 Daftar ide episode yang tersedia:
 ${daftarIde}
@@ -279,9 +349,14 @@ Balas HANYA JSON valid:
     judul: hasil.judul || `Episode ${nomorUrut} Meja Guru`,
     catatan: hasil.catatan || 'Dibuat otomatis oleh Gemini AI untuk Meja Guru.',
     ...(hasil.idePolling ? {idePolling: hasil.idePolling} : {}),
+    ...(risetTerverifikasi.length ? {rujukan: risetTerverifikasi} : {}),
     segmen: Array.isArray(hasil.segmen) ? hasil.segmen.slice(0, 10) : [],
   };
   fs.writeFileSync(path.join(folderEps, 'adegan.json'), JSON.stringify(adeganData, null, 2) + '\n', 'utf8');
+  if (risetTerverifikasi.length) {
+    simpanRisetTerverifikasi(ROOT, {labelVideo: `YouTube: ${adeganData.judul}`, daftarRiset: risetTerverifikasi});
+    console.log(`📚 ${risetTerverifikasi.length} rujukan gratis Video Panjang tersimpan.`);
+  }
   return {slug: slugBersih, data: adeganData};
 }
 
@@ -301,6 +376,10 @@ async function prosesShort(antrean) {
 
   const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
   const caption = ambilCaptionShort(ROOT, nomor, detail.judul);
+  const daftarRujukan =
+    detail.rujukan && detail.rujukan.length
+      ? detail.rujukan
+      : ambilRujukanTersimpan(ROOT, `${detail.judul} ${detail.teksSuara} ${(detail.catatan || []).join(' ')}`);
 
   antrean.pekerjaanAktif.short = {
     jenis: 'short',
@@ -311,6 +390,7 @@ async function prosesShort(antrean) {
     tanggalTargetWIB: jadwal.tanggalWIB,
     jadwalLabel: jadwal.labelWIB,
     platform: antrean.jadwal.short.platform,
+    rujukan: daftarRujukan,
     caption,
     diperbaruiPada: new Date().toISOString(),
   };
@@ -327,6 +407,7 @@ async function prosesShort(antrean) {
     '',
     `<b>🖼️ Ringkasan Adegan:</b>`,
     ...detail.adegan.map((a) => `• ${escHTML(a)}`),
+    ...formatBlokRisetTelegram(daftarRujukan),
     ...(detail.catatan.length ? ['', `<b>⚠️ Catatan:</b>`, ...detail.catatan.map((c) => `• ${escHTML(c)}`)] : []),
     '',
     `Ketuk tombol di bawah dari HP untuk lanjut render otomatis di cloud:`,
@@ -379,6 +460,15 @@ async function prosesPanjang(antrean) {
   const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
   const caption = buatCaptionPanjang(data.judul, data.catatan);
 
+  const daftarRujukan = Array.isArray(data.rujukan) && data.rujukan.length
+    ? data.rujukan
+    : ambilRujukanTersimpan(ROOT, `${data.judul} ${(data.segmen || []).map((s) => s.teks).join(' ')}`);
+
+  if (daftarRujukan.length) {
+    const barisRujukan = `\n\nRujukan Riset Gratis:\n${daftarRujukan.map((r) => `- ${r.sitasi}: ${r.urlGratis}`).join('\n')}`;
+    caption.ytDeskripsi = `${caption.ytDeskripsi}${barisRujukan}`;
+  }
+
   antrean.pekerjaanAktif.panjang = {
     jenis: 'panjang',
     target: slug,
@@ -388,6 +478,7 @@ async function prosesPanjang(antrean) {
     tanggalTargetWIB: jadwal.tanggalWIB,
     jadwalLabel: jadwal.labelWIB,
     platform: antrean.jadwal.panjang.platform,
+    rujukan: daftarRujukan,
     caption,
     diperbaruiPada: new Date().toISOString(),
   };
@@ -406,9 +497,10 @@ async function prosesPanjang(antrean) {
     '',
     `<b>📑 Alur Segmen:</b>`,
     ...ringkasSegmen.map((s) => escHTML(s)),
+    ...formatBlokRisetTelegram(daftarRujukan),
     ...(data.idePolling ? ['', `<b>📊 Ide Polling Community YouTube:</b>`, `<i>${escHTML(data.idePolling)}</i>`] : []),
     '',
-    `💡 <i>Tips YPP: cek alur & kalau mau ubah sentuhan bahasamu balas /revisi_panjang ..., atau langsung ketuk Setuju di bawah:</i>`,
+    `💡 <i>Tips YPP: cek alur & tautan riset di atas; kalau mau ubah sentuhan bahasamu balas /revisi_panjang ..., atau langsung ketuk Setuju di bawah:</i>`,
   ].join('\n');
 
   const tombol = [
