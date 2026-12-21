@@ -4,23 +4,64 @@
   "jadwal": {
     "short": {
       "aktif": true,
-      "hari": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      "hari": [
+        "Sen",
+        "Sel",
+        "Rab",
+        "Kam",
+        "Jum",
+        "Sab",
+        "Min"
+      ],
       "nomorBerikutnya": 2,
-      "platform": ["youtube", "tiktok", "instagram", "facebook"]
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ]
     },
     "panjang": {
       "aktif": true,
-      "hari": ["Sel", "Jum"],
+      "hari": [
+        "Sel",
+        "Jum"
+      ],
       "antreanEpisode": [
         "01-dari-kurikulum-ke-jam-pertama"
       ],
       "episodeBerikutnyaIndex": 0,
       "nomorOtomatisBerikutnya": 2,
-      "platform": ["youtube", "facebook"]
+      "platform": [
+        "youtube",
+        "facebook"
+      ]
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "2",
+      "judul": "Video 2 · Rabu, 23 Des 2026 · Solusi · CTA simpan",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-21",
+      "jadwalLabel": "Sen, 2026-12-21 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "caption": {
+        "ytJudul": "Cara Biar Perkalian Nggak Cepat Lupa 🧠 | Meja Guru #shorts",
+        "ytDeskripsi": "Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology (perlu dicek).\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Kenapa perkalian hilang dalam semalam? 🤔 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-21T07:38:11.959Z"
+    },
     "panjang": null
   },
   "riwayat": []
