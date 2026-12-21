@@ -41,10 +41,10 @@
   "pekerjaanAktif": {
     "short": {
       "jenis": "short",
-      "target": "2",
-      "judul": "Video 2 · Rabu, 23 Des 2026 · Solusi · CTA simpan",
+      "target": "1",
+      "judul": "Video 1 · Senin, 21 Des 2026 · Masalah · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
       "tanggalTargetWIB": "2026-12-21",
       "jadwalLabel": "Sen, 2026-12-21 pukul 17:00 WIB",
       "platform": [
@@ -54,17 +54,13 @@
         "facebook"
       ],
       "caption": {
-        "ytJudul": "Cara Biar Perkalian Nggak Cepat Lupa 🧠 | Meja Guru #shorts",
-        "ytDeskripsi": "Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology (perlu dicek).\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "Kenapa perkalian hilang dalam semalam? 🤔 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
+        "ytJudul": "Kemarin Hafal, Hari Ini Lupa Semua 😵 | Meja Guru #shorts",
+        "ytDeskripsi": "Bima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar. Bagian 2 tayang Rabu.\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Kemarin hafal perkalian 7… hari ini lupa semua 😵\nBima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Kemarin hafal perkalian 7… hari ini lupa semua 😵\nBima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Kemarin hafal perkalian 7… hari ini lupa semua 😵 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-21T07:53:26.898Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-02.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-2/MG-02.mp4",
-      "releaseTag": "render-short-2",
-      "ukuranMB": 13.3
+      "diperbaruiPada": "2026-12-21T09:01:52.907Z"
     },
     "panjang": {
       "jenis": "panjang",
