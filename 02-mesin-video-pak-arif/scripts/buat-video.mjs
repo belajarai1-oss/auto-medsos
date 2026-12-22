@@ -261,7 +261,7 @@ const subtitle = potongan.map((p) => {
   return isi;
 });
 
-// ---------- Naskah -> adegan 3D (Upgrade kamera variatif, papan tulis hidup & gerak murid) ----------
+// ---------- Naskah -> adegan 3D + Sisipan Visual 2D (Upgrade v2) ----------
 const EKSPRESI_ARIF = {netral: 'netral', bingung: 'bingung', capek: 'gugup', ide: 'ide', senang: 'senang'};
 const MURID_BERNAMA = ['dimas', 'nara', 'bima', 'sasa'];
 const namaFile = (g) => path.basename(g, '.png');
@@ -272,17 +272,48 @@ const petaAdegan = (a, indeks, totalAdegan) => {
   const ekspresiArif = arif ? EKSPRESI_ARIF[arif.replace('arif_', '')] ?? 'netral' : 'netral';
   const adalahAkhir = indeks === totalAdegan - 1;
   const selLower = (a.sel || '').toLowerCase();
+  const teksPolos = a.teks.replace(/\*\*/g, '').trim();
+
+  // Deteksi otomatis kapan adegan memakai Visual 2D Penuh (memecah monoton & 100% terbaca di HP!)
+  let tampilan2d = null;
+  if (selLower.includes('papan')) {
+    const barisPapan = a.papanTulis?.length ? a.papanTulis : [teksPolos];
+    tampilan2d = {
+      jenis: 'papan',
+      judul: barisPapan.length > 1 ? barisPapan[0].replace(/\*\*/g, '') : (seri || 'KELAS 3B').toUpperCase(),
+      baris: barisPapan.length > 1 ? barisPapan.slice(1) : barisPapan,
+      catatan: teksPolos.length <= 42 ? teksPolos : undefined,
+    };
+  } else if (
+    selLower.includes('banding') ||
+    (a.papanTulis && a.papanTulis.length >= 2 && /kemarin|sebelum|salah|lama/i.test(a.papanTulis[0]))
+  ) {
+    const [atas, bawah] = a.papanTulis || teksPolos.split('·');
+    tampilan2d = {
+      jenis: 'banding',
+      judul: teksPolos.length <= 36 ? a.teks : `**${seri || 'PERBANDINGAN'}**`,
+      atasJudul: 'SEBELUMNYA ✓',
+      atasIsi: (atas || '').replace(/^kemarin\s*:?\s*/i, '').trim() || 'Semua terlihat lancar',
+      bawahJudul: 'TERNYATA... ✕',
+      bawahIsi: (bawah || '').replace(/^(pagi ini|hari ini|ternyata)\s*:?\s*/i, '').trim() || teksPolos,
+    };
+  } else if (a.kartu || /kartu riset/i.test(teksPolos)) {
+    const item = a.kartu ?? teksPolos.replace(/^KARTU RISET\s*:?\s*/i, '').split(' · ').map((s) => s.trim()).filter(Boolean);
+    tampilan2d = {
+      jenis: 'poin',
+      judul: /kartu riset/i.test(teksPolos) ? 'KARTU RISET 📚' : (seri || 'POIN KUNCI').toUpperCase(),
+      baris: item,
+    };
+  }
 
   let fokus;
-  if (selLower.includes('papan')) {
-    fokus = [{jenis: 'papan'}, {jenis: 'arifDekat'}];
-  } else if (murid.length) {
+  if (murid.length) {
     fokus = murid.slice(0, 2).map((n) => ({jenis: 'murid', nama: n}));
   } else if (nama.includes('kelas-dari-belakang')) {
     fokus = [{jenis: 'belakang'}];
   } else if (nama.includes('kelas-dari-mata-guru') || nama.includes('kelas-dari-mata-guru-tanpa-jendela')) {
     fokus = [{jenis: 'kelas'}];
-  } else if (adalahAkhir || ekspresiArif === 'bingung' || ekspresiArif === 'gugup') {
+  } else if (adalahAkhir) {
     fokus = [{jenis: 'arifDekat'}];
   } else {
     fokus = [{jenis: 'arif'}];
@@ -295,23 +326,21 @@ const petaAdegan = (a, indeks, totalAdegan) => {
   if (murid.includes('dimas')) aturMurid.dimas = {pose: 'berdiri', ekspresi: 'semangat'};
   if (murid.includes('nara')) aturMurid.nara = {ekspresi: 'malu'};
 
-  // Papan tulis dinamis: dari kolom tabel ke-4 jika ada, atau fallback ringkas dari seri & teks layar
-  const papanTulis =
-    a.papanTulis ??
-    [
-      seri ? seri.toUpperCase() : 'KELAS 3B',
-      `**${a.teks.replace(/\*\*/g, '').slice(0, 32)}**`,
-    ];
+  // Untuk adegan 3D vertikal, jaga teks papan tulis maksimal 2 baris super pendek (<=14 karakter) agar tidak terpotong!
+  const papanPendek = a.papanTulis
+    ? a.papanTulis.slice(0, 2).map((s) => (s.replace(/\*\*/g, '').length <= 16 ? s : s.slice(0, 16)))
+    : undefined;
 
   return {
     mulai: a.dari * skala,
     durasi: (a.sampai - a.dari) * skala,
-    judul: a.kartu ? '' : a.teks,
+    judul: tampilan2d ? '' : a.teks,
     fokus,
-    ekspresiArif: a.kartu ? 'ide' : ekspresiArif,
+    ekspresiArif: tampilan2d ? 'ide' : ekspresiArif,
     aturMurid,
-    kartu: a.kartu,
-    papanTulis,
+    kartu: null,
+    papanTulis: papanPendek,
+    tampilan2d,
   };
 };
 

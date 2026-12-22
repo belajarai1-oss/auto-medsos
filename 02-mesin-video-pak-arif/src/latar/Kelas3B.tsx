@@ -289,7 +289,7 @@ const DebuKapur: React.FC<{t: number}> = ({t}) => (
 );
 
 // ---------- Dinding depan: papan tulis dengan tulisan kapur dinamis ----------
-const useTeksturPapan = (baris?: string[]) =>
+const useTeksturPapan = (baris?: string[], sempit = false) =>
   useMemo(() => {
     if (!baris || baris.length === 0) return null;
     const c = document.createElement('canvas');
@@ -304,41 +304,38 @@ const useTeksturPapan = (baris?: string[]) =>
     g.fillRect(60, 40, 360, 120);
     g.fillRect(540, 170, 380, 110);
 
-    // Garis bawah dekoratif untuk judul baris pertama bila lebih dari 1 baris
+    // Di bingkai vertikal 9:16 (sempit=true), area papan yang tampak berada di sisi kiri-tengah
+    // tepat di atas/samping kepala guru (x ~ 340, lebar aman 360px) agar tidak terpotong tepi layar!
+    const pusatX = sempit ? 350 : c.width / 2;
+    const maxLebar = sempit ? 380 : c.width - 90;
+
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     const jumlah = baris.length;
-    const ukuranDasar = jumlah === 1 ? 82 : jumlah === 2 ? 64 : 50;
-    const jarak = c.height / (jumlah + 1);
+    const ukuranDasar = sempit ? (jumlah === 1 ? 54 : 40) : jumlah === 1 ? 82 : jumlah === 2 ? 64 : 50;
+    const awalY = sempit ? 42 : 0;
+    const tinggiArea = sempit ? 155 : c.height;
+    const jarak = tinggiArea / (jumlah + 1);
 
     baris.forEach((raw, idx) => {
       const sorot = raw.includes('**');
       const teks = raw.replace(/\*\*/g, '');
-      const ukuran = idx === 0 && jumlah > 1 ? Math.round(ukuranDasar * 0.9) : sorot ? Math.round(ukuranDasar * 1.15) : ukuranDasar;
+      const ukuran = idx === 0 && jumlah > 1 ? Math.round(ukuranDasar * 0.88) : sorot ? Math.round(ukuranDasar * 1.12) : ukuranDasar;
       g.font = `700 ${ukuran}px Fredoka, Nunito, sans-serif`;
       g.fillStyle = sorot ? WARNA.kuningPensil : '#FBF5E9';
       g.shadowColor = 'rgba(0,0,0,0.28)';
       g.shadowBlur = 4;
-      g.fillText(teks, c.width / 2, jarak * (idx + 1), c.width - 80);
-      if (idx === 0 && jumlah > 1) {
-        g.shadowBlur = 0;
-        g.strokeStyle = 'rgba(251,245,233,0.45)';
-        g.lineWidth = 4;
-        g.beginPath();
-        g.moveTo(c.width * 0.28, jarak * 1.45);
-        g.lineTo(c.width * 0.72, jarak * 1.45);
-        g.stroke();
-      }
+      g.fillText(teks, pusatX, awalY + jarak * (idx + 1), maxLebar);
     });
 
     const t = new CanvasTexture(c);
     t.colorSpace = SRGBColorSpace;
     return t;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baris?.join('|') ?? '']);
+  }, [baris?.join('|') ?? '', sempit]);
 
-const PapanTulis: React.FC<{teks?: string[]}> = ({teks}) => {
-  const teksturPapan = useTeksturPapan(teks);
+const PapanTulis: React.FC<{teks?: string[]; sempit?: boolean}> = ({teks, sempit = false}) => {
+  const teksturPapan = useTeksturPapan(teks, sempit);
   return (
     <group position={[0, 0, L.depan + 0.03]}>
       <Kotak p={[0, 1.95, 0]} s={[4.3, 1.55, 0.06]} w={K.kayuTua} />
@@ -478,6 +475,8 @@ export type Kelas3BProps = {
   aturMurid?: Partial<Record<NamaKhusus, Partial<MuridProps>>>;
   /** Tulisan kapur dinamis di papan tulis (pakai **teks** untuk sorot kuning). */
   papanTulis?: string[];
+  /** Mode vertikal 9:16 agar teks papan tulis tetap aman di bingkai HP. */
+  papanSempit?: boolean;
 };
 
 /** Posisi dunia kursi murid bernama (titik duduk), untuk diarahkan kamera. */
@@ -487,7 +486,7 @@ export const posisiMurid = (nama: NamaKhusus): [number, number, number] => {
   return [KOLOM_X[k], 0, BARIS_Z[b] + 0.5];
 };
 
-export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, aturMurid = {}, papanTulis}) => {
+export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, aturMurid = {}, papanTulis, papanSempit = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -495,7 +494,7 @@ export const Kelas3B: React.FC<Kelas3BProps> = ({bangku = true, murid = false, a
     <group>
       <Ruangan />
       <DindingJendela />
-      <PapanTulis teks={papanTulis} />
+      <PapanTulis teks={papanTulis} sempit={papanSempit} />
       <MejaGuru />
       <DindingKanan />
       <Kipas t={t} />

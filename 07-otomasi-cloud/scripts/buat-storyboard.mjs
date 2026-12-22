@@ -161,8 +161,8 @@ Aturan ketat (YPP-Safe & High-Retention YouTube):
 - 0-3 detik pertama WAJIB langsung HOOK konflik/pertanyaan nyata di kelas (tanpa basa-basi/salam pembuka!).
 - Sapaan di detik 5-10 WAJIB ringkas (1 kalimat): "Halo, aku guru baru yang belajar..." (sesuai topik).
 - Naskah suara WAJIB 115-135 kata (agar durasi 45-55 detik dengan suara Achird), bahasa lisan akrab ("aku"), kalimat pendek, bercerita ("Awalnya... Terus... Ternyata..."), dengan sudut pandang orisinal (hindari narasi klise/template agar lolos review monetisasi YouTube).
-- Buat 6-7 adegan dengan kamera BERBEDA-BEDA (anti monoton!): [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", atau "kotak teks".
-- Teks layar WAJIB singkat (maks 5-7 kata, 1 baris bersih). Sertakan "papanTulis" (teks kapur singkat, pisahkan baris dengan " / ").
+- Buat 6-7 adegan yang SELANG-SELING antara adegan 3D kelas & minimal 2 kartu visual 2D penuh (WAJIB pakai "papan tulis", "banding", atau "kotak teks" di 2-3 adegan tengah agar TIDAK monoton wajah guru terus!). Pilihan kode gambar: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", "banding", atau "kotak teks".
+- Teks layar WAJIB singkat (maks 5-6 kata, 1 baris bersih). Untuk kolom "papanTulis" pisahkan baris dengan " / " (mis. "TES PAGI / **7 × 8 = ???**" atau untuk adegan "banding": "Kemarin: 100% hafal / Pagi ini: lupa semua").
 - Judul YouTube harus memicu rasa penasaran (CTR tinggi) + deskripsi mencantumkan ajakan tonton versi lengkap (Related Video).
 - Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid, tanpa nasihat medis/hukum/finansial.
 
@@ -282,7 +282,8 @@ Daftar ide episode yang tersedia:
 ${daftarIde}
 
 Tugas: Buat 1 storyboard video YouTube panjang 16:9 bergaya campuran 3D Kelas 3B + 2D Infografis & Simulasi Benda dalam format adegan.json.
-Buat 8-10 segmen yang utuh (durasi ~3-5 menit, ramah kuota Gemini TTS gratis 10 permintaan/hari!).
+Target durasi WAJIB **8-10 MENIT PENUH** (agar optimal mengejar 4.000 jam tayang & iklan mid-roll YPP!), disusun tepat dalam **9 segmen** (tetap aman di kuota gratis Gemini TTS 10 permintaan/hari!).
+Karena hanya 9 segmen untuk 8-10 menit, narasi "teks" di SETIAP segmen WAJIB panjang dan mendalam: **135-165 kata (±55-65 detik)** per segmen, bercerita mengalir dengan contoh nyata di Kelas 3B, dialog singkat murid (Bima/Dimas/Sasa/Nara), langkah konkret, dan analogi sederhana yang mudah dicerna guru SD/MI.
 ${catatanRevisi ? `Catatan revisi pemilik: ${catatanRevisi}` : `Pilih ide episode ke-${nomorUrut} yang belum dibahas.`}
 
 Aturan WAJIB (Strategi 4.000 Jam Tayang & Lolos Monetisasi YPP):
