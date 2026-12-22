@@ -13,7 +13,7 @@
         "Sab",
         "Min"
       ],
-      "nomorBerikutnya": 1,
+      "nomorBerikutnya": 2,
       "platform": [
         "youtube",
         "tiktok",
@@ -39,35 +39,7 @@
     }
   },
   "pekerjaanAktif": {
-    "short": {
-      "jenis": "short",
-      "target": "1",
-      "judul": "Video 1 · Senin, 21 Des 2026 · Masalah · CTA komen",
-      "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
-      "tanggalTargetWIB": "2026-12-23",
-      "jadwalLabel": "Rab, 2026-12-23 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "tiktok",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "Kemarin Hafal, Hari Ini Lupa Semua 😵 | Meja Guru #shorts",
-        "ytDeskripsi": "Bima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar. Bagian 2 tayang Rabu.\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "Kemarin hafal perkalian 7… hari ini lupa semua 😵\nBima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "Kemarin hafal perkalian 7… hari ini lupa semua 😵\nBima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "Kemarin hafal perkalian 7… hari ini lupa semua 😵 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
-      },
-      "diperbaruiPada": "2026-12-22T10:04:15.750Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-01.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-1/MG-01.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-1/cover-short-1.jpg",
-      "releaseTag": "render-short-1",
-      "ukuranMB": 17.5
-    },
+    "short": null,
     "panjang": {
       "jenis": "panjang",
       "target": "01-dari-kurikulum-ke-jam-pertama",
@@ -91,5 +63,30 @@
       "diperbaruiPada": "2026-12-22T01:57:24.411Z"
     }
   },
-  "riwayat": []
+  "riwayat": [
+    {
+      "jenis": "short",
+      "target": "1",
+      "judul": "Video 1 · Senin, 21 Des 2026 · Masalah · CTA komen",
+      "selesaiPada": "2026-12-22T10:17:59.893Z",
+      "hasil": {
+        "youtube": {
+          "status": "GAGAL",
+          "pesan": "YouTube OAuth gagal: The provided client secret is invalid."
+        },
+        "tiktok": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret TIKTOK_ACCESS_TOKEN / REFRESH_TOKEN belum diisi."
+        },
+        "instagram": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret INSTAGRAM_ACCOUNT_ID / META_PAGE_ACCESS_TOKEN belum diisi."
+        },
+        "facebook": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret META_PAGE_ACCESS_TOKEN / FACEBOOK_PAGE_ID belum diisi."
+        }
+      }
+    }
+  ]
 }
