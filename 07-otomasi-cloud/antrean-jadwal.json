@@ -44,9 +44,9 @@
       "target": "1",
       "judul": "Video 1 · Senin, 21 Des 2026 · Masalah · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
-      "tanggalTargetWIB": "2026-12-22",
-      "jadwalLabel": "Sel, 2026-12-22 pukul 17:00 WIB",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "tanggalTargetWIB": "2026-12-23",
+      "jadwalLabel": "Rab, 2026-12-23 pukul 17:00 WIB",
       "platform": [
         "youtube",
         "tiktok",
@@ -61,7 +61,12 @@
         "fb": "Kemarin hafal perkalian 7… hari ini lupa semua 😵\nBima tanya, \"7 x 8 berapa, Pak?\" Padahal kemarin satu kelas lancar.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Kemarin hafal perkalian 7… hari ini lupa semua 😵 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-22T01:57:23.456Z"
+      "diperbaruiPada": "2026-12-22T10:04:15.750Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-01.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-1/MG-01.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-1/cover-short-1.jpg",
+      "releaseTag": "render-short-1",
+      "ukuranMB": 17.5
     },
     "panjang": {
       "jenis": "panjang",
