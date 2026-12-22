@@ -10,6 +10,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
+import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {uploadYouTube} from './upload-youtube.mjs';
 import {uploadFacebook} from './upload-facebook.mjs';
 import {uploadInstagram} from './upload-instagram.mjs';
@@ -36,9 +37,48 @@ const ambilArg = (kunci, def = '') => {
 
 const modeCron17 = args.includes('--khusus-tayang-17wib');
 const jenisArg = ambilArg('jenis', '');
+const targetArg = ambilArg('target', '');
 const modeArg = ambilArg('mode', 'jadwal');
 
 const antrean = JSON.parse(fs.readFileSync(FILE_ANTREAN, 'utf8'));
+
+async function pulihkanDariGitHubRelease(jenis, target) {
+  const repo = process.env.GITHUB_REPOSITORY || 'belajarai1-oss/auto-medsos';
+  const tagNama = `render-${jenis}-${String(target).replace(/[^a-zA-Z0-9._-]/g, '-')}`;
+  const headers = {'User-Agent': 'MejaGuruBot/1.0', Accept: 'application/vnd.github+json'};
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+
+  const res = await fetch(`https://api.github.com/repos/${repo}/releases/tags/${encodeURIComponent(tagNama)}`, {headers});
+  if (!res.ok) return null;
+  const rel = await res.json().catch(() => null);
+  const assets = rel?.assets || [];
+  const mp4 = assets.find((a) => /\.mp4$/i.test(a.name));
+  const cover = assets.find((a) => /\.(jpe?g|png)$/i.test(a.name));
+  if (!mp4) return null;
+
+  let judul = `${jenis === 'short' ? `Meja Guru Short #${target}` : target}`;
+  let caption;
+  if (jenis === 'short') {
+    caption = ambilCaptionShort(ROOT, Number(target), judul);
+    judul = caption.ytJudul || judul;
+  } else {
+    const fileAdegan = path.join(ROOT, '03-episode-dan-naskah', 'youtube-dari-kebijakan-ke-kelas', target, 'adegan.json');
+    const dataAdegan = fs.existsSync(fileAdegan) ? JSON.parse(fs.readFileSync(fileAdegan, 'utf8')) : {judul: target};
+    judul = dataAdegan.judul || target;
+    caption = buatCaptionPanjang(judul, dataAdegan.catatan);
+  }
+  return {
+    jenis,
+    target: String(target),
+    judul,
+    status: 'MENUNGGU_SETUJU_UPLOAD',
+    videoUrl: mp4.browser_download_url,
+    coverUrl: cover?.browser_download_url || null,
+    releaseTag: tagNama,
+    platform: antrean.jadwal[jenis]?.platform || ['youtube'],
+    caption,
+  };
+}
 
 async function pastikanFileVideoLokal(kerja) {
   if (kerja.fileRelatif) {
@@ -79,9 +119,30 @@ async function unduhCoverJikaAda(kerja) {
 }
 
 async function prosesSatuPekerjaan(jenis, mode) {
-  const kerja = antrean.pekerjaanAktif?.[jenis];
+  let kerja = antrean.pekerjaanAktif?.[jenis];
+  const targetDipakai = targetArg || kerja?.target || '';
+
+  // Jika user klik ulang tombol Upload (mis. setelah perbaiki secret) atau state belum tersimpan,
+  // pulihkan otomatis video & cover dari GitHub Release yang sudah jadi (tanpa perlu render ulang!)
+  if ((!kerja || !kerja.videoUrl || (targetArg && String(kerja.target) !== String(targetArg))) && targetDipakai) {
+    const pulih = await pulihkanDariGitHubRelease(jenis, targetDipakai);
+    if (pulih) {
+      console.log(`♻️ Memulihkan video & cover dari GitHub Release (${pulih.releaseTag})...`);
+      kerja = {
+        ...(kerja && String(kerja.target) === String(targetDipakai) ? kerja : {}),
+        ...pulih,
+        hasilUpload: {},
+      };
+      antrean.pekerjaanAktif[jenis] = kerja;
+    }
+  }
+
   if (!kerja) {
-    console.log(`ℹ️ Tidak ada pekerjaan aktif untuk ${jenis}.`);
+    const msg = `⚠️ Tidak menemukan video siap upload untuk ${jenis} (${targetDipakai || '-'}).`;
+    console.log(msg);
+    if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+      await kirimPesanTelegram(msg);
+    }
     return;
   }
 
@@ -217,19 +278,29 @@ async function prosesSatuPekerjaan(jenis, mode) {
 }
 
 // ---------- Eksekusi utama ----------
-if (modeCron17) {
-  const wib = sekarangWIB();
-  console.log(`🕔 Cron 17:00 WIB aktif (${wib.tanggalISO})`);
-  for (const jenis of ['short', 'panjang']) {
-    const kerja = antrean.pekerjaanAktif?.[jenis];
-    if (kerja && kerja.status === 'TERJADWAL_17WIB' && kerja.tanggalTargetWIB <= wib.tanggalISO) {
-      await prosesSatuPekerjaan(jenis, 'sekarang');
+try {
+  if (modeCron17) {
+    const wib = sekarangWIB();
+    console.log(`🕔 Cron 17:00 WIB aktif (${wib.tanggalISO})`);
+    for (const jenis of ['short', 'panjang']) {
+      const kerja = antrean.pekerjaanAktif?.[jenis];
+      if (kerja && kerja.status === 'TERJADWAL_17WIB' && kerja.tanggalTargetWIB <= wib.tanggalISO) {
+        await prosesSatuPekerjaan(jenis, 'sekarang');
+      }
     }
+  } else {
+    if (!jenisArg) {
+      console.error('⛔ Sertakan --jenis=short atau --jenis=panjang (atau --khusus-tayang-17wib).');
+      process.exit(1);
+    }
+    await prosesSatuPekerjaan(jenisArg, modeArg);
   }
-} else {
-  if (!jenisArg) {
-    console.error('⛔ Sertakan --jenis=short atau --jenis=panjang (atau --khusus-tayang-17wib).');
-    process.exit(1);
+} catch (err) {
+  console.error('⛔ Error upload-semua:', err);
+  if (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    await kirimPesanTelegram(
+      `❌ <b>Upload GAGAL (${escHTML(jenisArg || 'cron17')})</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
+    ).catch(() => {});
   }
-  await prosesSatuPekerjaan(jenisArg, modeArg);
+  process.exit(1);
 }

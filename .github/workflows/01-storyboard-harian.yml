@@ -62,5 +62,8 @@ jobs:
           git add 07-otomasi-cloud/antrean-jadwal.json 07-otomasi-cloud/bank-riset.json 03-episode-dan-naskah/
           if ! git diff --cached --quiet; then
             git commit -m "chore(otomasi): perbarui storyboard, bank riset & antrean [skip ci]"
-            git push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push origin main && break
+              sleep 3
+            done
           fi

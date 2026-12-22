@@ -48,7 +48,7 @@ export function buatCaptionPanjang(judul, catatan = '') {
   const deskripsi = [
     judul,
     catatan ? `\n${catatan}` : '',
-    '\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.',
+    '\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.',
     '\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!',
     '\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru',
   ]

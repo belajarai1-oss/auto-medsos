@@ -520,27 +520,37 @@ async function prosesPanjang(antrean) {
 }
 
 // ---------- Eksekusi utama ----------
-const antrean = bacaAntrean();
-const wib = sekarangWIB();
-console.log(`🕒 Waktu WIB sekarang: ${wib.hariKode}, ${wib.tanggalISO} ${String(wib.jam).padStart(2, '0')}:${String(wib.menit).padStart(2, '0')}`);
+try {
+  const antrean = bacaAntrean();
+  const wib = sekarangWIB();
+  console.log(`🕒 Waktu WIB sekarang: ${wib.hariKode}, ${wib.tanggalISO} ${String(wib.jam).padStart(2, '0')}:${String(wib.menit).padStart(2, '0')}`);
 
-const jalankanShort =
-  jenisArg === 'short' ||
-  (jenisArg === 'otomatis' && antrean.jadwal.short.aktif && antrean.jadwal.short.hari.includes(wib.hariKode));
+  const jalankanShort =
+    jenisArg === 'short' ||
+    (jenisArg === 'otomatis' && antrean.jadwal.short.aktif && antrean.jadwal.short.hari.includes(wib.hariKode));
 
-const jalankanPanjang =
-  jenisArg === 'panjang' ||
-  (jenisArg === 'otomatis' && antrean.jadwal.panjang.aktif && antrean.jadwal.panjang.hari.includes(wib.hariKode));
+  const jalankanPanjang =
+    jenisArg === 'panjang' ||
+    (jenisArg === 'otomatis' && antrean.jadwal.panjang.aktif && antrean.jadwal.panjang.hari.includes(wib.hariKode));
 
-if (!jalankanShort && !jalankanPanjang) {
-  console.log(`ℹ️ Tidak ada jadwal storyboard untuk hari ${wib.hariKode}.`);
-  process.exit(0);
-}
+  if (!jalankanShort && !jalankanPanjang) {
+    console.log(`ℹ️ Tidak ada jadwal storyboard untuk hari ${wib.hariKode}.`);
+    process.exit(0);
+  }
 
-if (jalankanShort) await prosesShort(antrean);
-if (jalankanPanjang) await prosesPanjang(antrean);
+  if (jalankanShort) await prosesShort(antrean);
+  if (jalankanPanjang) await prosesPanjang(antrean);
 
-if (!dryRun) {
-  simpanAntrean(antrean);
-  console.log('💾 antrean-jadwal.json diperbarui.');
+  if (!dryRun) {
+    simpanAntrean(antrean);
+    console.log('💾 antrean-jadwal.json diperbarui.');
+  }
+} catch (err) {
+  console.error('⛔ Error buat-storyboard:', err);
+  if (!dryRun && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
+    await kirimPesanTelegram(
+      `❌ <b>Gagal menyiapkan storyboard (${escHTML(jenisArg)})</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
+    ).catch(() => {});
+  }
+  process.exit(1);
 }
