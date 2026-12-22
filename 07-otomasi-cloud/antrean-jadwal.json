@@ -67,6 +67,32 @@
     {
       "jenis": "short",
       "target": "1",
+      "judul": "Kemarin Hafal, Hari Ini Lupa Semua 😵 | Meja Guru #shorts",
+      "selesaiPada": "2026-12-22T23:24:11.921Z",
+      "hasil": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "UFLyrOLDdGk",
+          "url": "https://youtu.be/UFLyrOLDdGk",
+          "pesan": "Langsung tayang publik"
+        },
+        "tiktok": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret TIKTOK_ACCESS_TOKEN / REFRESH_TOKEN belum diisi."
+        },
+        "instagram": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret INSTAGRAM_ACCOUNT_ID / META_PAGE_ACCESS_TOKEN belum diisi."
+        },
+        "facebook": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret META_PAGE_ACCESS_TOKEN / FACEBOOK_PAGE_ID belum diisi."
+        }
+      }
+    },
+    {
+      "jenis": "short",
+      "target": "1",
       "judul": "Video 1 · Senin, 21 Des 2026 · Masalah · CTA komen",
       "selesaiPada": "2026-12-22T10:17:59.893Z",
       "hasil": {
