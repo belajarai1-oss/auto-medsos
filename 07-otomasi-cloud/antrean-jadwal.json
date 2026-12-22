@@ -30,7 +30,7 @@
       "antreanEpisode": [
         "01-dari-kurikulum-ke-jam-pertama"
       ],
-      "episodeBerikutnyaIndex": 0,
+      "episodeBerikutnyaIndex": 1,
       "nomorOtomatisBerikutnya": 2,
       "platform": [
         "youtube",
@@ -40,30 +40,27 @@
   },
   "pekerjaanAktif": {
     "short": null,
-    "panjang": {
+    "panjang": null
+  },
+  "riwayat": [
+    {
       "jenis": "panjang",
       "target": "01-dari-kurikulum-ke-jam-pertama",
       "judul": "Dari Kurikulum ke Jam Pelajaran Pertama",
-      "sumber": "episode-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
-      "tanggalTargetWIB": "2026-12-22",
-      "jadwalLabel": "Sel, 2026-12-22 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "Dari Kurikulum ke Jam Pelajaran Pertama | Meja Guru",
-        "ytDeskripsi": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nVersi upgrade hybrid 3D Kelas 3B + 2D infografis & simulasi benda konkret (tanpa nama Pak Arif).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "fb": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nVersi upgrade hybrid 3D Kelas 3B + 2D infografis & simulasi benda konkret (tanpa nama Pak Arif).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "ig": "Dari Kurikulum ke Jam Pelajaran Pertama\n\nVersi upgrade hybrid 3D Kelas 3B + 2D infografis & simulasi benda konkret (tanpa nama Pak Arif).\n\nHalo teman semeja! Bareng Pak Arif kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "tiktok": "Dari Kurikulum ke Jam Pelajaran Pertama #mejaguru #gurusd #tipsmengajar"
-      },
-      "diperbaruiPada": "2026-12-22T01:57:24.411Z"
-    }
-  },
-  "riwayat": [
+      "selesaiPada": "2026-12-22T23:25:52.043Z",
+      "hasil": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "qqs5U-nUNe0",
+          "url": "https://youtu.be/qqs5U-nUNe0",
+          "pesan": "Langsung tayang publik + Thumbnail terpasang"
+        },
+        "facebook": {
+          "status": "BELUM_DIATUR",
+          "pesan": "Secret META_PAGE_ACCESS_TOKEN / FACEBOOK_PAGE_ID belum diisi."
+        }
+      }
+    },
     {
       "jenis": "short",
       "target": "1",
