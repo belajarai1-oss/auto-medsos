@@ -39,7 +39,45 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "2",
+      "judul": "Video 2 · Rabu, 23 Des 2026 · Solusi · CTA simpan",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-23",
+      "jadwalLabel": "Rab, 2026-12-23 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "seri": "3 · Hafal Lalu Lupa",
+          "sitasi": "Cepeda, Pashler, Vul, Wixted & Rohrer (2006)",
+          "urlGratis": "https://www.gwern.net/docs/www/uweb.cas.usf.edu/f1052ecdd92f0ecc3f57bdd890a4a6558483ec45.pdf",
+          "jenisTautan": "PDF/Artikel Gratis ✅",
+          "catatan": "Tinjauan 317 eksperimen. Pesertanya kebanyakan dewasa, bukan anak SD"
+        },
+        {
+          "seri": "3 · Hafal Lalu Lupa",
+          "sitasi": "Karpicke, Blunt & Smith (2016)",
+          "urlGratis": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.00350/pdf",
+          "jenisTautan": "PDF/Artikel Gratis ✅",
+          "catatan": "Murid SD. Bahannya daftar kata, bukan perkalian"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Cara Biar Perkalian Nggak Cepat Lupa 🧠 | Meja Guru #shorts",
+        "ytDeskripsi": "Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology (perlu dicek).\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Kenapa perkalian hilang dalam semalam? 🤔\nTernyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Kenapa perkalian hilang dalam semalam? 🤔 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-23T01:55:38.766Z"
+    },
     "panjang": null
   },
   "riwayat": [
