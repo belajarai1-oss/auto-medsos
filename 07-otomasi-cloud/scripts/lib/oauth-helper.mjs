@@ -62,10 +62,11 @@ export function simpanKeEnvLokal(pasangan) {
 export function bukaBrowser(url) {
   try {
     if (process.platform === 'win32') {
-      // Gunakan PowerShell parameter terpisah agar karakter '&' di query URL tidak terpotong oleh cmd.exe
+      // Single-quoted string di PowerShell aman dari karakter '&', '$', '%' di query URL
+      const aman = String(url).replace(/'/g, "''");
       const child = spawn(
         'powershell.exe',
-        ['-NoProfile', '-NonInteractive', '-Command', '& { param($u) Start-Process $u }', url],
+        ['-NoProfile', '-NonInteractive', '-Command', `Start-Process '${aman}'`],
         {detached: true, stdio: 'ignore', windowsHide: true},
       );
       child.unref();
