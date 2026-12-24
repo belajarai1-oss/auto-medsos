@@ -44,7 +44,7 @@
       "target": "3",
       "judul": "Video 3 · Jumat, 25 Des 2026 · Praktik · CTA follow",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2026-12-24",
       "jadwalLabel": "Kam, 2026-12-24 pukul 17:00 WIB",
       "platform": [
@@ -61,7 +61,12 @@
         "fb": "Kartu kilat: 3 fakta, 3 menit, tiap pagi ⚡\nJawab dulu, baru kartunya dibalik. Hari ketiga, Sasa teriak duluan, \"56!\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Kartu kilat: 3 fakta, 3 menit, tiap pagi ⚡ Follow ya ➕ Seri berikutnya mulai Senin. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-24T01:56:17.789Z"
+      "diperbaruiPada": "2026-12-24T03:20:07.971Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-03.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-3/MG-03.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-3/cover-short-3.jpg",
+      "releaseTag": "render-short-3",
+      "ukuranMB": 8
     },
     "panjang": null
   },
