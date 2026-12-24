@@ -39,7 +39,30 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "3",
+      "judul": "Video 3 · Jumat, 25 Des 2026 · Praktik · CTA follow",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-24",
+      "jadwalLabel": "Kam, 2026-12-24 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [],
+      "caption": {
+        "ytJudul": "Kartu Kilat 3 Menit Tiap Pagi ⚡ | Meja Guru #shorts",
+        "ytDeskripsi": "Jawab dulu, baru kartunya dibalik. Hari ketiga, Sasa teriak duluan, \"56!\" Seri berikutnya mulai Senin.\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Kartu kilat: 3 fakta, 3 menit, tiap pagi ⚡\nJawab dulu, baru kartunya dibalik. Hari ketiga, Sasa teriak duluan, \"56!\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Kartu kilat: 3 fakta, 3 menit, tiap pagi ⚡\nJawab dulu, baru kartunya dibalik. Hari ketiga, Sasa teriak duluan, \"56!\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Kartu kilat: 3 fakta, 3 menit, tiap pagi ⚡ Follow ya ➕ Seri berikutnya mulai Senin. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-24T01:56:17.789Z"
+    },
     "panjang": null
   },
   "riwayat": [
