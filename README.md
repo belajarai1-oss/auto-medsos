@@ -21,6 +21,7 @@ Aturan karakter dan konten ada di **`02-mesin-video-pak-arif/CLAUDE.md`**. Baca 
 | `05-produk-digital/` | Paket Main Perkalian Kelas 3 (PDF) | ✅ Selesai |
 | `06-dokumen-dan-skill-claude/dokumen/` | Salinan Word 6 dokumen dari Claude: Konsep Final, Konsep, Panduan Identitas, 30 Ide Konten, Cerita Musim 1, Panduan Video Claude Code | ✅ Disalin 19 Des 2026 |
 | `06-dokumen-dan-skill-claude/skill/` | Salinan skill `mejaguru-konten` dan `style-mejaguru` (SKILL.md) | ✅ Disalin 19 Des 2026 |
+| `07-otomasi-cloud/` | Otomasi GitHub Actions + bot Telegram: storyboard → setuju → render → unggah. Panduan: `PANDUAN-SETUP-GRATIS.md` | ✅ Jalan · ⬜ TikTok perlu login ulang |
 
 ## Belum dikerjakan (urut dari yang paling penting)
 1. **Seri 3-10:** baca 10 rujukan riset (tautan di `paket-bulan-1/rujukan-riset.md`), jalankan `npm run buat-video -- <nomor>` untuk 24 video, cek hasilnya, lalu jadwalkan. Panduannya ada di `paket-bulan-1/cara-buat-dan-jadwalkan.md`.

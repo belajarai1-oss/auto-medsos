@@ -76,24 +76,70 @@ function bacaShortDariMarkdown(nomor) {
   return {judul, teksSuara, adegan, catatan};
 }
 
-async function panggilGeminiTeks(prompt) {
-  const kunci = process.env.GEMINI_API_KEY;
+// Google bisa menutup model lama sewaktu-waktu, jadi dicoba berurutan sampai ada yang berhasil.
+const MODEL_TEKS = [
+  process.env.GEMINI_TEXT_MODEL,
+  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-flash-latest',
+].filter((m, i, a) => m && a.indexOf(m) === i);
+const BATAS_PER_MODEL_MS = 90_000;
+const BATAS_TOTAL_MS = 210_000; // workflow dibatasi 10 menit untuk short + panjang
+
+// periksa(hasil) mengembalikan teks masalah bila isi JSON tidak lengkap, atau '' bila aman.
+async function panggilGeminiTeks(prompt, periksa = () => '') {
+  const kunci = (process.env.GEMINI_API_KEY || '').trim();
   if (!kunci) throw new Error('GEMINI_API_KEY belum diisi untuk generate storyboard AI.');
-  const model = process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash';
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json', 'x-goog-api-key': kunci},
-    body: JSON.stringify({
-      contents: [{parts: [{text: prompt}]}],
-      generationConfig: {responseMimeType: 'application/json', temperature: 0.7},
-    }),
-  });
-  const data = await res.json().catch(() => ({}));
-  const teks = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!res.ok || !teks) {
-    throw new Error(`Gemini gagal (${res.status}): ${data?.error?.message || 'kosong'}`);
+  const tenggat = Date.now() + BATAS_TOTAL_MS;
+  const daftarGagal = [];
+
+  for (const model of MODEL_TEKS) {
+    const sisa = tenggat - Date.now();
+    if (sisa < 5_000) {
+      daftarGagal.push('waktu habis');
+      break;
+    }
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'x-goog-api-key': kunci},
+        signal: AbortSignal.timeout(Math.min(BATAS_PER_MODEL_MS, sisa)),
+        body: JSON.stringify({
+          contents: [{parts: [{text: prompt}]}],
+          generationConfig: {responseMimeType: 'application/json', temperature: 0.7},
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(`${res.status} ${data?.error?.message || 'error'}`);
+      const teks = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
+      if (!teks) throw new Error('jawaban kosong');
+      const hasil = JSON.parse(teks);
+      const masalah = periksa(hasil);
+      if (masalah) throw new Error(masalah);
+      console.log(`🤖 Storyboard dibuat dengan model ${model}.`);
+      return hasil;
+    } catch (err) {
+      const pesan = `${model}: ${err.message.slice(0, 120)}`;
+      daftarGagal.push(pesan);
+      console.warn(`⚠️ Gemini ${pesan}`);
+    }
   }
-  return JSON.parse(teks);
+  throw new Error(`Semua model Gemini gagal. ${daftarGagal.join(' | ')}`);
+}
+
+function periksaShort(hasil) {
+  if (!hasil?.judulRingkas || !hasil?.naskahSuara) return 'judul atau naskah suara kosong';
+  if (!Array.isArray(hasil.adegan) || hasil.adegan.length < 5) return 'adegan kurang dari 5';
+  return '';
+}
+
+function periksaPanjang(hasil) {
+  if (!hasil?.judul) return 'judul kosong';
+  if (!Array.isArray(hasil.segmen) || hasil.segmen.length < 7) return 'segmen kurang dari 7';
+  if (hasil.segmen.some((s) => typeof s?.teks !== 'string' || !s.teks.trim())) return 'ada segmen tanpa narasi';
+  return '';
 }
 
 const TOPIK_RISET_SD = [
@@ -187,7 +233,7 @@ Balas HANYA dalam JSON valid dengan skema:
   "ytDeskripsi": "Deskripsi singkat YouTube Shorts beserta tagar"
 }`;
 
-  const hasil = await panggilGeminiTeks(prompt);
+  const hasil = await panggilGeminiTeks(prompt, periksaShort);
   const wib = sekarangWIB();
   const blokMarkdown = [
     '',
@@ -337,7 +383,7 @@ Balas HANYA JSON valid:
   ]
 }`;
 
-  const hasil = await panggilGeminiTeks(prompt);
+  const hasil = await panggilGeminiTeks(prompt, periksaPanjang);
   const slugBersih =
     (hasil.slug || `episode-${String(nomorUrut).padStart(2, '0')}`)
       .toLowerCase()
@@ -520,6 +566,15 @@ async function prosesPanjang(antrean) {
   }
 }
 
+async function laporkanGagal(jenis, err) {
+  console.error(`⛔ Error buat-storyboard (${jenis}):`, err);
+  if (dryRun || !process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) return;
+  const cobaLagi = jenis === 'short' || jenis === 'panjang' ? `\nCoba lagi: /buat_${jenis}` : '';
+  await kirimPesanTelegram(
+    `❌ <b>Gagal menyiapkan storyboard (${escHTML(jenis)})</b>\nPenyebab: <code>${escHTML(err.message)}</code>${cobaLagi}`,
+  ).catch(() => {});
+}
+
 // ---------- Eksekusi utama ----------
 try {
   const antrean = bacaAntrean();
@@ -539,19 +594,26 @@ try {
     process.exit(0);
   }
 
-  if (jalankanShort) await prosesShort(antrean);
-  if (jalankanPanjang) await prosesPanjang(antrean);
-
-  if (!dryRun) {
-    simpanAntrean(antrean);
-    console.log('💾 antrean-jadwal.json diperbarui.');
+  // Tiap jenis berdiri sendiri: kegagalan video panjang tidak boleh membatalkan short, dan sebaliknya.
+  const tugas = [
+    ...(jalankanShort ? [['short', prosesShort]] : []),
+    ...(jalankanPanjang ? [['panjang', prosesPanjang]] : []),
+  ];
+  for (const [jenis, proses] of tugas) {
+    const pekerjaanLama = antrean.pekerjaanAktif[jenis];
+    try {
+      await proses(antrean);
+    } catch (err) {
+      antrean.pekerjaanAktif[jenis] = pekerjaanLama;
+      process.exitCode = 1;
+      await laporkanGagal(jenis, err);
+    }
+    if (!dryRun) {
+      simpanAntrean(antrean);
+      console.log(`💾 antrean-jadwal.json diperbarui (${jenis}).`);
+    }
   }
 } catch (err) {
-  console.error('⛔ Error buat-storyboard:', err);
-  if (!dryRun && process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID) {
-    await kirimPesanTelegram(
-      `❌ <b>Gagal menyiapkan storyboard (${escHTML(jenisArg)})</b>\nPenyebab: <code>${escHTML(err.message)}</code>`,
-    ).catch(() => {});
-  }
-  process.exit(1);
+  process.exitCode = 1;
+  await laporkanGagal(jenisArg, err);
 }
