@@ -58,14 +58,8 @@ jobs:
       - name: Simpan status antrean, bank riset & naskah baru ke repo
         # Tetap simpan yang berhasil walau salah satu jenis video gagal
         if: ${{ !cancelled() }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          git config user.name "Meja Guru Bot"
-          git config user.email "bot@mejaguru.local"
-          git add 07-otomasi-cloud/antrean-jadwal.json 07-otomasi-cloud/bank-riset.json 03-episode-dan-naskah/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): perbarui storyboard, bank riset & antrean [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 3
-            done
-          fi
+          node 07-otomasi-cloud/scripts/simpan-ke-repo.mjs "chore(otomasi): perbarui storyboard, bank riset & antrean [skip ci]" 07-otomasi-cloud/antrean-jadwal.json 07-otomasi-cloud/bank-riset.json 03-episode-dan-naskah/

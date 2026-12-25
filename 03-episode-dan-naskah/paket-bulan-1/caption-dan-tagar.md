@@ -91,35 +91,27 @@ Deskripsi: Jawab dulu, baru kartunya dibalik. Hari ketiga, Sasa teriak duluan, "
 
 ---
 
-## Video 4 · Jum, 2026-12-25 · Tutor Sebaya di Kelas
+## Video 4 · Senin, 28 Des · Hadiah Bikin Rebutan (1/3)
 **IG**
 ```
-Pernah merasa kewalahan karena kecepatan belajar murid beda jauh? 🤯
+"Yang diam dapat permen!" Lima menit kemudian… ricuh 🍬
+Permen habis, kelas rebutan. Dimas tanya, "Kalau nggak ada permen, ngapain diam?" Kas kelas tinggal Rp12.000.
 
-Satu sisi Sasa sudah bosan karena selesai duluan, di sisi lain Nara masih kesulitan memahami kata. Ternyata solusinya adalah membiarkan mereka saling bantu melalui ClassWide Peer Tutoring (CWPT).
+Kalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇
+Jawaban terbaik kupraktikkan dan kusebut namamu.
 
-Berdasarkan riset Tim Peneliti (2007), metode ini efektif banget buat memberikan feedback instan yang kadang nggak terkejar kalau cuma mengandalkan guru sendirian. Plus, bahasa antar murid biasanya lebih mudah mereka pahami!
-
-Teman semeja, punya tips atau kriteria khusus saat memasangkan murid? Sharing di bawah yuk! 👇✨
-
-#MejaGuru #GuruSD #ManajemenKelas #TutorSebaya #CeritaGuru #GuruBaru #PendidikanDasar
+Bagian 2 tayang Rabu.
+#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
 ```
 **TikTok**
 ```
-Murid selesai tugas nggak barengan? Coba teknik ini! 📖✨ #MejaGuru #GuruSD #TutorSebaya #ManajemenKelas #GuruBaru #TipsGuru
+"Yang diam dapat permen!" Lima menit kemudian… ricuh 🍬 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru
 ```
 **YT**
 ```
-Judul: Cara Mengatasi Kecepatan Belajar Murid yang Berbeda di Kelas 3B! 👓 #shorts
-Deskripsi: Menghadapi gap kecepatan belajar murid memang menantang. Yuk, coba teknik ClassWide Peer Tutoring (CWPT) agar kelas lebih aktif dan inklusif! 
-
-Tonton versi lengkapnya di video terkait ya, teman semeja! 
-
-#MejaGuru #GuruSD #PendidikanDasar #Shorts
-
-Rujukan gratis:
-- Tim Peneliti (2007): https://files.eric.ed.gov/fulltext/ED499239.pdf
-- Durisko dkk. (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13489781/
+Judul: Janji Permen, Kelas Malah Ricuh 🍬 | Meja Guru #shorts
+Deskripsi: Permen habis, kelas rebutan. Dimas tanya, "Kalau nggak ada permen, ngapain diam?" Kas kelas tinggal Rp12.000. Bagian 2 tayang Rabu.
+#mejaguru #gurusd #tipsmengajar #shorts
 ```
 
 ---

@@ -410,23 +410,3 @@ Durasi target: 35 detik
 
 **Naskah suara (±80 kata):**
 Kemarin aku belajar: kabari rutin, jangan cuma saat ada masalah. Halo, aku guru baru yang belajar bicara dengan wali murid. Aku bikin pesan tiga bagian. Satu, kabar baik. Dua, yang sedang dilatih. Tiga, cara Ibu bisa membantu di rumah. Malamnya Ibu Dimas membalas, "Terima kasih, Pak." Ini akhir Musim 1. Terima kasih sudah jadi teman semejaku. Follow, ya, Musim 2 segera mulai.
-
----
-
-# OTOMATIS · Seri "Manajemen Kelas 3B"
-
-## Video 4 · Jum, 2026-12-25 · Tutor Sebaya di Kelas · CTA komen
-Durasi target: 50 detik
-
-| Detik | Gambar | Teks layar | Papan tulis |
-|---|---|---|---|
-| 0-6 | [B] sasa | Satu beres, satu masih macet? | SESI BACA / **KOK BEDA SPEED?** |
-| 6-12 | [A] arif_netral | Halo, aku **guru baru** 👓 | KELAS 3B / **TUTOR SEBAYA** |
-| 12-21 | [C] kelas-dari-mata-guru | Nara macet, Sasa malah ngantuk. | KONDISI KELAS / **ADA GAP** |
-| 21-30 | banding | Solusinya: Belajar bareng teman! | GURU JELASKAN / **TEMAN BANTU** |
-| 30-38 | [B] bima | Bima jadi tutor buat Nara. | FEEDBACK / **LEBIH NYAMBUNG** |
-| 38-44 | [A] arif_ide | Riset bilang ini efektif banget! | TIM PENELITI (2007) / **CWPT ✓** |
-| 44-50 | [A] arif_senang | **Gimana cara pasangkannya? 👇** | MEJA GURU / **BAGI TIPS 👇** |
-
-**Naskah suara (dibuat otomatis AI):**
-Kenapa ya, setiap sesi membaca mandiri, si Sasa sudah nguap bosan karena selesai duluan, tapi si Nara masih berjuang di halaman pertama? Jujur, aku sempat bingung bagi waktunya biar adil. Halo, aku guru baru yang belajar cara bikin satu kelas kompak belajar bareng tanpa ada yang merasa tertinggal. Ternyata, rahasianya bukan di aku, tapi di mereka sendiri. Aku coba teknik ClassWide Peer Tutoring dari riset Tim Peneliti tahun dua ribu tujuh. Konsepnya sederhana: si cepat membantu si lambat. Awalnya aku takut mereka malah main, tapi ternyata pas Bima bantu Nara, komunikasinya jauh lebih nyambung daripada sama aku! Murid jadi dapat umpan balik instan dan merasa lebih berdaya. Kelas jadi lebih hidup dan nggak ada lagi yang bengong. Teman semeja, gimana cara kalian pasangkan murid biar nggak malah berantem? Tulis di kolom komentar ya!

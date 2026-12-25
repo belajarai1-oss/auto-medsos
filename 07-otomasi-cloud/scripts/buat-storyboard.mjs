@@ -176,7 +176,33 @@ function formatBlokRisetTelegram(daftarRiset = []) {
   ];
 }
 
+// Mengganti bagian "## Video N" yang sudah ada di tempatnya (judul bagian dipertahankan) dan membuang
+// salinan gandanya. Mengembalikan null bila nomor itu belum ada.
+// Tanpa ini, versi baru menumpuk di akhir file sementara mesin render tetap membaca versi lama.
+function gantiBagianVideo(teks, nomor, barisIsi) {
+  const baris = teks.split('\n');
+  const awal = `## Video ${nomor} ·`;
+  const batas = (mulai) => {
+    const i = baris.findIndex((b, n) => n > mulai && /^(## |# |---)/.test(b));
+    return i < 0 ? baris.length : i;
+  };
+  const pertama = baris.findIndex((b) => b.startsWith(awal));
+  if (pertama < 0) return null;
+  for (;;) {
+    const ganda = baris.findIndex((b, n) => n > pertama && b.startsWith(awal));
+    if (ganda < 0) break;
+    const akhir = batas(ganda);
+    let mulai = ganda;
+    while (mulai > pertama + 1 && (baris[mulai - 1] === '' || baris[mulai - 1] === '---' || baris[mulai - 1].startsWith('# OTOMATIS ·'))) mulai--;
+    baris.splice(mulai, akhir - mulai, '');
+  }
+  const akhir = batas(pertama);
+  baris.splice(pertama + 1, akhir - pertama - 1, ...barisIsi, '');
+  return baris.join('\n').trimEnd() + '\n';
+}
+
 async function generateShortBaru(nomor, catatanRevisi = '') {
+  const lama = bacaShortDariMarkdown(nomor);
   const aturan = fs.existsSync(FILE_ATURAN) ? fs.readFileSync(FILE_ATURAN, 'utf8') : '';
 
   // Cari & cek riset Open Access gratis secara otomatis sebelum menulis naskah
@@ -184,7 +210,8 @@ async function generateShortBaru(nomor, catatanRevisi = '') {
     ? `${catatanRevisi} primary school teaching`
     : TOPIK_RISET_SD[(nomor - 1) % TOPIK_RISET_SD.length];
   let risetTerverifikasi = [];
-  try {
+  // Penulisan ulang mempertahankan topik lama, jadi jangan tempelkan riset acak yang tidak nyambung.
+  if (!lama || catatanRevisi) try {
     console.log(`🔎 Mencari & memverifikasi riset gratis di OpenAlex ("${queryRiset}")...`);
     risetTerverifikasi = await cariRisetGratis(queryRiset, {jumlah: 2});
     if (risetTerverifikasi.length) {
@@ -199,8 +226,12 @@ async function generateShortBaru(nomor, catatanRevisi = '') {
 ${aturan.slice(0, 3500)}
 ${blokPromptRiset(risetTerverifikasi)}
 
+${lama?.teksSuara ? `Ini penulisan ulang untuk "${lama.judul}". Naskah sebelumnya:
+"${lama.teksSuara}"
+WAJIB pertahankan topik, masalah, tokoh, dan perannya di dalam seri (video sebelum/sesudahnya menyambung ke cerita ini). Yang ditulis ulang hanya cara bercerita dan visualnya, kecuali catatan revisi meminta lain.
+` : ''}
 Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target WAJIB 48-55 detik) untuk guru SD/MI.
-${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
+${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : lama ? '' : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
 
 Aturan ketat (YPP-Safe & High-Retention YouTube):
 - JANGAN PERNAH sebut nama "Pak Arif" di mana pun! Host tidak punya nama pribadi.
@@ -257,12 +288,10 @@ Balas HANYA dalam JSON valid dengan skema:
   let isiLama = fs.existsSync(FILE_NASKAH_SHORT)
     ? fs.readFileSync(FILE_NASKAH_SHORT, 'utf8').replace(/\r\n/g, '\n')
     : '# Naskah Video Meja Guru\n';
-  const polaLama = new RegExp(`\\n---\\n\\n# OTOMATIS ·[^\\n]*\\n\\n## Video ${nomor} ·[\\s\\S]*?(?=\\n---\\n|$)`);
-  if (polaLama.test(isiLama)) {
-    isiLama = isiLama.replace(polaLama, blokMarkdown);
-  } else {
-    isiLama = isiLama.trimEnd() + '\n' + blokMarkdown;
-  }
+  const isiBagian = blokMarkdown.split('\n');
+  isiLama =
+    gantiBagianVideo(isiLama, nomor, isiBagian.slice(isiBagian.findIndex((b) => b.startsWith('## Video')) + 1)) ??
+    isiLama.trimEnd() + '\n' + blokMarkdown;
   fs.writeFileSync(FILE_NASKAH_SHORT, isiLama, 'utf8');
 
   // Simpan juga caption ke caption-dan-tagar.md (termasuk rujukan riset gratis bila ada)
@@ -293,12 +322,10 @@ Balas HANYA dalam JSON valid dengan skema:
   let isiCap = fs.existsSync(FILE_CAPTION_SHORT)
     ? fs.readFileSync(FILE_CAPTION_SHORT, 'utf8').replace(/\r\n/g, '\n')
     : '# Caption & Tagar\n';
-  const polaCap = new RegExp(`\\n---\\n\\n## Video ${nomor} ·[\\s\\S]*?(?=\\n---\\n|$)`);
-  if (polaCap.test(isiCap)) {
-    isiCap = isiCap.replace(polaCap, blokCaption);
-  } else {
-    isiCap = isiCap.trimEnd() + '\n' + blokCaption;
-  }
+  const isiBagianCap = blokCaption.split('\n');
+  isiCap =
+    gantiBagianVideo(isiCap, nomor, isiBagianCap.slice(isiBagianCap.findIndex((b) => b.startsWith('## Video')) + 1)) ??
+    isiCap.trimEnd() + '\n' + blokCaption;
   fs.writeFileSync(FILE_CAPTION_SHORT, isiCap, 'utf8');
 
   const hasilBaca = bacaShortDariMarkdown(nomor);

@@ -43,14 +43,8 @@ jobs:
           node 07-otomasi-cloud/scripts/upload-semua.mjs --khusus-tayang-17wib
 
       - name: Simpan status selesai tayang
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          git config user.name "Meja Guru Bot"
-          git config user.email "bot@mejaguru.local"
-          git add 07-otomasi-cloud/antrean-jadwal.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(otomasi): selesai tayang 17.00 WIB [skip ci]"
-            for i in 1 2 3; do
-              git pull --rebase origin main && git push origin main && break
-              sleep 3
-            done
-          fi
+          node 07-otomasi-cloud/scripts/simpan-ke-repo.mjs "chore(otomasi): selesai tayang 17.00 WIB [skip ci]" 07-otomasi-cloud/antrean-jadwal.json
