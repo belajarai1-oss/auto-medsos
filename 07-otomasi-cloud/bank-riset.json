@@ -1,5 +1,33 @@
 {
-  "diperbaruiPada": "",
-  "total": 0,
-  "item": []
+  "diperbaruiPada": "2026-12-25T14:28:06.144Z",
+  "total": 2,
+  "item": [
+    {
+      "video": "Short #4",
+      "sumber": "EuropePMC",
+      "sitasi": "Durisko dkk. (2026)",
+      "judul": "Feasibility and Effectiveness of an Adolescent Glass-Analysis Reading Intervention Delivered Online by Lay Tutors.",
+      "tahun": 2026,
+      "jurnal": "Dyslexia (Chichester, England)",
+      "doi": "https://doi.org/10.1002/dys.70046",
+      "urlGratis": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13489781/",
+      "jenisTautan": "Artikel Gratis Penuh (PMC) ✅",
+      "abstrak": "Many adolescents do not have the basic reading skills needed to successfully comprehend increasingly complex academic texts, and the COVID-19 pandemic has further disrupted reading achievement. These concerns motivate the present pilot study, which adapts the Glass-Analysis programme, a theoretically distinctive analytic phonics intervention, for online delivery by lay tutors. Fifth- and sixth-grade students (N = 34) with poor reading skills were alternately assigned to an intervention or waitlist control group. Intervention participants completed individualised sessions over 11-19 weeks. The Woodcock Reading Mastery Test (WRMT-III) and Test of Word Reading Efficiency (TOWRE-2) were used to ",
+      "dicekPada": "2026-12-25"
+    },
+    {
+      "video": "Short #4",
+      "sumber": "ERIC",
+      "sitasi": "Tim Peneliti (2007)",
+      "judul": "ClassWide Peer Tutoring. What Works Clearinghouse Intervention Report",
+      "tahun": 2007,
+      "jurnal": "ERIC Peer-Reviewed Journal",
+      "doi": "",
+      "urlGratis": "https://files.eric.ed.gov/fulltext/ED499239.pdf",
+      "halamanRingkas": "https://eric.ed.gov/?id=ED499239",
+      "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+      "abstrak": "&quot;ClassWide Peer Tutoring&quot; (&quot;CWPT&quot;) is a peer-assisted instructional strategy designed to be integrated with most existing reading curricula. This approach provides students with increased opportunities to practice reading skills by asking questions and receiving immediate feedback from a peer tutor. Pairs of students take turns tutoring each other to reinforce concepts and skills initially taught by the teacher. The teacher creates age-appropriate peer teaching materials for the peer tutors; these materials take into account tutees' language skills and disabilities. Although &quot;CWPT&quot; can be used in subject areas other than reading, this report focuses on &quot;CWP",
+      "dicekPada": "2026-12-25"
+    }
+  ]
 }

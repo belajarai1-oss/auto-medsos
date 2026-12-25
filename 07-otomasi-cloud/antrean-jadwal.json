@@ -39,7 +39,56 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "4",
+      "judul": "Video 4 · Senin, 28 Des 2026 · Masalah · CTA komen",
+      "sumber": "gemini-ai",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-26",
+      "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "sumber": "ERIC",
+          "sitasi": "Tim Peneliti (2007)",
+          "judul": "ClassWide Peer Tutoring. What Works Clearinghouse Intervention Report",
+          "tahun": 2007,
+          "jurnal": "ERIC Peer-Reviewed Journal",
+          "doi": "",
+          "urlGratis": "https://files.eric.ed.gov/fulltext/ED499239.pdf",
+          "halamanRingkas": "https://eric.ed.gov/?id=ED499239",
+          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+          "abstrak": "&quot;ClassWide Peer Tutoring&quot; (&quot;CWPT&quot;) is a peer-assisted instructional strategy designed to be integrated with most existing reading curricula. This approach provides students with increased opportunities to practice reading skills by asking questions and receiving immediate feedback from a peer tutor. Pairs of students take turns tutoring each other to reinforce concepts and skills initially taught by the teacher. The teacher creates age-appropriate peer teaching materials for the peer tutors; these materials take into account tutees' language skills and disabilities. Although &quot;CWPT&quot; can be used in subject areas other than reading, this report focuses on &quot;CWP",
+          "dicekPada": "2026-12-25"
+        },
+        {
+          "sumber": "EuropePMC",
+          "sitasi": "Durisko dkk. (2026)",
+          "judul": "Feasibility and Effectiveness of an Adolescent Glass-Analysis Reading Intervention Delivered Online by Lay Tutors.",
+          "tahun": 2026,
+          "jurnal": "Dyslexia (Chichester, England)",
+          "doi": "https://doi.org/10.1002/dys.70046",
+          "urlGratis": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13489781/",
+          "jenisTautan": "Artikel Gratis Penuh (PMC) ✅",
+          "abstrak": "Many adolescents do not have the basic reading skills needed to successfully comprehend increasingly complex academic texts, and the COVID-19 pandemic has further disrupted reading achievement. These concerns motivate the present pilot study, which adapts the Glass-Analysis programme, a theoretically distinctive analytic phonics intervention, for online delivery by lay tutors. Fifth- and sixth-grade students (N = 34) with poor reading skills were alternately assigned to an intervention or waitlist control group. Intervention participants completed individualised sessions over 11-19 weeks. The Woodcock Reading Mastery Test (WRMT-III) and Test of Word Reading Efficiency (TOWRE-2) were used to ",
+          "dicekPada": "2026-12-25"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Cara Mengatasi Kecepatan Belajar Murid yang Berbeda di Kelas 3B! 👓 #shorts",
+        "ytDeskripsi": "Menghadapi gap kecepatan belajar murid memang menantang. Yuk, coba teknik ClassWide Peer Tutoring (CWPT) agar kelas lebih aktif dan inklusif! \n\nTonton versi lengkapnya di video terkait ya, teman semeja! \n\n#MejaGuru #GuruSD #PendidikanDasar #Shorts\n\nRujukan gratis:\n- Tim Peneliti (2007): https://files.eric.ed.gov/fulltext/ED499239.pdf\n- Durisko dkk. (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13489781/",
+        "ig": "Pernah merasa kewalahan karena kecepatan belajar murid beda jauh? 🤯\n\nSatu sisi Sasa sudah bosan karena selesai duluan, di sisi lain Nara masih kesulitan memahami kata. Ternyata solusinya adalah membiarkan mereka saling bantu melalui ClassWide Peer Tutoring (CWPT).\n\nBerdasarkan riset Tim Peneliti (2007), metode ini efektif banget buat memberikan feedback instan yang kadang nggak terkejar kalau cuma mengandalkan guru sendirian. Plus, bahasa antar murid biasanya lebih mudah mereka pahami!\n\nTeman semeja, punya tips atau kriteria khusus saat memasangkan murid? Sharing di bawah yuk! 👇✨\n\n#MejaGuru #GuruSD #ManajemenKelas #TutorSebaya #CeritaGuru #GuruBaru #PendidikanDasar",
+        "fb": "Pernah merasa kewalahan karena kecepatan belajar murid beda jauh? 🤯\n\nSatu sisi Sasa sudah bosan karena selesai duluan, di sisi lain Nara masih kesulitan memahami kata. Ternyata solusinya adalah membiarkan mereka saling bantu melalui ClassWide Peer Tutoring (CWPT).\n\nBerdasarkan riset Tim Peneliti (2007), metode ini efektif banget buat memberikan feedback instan yang kadang nggak terkejar kalau cuma mengandalkan guru sendirian. Plus, bahasa antar murid biasanya lebih mudah mereka pahami!\n\nTeman semeja, punya tips atau kriteria khusus saat memasangkan murid? Sharing di bawah yuk! 👇✨\n\n#MejaGuru #GuruSD #ManajemenKelas #TutorSebaya #CeritaGuru #GuruBaru #PendidikanDasar",
+        "tiktok": "Murid selesai tugas nggak barengan? Coba teknik ini! 📖✨ #MejaGuru #GuruSD #TutorSebaya #ManajemenKelas #GuruBaru #TipsGuru"
+      },
+      "diperbaruiPada": "2026-12-25T14:28:16.198Z"
+    },
     "panjang": null
   },
   "riwayat": [

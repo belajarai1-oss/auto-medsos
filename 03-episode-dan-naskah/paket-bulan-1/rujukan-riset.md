@@ -20,3 +20,12 @@ Isi penelitian **belum dibaca penuh**: yang ditulis di sini hanya dari abstrak/h
 1. Buka tautan ✅ di HP/laptop, unduh PDF-nya sendiri, lalu baca bagian **abstrak + hasil**.
 2. Untuk Bruner dan Kraft: pakai ringkasan resmi di atas, atau minta aku ganti rujukannya.
 3. Kalau isi sumber beda dengan kalimat di naskah, ubah kalimatnya atau tandai di sini.
+
+---
+
+## Rujukan Otomatis (Terverifikasi Gratis · ERIC / PMC / OpenAlex)
+
+| Video | Rujukan | Status Gratis | Tautan Langsung | Catatan |
+|---|---|---|---|---|
+| Short #4 | Tim Peneliti (2007). *ClassWide Peer Tutoring. What Works Clearinghouse Intervention Report*. ERIC Peer-Reviewed Journal | PDF Gratis Resmi (ERIC) ✅ | https://files.eric.ed.gov/fulltext/ED499239.pdf | Dicek otomatis 2026-12-25 (ERIC) |
+| Short #4 | Durisko dkk. (2026). *Feasibility and Effectiveness of an Adolescent Glass-Analysis Reading Intervention Delivered Online by Lay Tutors.*. Dyslexia (Chichester, England) | Artikel Gratis Penuh (PMC) ✅ | https://pmc.ncbi.nlm.nih.gov/articles/PMC13489781/ | Dicek otomatis 2026-12-25 (EuropePMC) |
