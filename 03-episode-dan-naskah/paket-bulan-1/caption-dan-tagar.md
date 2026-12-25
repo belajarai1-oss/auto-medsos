@@ -124,19 +124,19 @@ Riset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP
+Rujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP
 
-Bagian 3 (praktiknya) tayang Jumat.
+Bagian 3 (praktiknya) di video berikutnya.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
 ```
 **TikTok**
 ```
-Hadiah bisa bikin minat murid turun? 😮 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru
+Hadiah bisa bikin minat murid turun? 😮 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) di video berikutnya. #mejaguru #gurusd #tipsmengajar #gurubaru
 ```
 **YT**
 ```
 Judul: Kenapa Hadiah Bisa Bikin Murid Malas? 😮 | Meja Guru #shorts
-Deskripsi: Riset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian "pintar". Bagian 3 (praktiknya) tayang Jumat. Rujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP (perlu dicek).
+Deskripsi: Riset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian "pintar". Bagian 3 (praktiknya) di video berikutnya. Rujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 

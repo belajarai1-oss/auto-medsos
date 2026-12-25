@@ -6,6 +6,7 @@
 // Alur: baca naskah-12-video.md -> tampilkan judul, naskah suara, catatan "perlu dicek"
 // -> tanya lanjut -> siapkan audio (file manual vo-XX.wav, atau Gemini TTS suara Achird)
 // -> salin PNG yang dipakai ke public/paket-bulan-1/ -> render Remotion -> video/MG-XX.mp4
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline/promises';
@@ -121,6 +122,16 @@ const folderAudio = path.join(PAKET, 'audio');
 fs.mkdirSync(folderAudio, {recursive: true});
 const fileAudio = path.join(folderAudio, `vo-${XX}.wav`);
 
+// Catatan naskah yang dipakai saat suara dibuat AI. Kalau naskahnya sudah ditulis ulang, suaranya dibuat
+// ulang juga. Suara rekaman manual (tanpa catatan, atau WAV-nya diganti sendiri) selalu dipakai apa adanya.
+const fileCatatanAudio = path.join(folderAudio, `vo-${XX}.json`);
+const sidik = (isi) => crypto.createHash('sha256').update(isi).digest('hex');
+const suaraUsang = () => {
+  if (!fs.existsSync(fileAudio) || !fs.existsSync(fileCatatanAudio)) return false;
+  const catatanAudio = JSON.parse(fs.readFileSync(fileCatatanAudio, 'utf8'));
+  return catatanAudio.wav === sidik(fs.readFileSync(fileAudio)) && catatanAudio.naskah !== teksSuara;
+};
+
 const bungkusWav = (pcm, rate) => {
   const h = Buffer.alloc(44);
   h.write('RIFF', 0);
@@ -141,7 +152,7 @@ const bungkusWav = (pcm, rate) => {
 
 if (pratinjau) {
   console.log('👀 Mode pratinjau: tanpa suara.');
-} else if (fs.existsSync(fileAudio)) {
+} else if (fs.existsSync(fileAudio) && !suaraUsang()) {
   console.log(`🎙️ Pakai audio yang sudah ada: ${fileAudio}`);
 } else {
   const kunci = process.env.GEMINI_API_KEY;
@@ -177,7 +188,9 @@ if (pratinjau) {
     );
   }
   const rate = Number(bagianAudio.mimeType?.match(/rate=(\d+)/)?.[1] || 24000);
-  fs.writeFileSync(fileAudio, bungkusWav(Buffer.from(bagianAudio.data, 'base64'), rate));
+  const wavBaru = bungkusWav(Buffer.from(bagianAudio.data, 'base64'), rate);
+  fs.writeFileSync(fileAudio, wavBaru);
+  fs.writeFileSync(fileCatatanAudio, JSON.stringify({naskah: teksSuara, wav: sidik(wavBaru)}, null, 2) + '\n');
   console.log(`✅ Audio tersimpan: ${fileAudio}`);
 }
 
