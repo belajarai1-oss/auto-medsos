@@ -44,7 +44,7 @@
       "target": "4",
       "judul": "Video 4 · Senin, 28 Des 2026 · Masalah · CTA komen",
       "sumber": "gemini-ai",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2026-12-26",
       "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
       "platform": [
@@ -87,7 +87,12 @@
         "fb": "Pernah merasa kewalahan karena kecepatan belajar murid beda jauh? 🤯\n\nSatu sisi Sasa sudah bosan karena selesai duluan, di sisi lain Nara masih kesulitan memahami kata. Ternyata solusinya adalah membiarkan mereka saling bantu melalui ClassWide Peer Tutoring (CWPT).\n\nBerdasarkan riset Tim Peneliti (2007), metode ini efektif banget buat memberikan feedback instan yang kadang nggak terkejar kalau cuma mengandalkan guru sendirian. Plus, bahasa antar murid biasanya lebih mudah mereka pahami!\n\nTeman semeja, punya tips atau kriteria khusus saat memasangkan murid? Sharing di bawah yuk! 👇✨\n\n#MejaGuru #GuruSD #ManajemenKelas #TutorSebaya #CeritaGuru #GuruBaru #PendidikanDasar",
         "tiktok": "Murid selesai tugas nggak barengan? Coba teknik ini! 📖✨ #MejaGuru #GuruSD #TutorSebaya #ManajemenKelas #GuruBaru #TipsGuru"
       },
-      "diperbaruiPada": "2026-12-25T14:28:16.198Z"
+      "diperbaruiPada": "2026-12-25T14:34:30.799Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-04.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-4/MG-04.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-4/cover-short-4.jpg",
+      "releaseTag": "render-short-4",
+      "ukuranMB": 11.2
     },
     "panjang": null
   },
