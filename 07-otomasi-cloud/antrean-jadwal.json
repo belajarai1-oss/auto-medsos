@@ -16,7 +16,6 @@
       "nomorBerikutnya": 6,
       "platform": [
         "youtube",
-        "tiktok",
         "instagram",
         "facebook"
       ]
@@ -49,7 +48,6 @@
       "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
       "platform": [
         "youtube",
-        "tiktok",
         "instagram",
         "facebook"
       ],
@@ -88,10 +86,6 @@
           "id": "CRRzVfW-nsg",
           "url": "https://youtu.be/CRRzVfW-nsg",
           "pesan": "Dijadwalkan tayang 2026-12-26T10:00:00.000Z"
-        },
-        "tiktok": {
-          "status": "TERJADWAL_17WIB",
-          "pesan": "Akan dipublish otomatis oleh cron cloud tepat pukul 17:00 WIB (2026-12-26)"
         },
         "instagram": {
           "status": "TERJADWAL_17WIB",

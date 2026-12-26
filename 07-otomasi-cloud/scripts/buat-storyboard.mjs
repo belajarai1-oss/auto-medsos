@@ -469,10 +469,11 @@ async function prosesShort(antrean) {
     diperbaruiPada: new Date().toISOString(),
   };
 
+  const NAMA_PLATFORM_SHORT = {youtube: 'YouTube Shorts', tiktok: 'TikTok', instagram: 'IG Reels', facebook: 'FB Reels'};
   const teksPesan = [
     `🎬 <b>PERSETUJUAN STORYBOARD · SHORT #${nomor}</b>`,
     `📅 Target tayang: <b>${escHTML(jadwal.labelWIB)}</b>`,
-    `📱 Platform: YouTube Shorts · TikTok · IG Reels · FB Reels`,
+    `📱 Platform: ${antrean.jadwal.short.platform.map((p) => NAMA_PLATFORM_SHORT[p] || p).join(' · ')}`,
     '',
     `<b>Judul:</b> ${escHTML(detail.judul)}`,
     '',

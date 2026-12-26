@@ -266,8 +266,9 @@ async function prosesSatuPekerjaan(jenis, mode) {
         kerja.coverUrl ? `🖼️ Cover Hook: ${escHTML(kerja.coverUrl)}` : '',
         '',
         `<b>Caption IG / FB:</b>\n<code>${escHTML(kerja.caption?.ig || '')}</code>`,
-        '',
-        `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`,
+        ...(platforms.includes('tiktok')
+          ? ['', `<b>Caption TikTok:</b>\n<code>${escHTML(kerja.caption?.tiktok || '')}</code>`]
+          : []),
       ]
         .filter(Boolean)
         .join('\n');

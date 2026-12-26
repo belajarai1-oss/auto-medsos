@@ -2,7 +2,7 @@
 
 Sistem ini membuat alur **Storyboard → Persetujuan HP → Render Cloud → Persetujuan HP → Upload Terjadwal 17:00 WIB** berjalan otomatis **24/7 walaupun laptop mati**, tanpa biaya bulanan (Rp0):
 
-- **Short:** setiap hari pukul **17:00 WIB** (YouTube Shorts, TikTok, Instagram Reels, Facebook Reels)
+- **Short:** setiap hari pukul **17:00 WIB** (YouTube Shorts, Instagram Reels, Facebook Reels)
 - **Video Panjang (16:9):** seminggu 2x (**Selasa & Jumat**) pukul **17:00 WIB** (YouTube & Facebook Video)
 - **Kendali HP:** Bot Telegram (tinggal klik tombol `✅ Setuju & Mulai Render` dan `🚀 Setuju Upload`)
 
@@ -104,7 +104,9 @@ Kamu **tidak wajib** mengisi keempatnya sekaligus. Platform yang belum diisi tid
    - `INSTAGRAM_ACCOUNT_ID`
    *(Facebook langsung dijadwalkan 17:00 WIB saat kamu klik setuju; Instagram otomatis dipublish oleh cron cloud tepat jam 17:00 WIB!)*
 
-### 3. TikTok (TikTok Content Posting API — Gratis)
+### 3. TikTok (TikTok Content Posting API — Gratis) · DIMATIKAN sejak 26 Des 2026
+> Lewati bagian ini. Kalau mau menyalakan lagi: ikuti langkah di bawah, lalu tambahkan `"tiktok"` ke `jadwal.short.platform` di `antrean-jadwal.json`.
+
 1. Buka [developers.tiktok.com](https://developers.tiktok.com) → buat App (Sandbox) → aktifkan **Login Kit** & **Content Posting API** → tambahkan akun TikTok Meja Guru di **Target Users**.
 2. Di pengaturan App / Login Kit (Web), masukkan URL HTTPS berikut (sudah aktif di Cloudflare Worker):
    - **Redirect URI:** `https://mejaguru-bot-persetujuan.belajarai124.workers.dev/oauth/callback`
@@ -123,6 +125,6 @@ Kamu **tidak wajib** mengisi keempatnya sekaligus. Platform yang belum diisi tid
 - **Jam 08:00 WIB:** Bot Telegram kirim storyboard Short hari ini (+ Video Panjang tiap Selasa & Jumat).
 - **Dari HP:** Klik `✅ Setuju & Mulai Render` (atau `🔄 Buat Ulang AI`, atau balas `/revisi_short ganti pembukaannya`).
 - **Selesai Render:** Bot kirim pratinjau video ke HP → kamu klik `🚀 Setuju Upload (Jadwal 17:00 WIB)`.
-- **Jam 17:00 WIB:** Video otomatis tayang di YouTube, Facebook, Instagram, dan TikTok, lalu bot kirim laporan link ke HP!
+- **Jam 17:00 WIB:** Video otomatis tayang di YouTube, Facebook, dan Instagram, lalu bot kirim laporan link ke HP!
 - Ingin ubah hari Video Panjang atau nomor antrean? Cukup edit [antrean-jadwal.json](file:///d:/Internet/02_MEJA-GURU/07-otomasi-cloud/antrean-jadwal.json).
 - Kalau bot mengirim `❌ Gagal menyiapkan storyboard`, balas `/buat_short` atau `/buat_panjang` untuk mencoba lagi. Kalau semua model Gemini gagal, perbarui daftar `MODEL_TEKS` di `scripts/buat-storyboard.mjs`.
