@@ -39,7 +39,45 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "5",
+      "judul": "Video 5 · Rabu, 30 Des 2026 · Solusi · CTA simpan",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-26",
+      "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "tiktok",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "seri": "4 · Hadiah Bikin Rebutan",
+          "sitasi": "Lepper, Greene & Nisbett (1973)",
+          "urlGratis": "https://typeset.io/pdf/undermining-children-s-intrinsic-interest-with-extrinsic-3qn44yqiou.pdf",
+          "jenisTautan": "PDF/Artikel Gratis ✅",
+          "catatan": "Anak TK (spidol gambar), bukan SD"
+        },
+        {
+          "seri": "4 · Hadiah Bikin Rebutan",
+          "sitasi": "Mueller & Dweck (1998)",
+          "urlGratis": "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf",
+          "jenisTautan": "PDF/Artikel Gratis ✅",
+          "catatan": "Kelas 5 SD. Pujian usaha vs pujian pintar"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Kenapa Hadiah Bisa Bikin Murid Malas? 😮 | Meja Guru #shorts",
+        "ytDeskripsi": "Riset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian \"pintar\". Bagian 3 (praktiknya) di video berikutnya. Rujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP.\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Hadiah bisa bikin minat murid turun? 😮\nRiset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian \"pintar\".\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP\n\nBagian 3 (praktiknya) di video berikutnya.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Hadiah bisa bikin minat murid turun? 😮\nRiset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian \"pintar\".\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP\n\nBagian 3 (praktiknya) di video berikutnya.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Hadiah bisa bikin minat murid turun? 😮 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) di video berikutnya. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-26T01:51:43.943Z"
+    },
     "panjang": null
   },
   "riwayat": [
