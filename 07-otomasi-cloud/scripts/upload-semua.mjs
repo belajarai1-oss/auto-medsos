@@ -15,6 +15,14 @@ import {uploadYouTube} from './upload-youtube.mjs';
 import {uploadFacebook} from './upload-facebook.mjs';
 import {uploadInstagram} from './upload-instagram.mjs';
 import {uploadTikTok} from './upload-tiktok.mjs';
+import {
+  bufferAktif,
+  buatPostBuffer,
+  cariChannelBuffer,
+  masalahChannel,
+  perbaruiStatusBuffer,
+  unggahVideoKeBuffer,
+} from './upload-buffer.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FILE_ANTREAN = path.join(ROOT, '07-otomasi-cloud', 'antrean-jadwal.json');
@@ -153,9 +161,49 @@ async function prosesSatuPekerjaan(jenis, mode) {
   const hasil = kerja.hasilUpload || {};
   const belumDiatur = [];
 
+  // Instagram & Facebook lewat Buffer bila tersedia. Post yang sudah ada di Buffer hanya dicek, tidak dibuat lagi.
+  const sudahDiBuffer = (p) => hasil[p]?.via === 'buffer' && ['TERJADWAL_17WIB', 'DIPROSES'].includes(hasil[p].status);
+  const perluBuffer = platforms.filter(
+    (p) => (p === 'instagram' || p === 'facebook') && hasil[p]?.status !== 'BERHASIL' && !sudahDiBuffer(p),
+  );
+  let channelBuffer = {};
+  let galatBuffer = null;
+  let assetBuffer = null;
+  if (bufferAktif() && perluBuffer.length) {
+    try {
+      channelBuffer = await cariChannelBuffer(antrean.akunBuffer);
+    } catch (err) {
+      galatBuffer = err;
+    }
+  }
+
   for (const p of platforms) {
     // Jika sudah berhasil di tahap sebelumnya, lewati
-    if (hasil[p]?.status === 'BERHASIL') continue;
+    if (hasil[p]?.status === 'BERHASIL' || sudahDiBuffer(p)) continue;
+    // Kiriman yang mungkin sudah masuk Buffer tidak diulang otomatis, hanya kalau pemilik mengetuk tombolnya lagi
+    if (modeCron17 && hasil[p]?.mungkinMasuk) continue;
+
+    if (perluBuffer.includes(p) && (galatBuffer || channelBuffer[p])) {
+      try {
+        // Buffer bermasalah: laporkan, jangan pindah jalur diam-diam supaya tidak berisiko tayang dobel
+        if (galatBuffer) throw galatBuffer;
+        const channel = channelBuffer[p];
+        const masalah = masalahChannel(p, channel);
+        if (masalah) throw new Error(masalah);
+        assetBuffer ||= await unggahVideoKeBuffer(fileVideo, channel.organizationId);
+        hasil[p] = await buatPostBuffer({
+          platform: p,
+          channel,
+          assetId: assetBuffer,
+          caption: (p === 'facebook' && kerja.caption?.fb) || kerja.caption?.ig || kerja.judul,
+          jenis,
+          jadwalISO: mode === 'jadwal' ? jadwal.isoUTC : null,
+        });
+      } catch (err) {
+        hasil[p] = {status: 'GAGAL', pesan: err.message, ...(err.mungkinMasuk ? {mungkinMasuk: true} : {})};
+      }
+      continue;
+    }
 
     // Untuk mode 'jadwal' sebelum jam 17:00 WIB:
     // YouTube & Facebook mendukung jadwal native; IG & TikTok ditandai antre jam 17:00 WIB!
@@ -205,6 +253,8 @@ async function prosesSatuPekerjaan(jenis, mode) {
     }
   }
 
+  if (mode !== 'jadwal') await perbaruiStatusBuffer(hasil);
+
   kerja.hasilUpload = hasil;
   const masihAdaAntre17 = Object.values(hasil).some((h) => h?.status === 'TERJADWAL_17WIB');
   kerja.status = masihAdaAntre17 ? 'TERJADWAL_17WIB' : 'SELESAI';
@@ -239,7 +289,7 @@ async function prosesSatuPekerjaan(jenis, mode) {
   fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
 
   // Kirim laporan rapi ke Telegram HP
-  const ikon = {BERHASIL: '✅', TERJADWAL_17WIB: '🕔', BELUM_DIATUR: '⚙️', GAGAL: '❌'};
+  const ikon = {BERHASIL: '✅', TERJADWAL_17WIB: '🕔', DIPROSES: '⏳', BELUM_DIATUR: '⚙️', GAGAL: '❌'};
   const barisHasil = platforms.map((p) => {
     const h = hasil[p] || {status: 'GAGAL', pesan: '-'};
     const link = h.url ? ` → ${h.url}` : '';

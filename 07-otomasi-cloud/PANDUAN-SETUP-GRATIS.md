@@ -104,6 +104,17 @@ Kamu **tidak wajib** mengisi keempatnya sekaligus. Platform yang belum diisi tid
    - `INSTAGRAM_ACCOUNT_ID`
    *(Facebook langsung dijadwalkan 17:00 WIB saat kamu klik setuju; Instagram otomatis dipublish oleh cron cloud tepat jam 17:00 WIB!)*
 
+### 2B. Instagram & Facebook lewat Buffer (disarankan, tidak perlu token Meta)
+Kalau secret `BUFFER_API_KEY` terisi, Instagram dan Facebook ditayangkan lewat Buffer. Jadwalnya disimpan di Buffer, jadi tetap tayang pukul 17.00 WIB walaupun cron GitHub terlambat. Kalau kosong, otomasi memakai token Meta di atas.
+1. Di [buffer.com](https://buffer.com), hubungkan Instagram `@dari.mejaguru` (harus Kreator atau Bisnis) dan Halaman Facebook Meja Guru. Paket gratis maksimal 3 akun medsos.
+2. Buka [Settings → API](https://publish.buffer.com/settings/api), lalu buat kunci dengan izin `account:read`, `posts:read`, `posts:write`, `assets:read`, `assets:write`.
+3. Simpan di **GitHub Secrets** repo `auto-medsos` dengan nama `BUFFER_API_KEY`. Jangan kirim lewat chat.
+4. Di tab **Actions**, jalankan **05 - Cek Sambungan Buffer**. Hasilnya masuk ke Telegram dan tidak ada yang ditayangkan.
+
+Nama akun yang dicari ada di `akunBuffer` pada `antrean-jadwal.json`. Kalau nama Halaman Facebook berbeda, ubah di sana.
+
+**Pemicu cadangan:** bot Cloudflare ikut memicu jadwal tayang setiap pukul 17.05 WIB. Dipasang dengan `npx wrangler deploy --keep-vars` di folder `bot-telegram-worker`.
+
 ### 3. TikTok (TikTok Content Posting API — Gratis) · DIMATIKAN sejak 26 Des 2026
 > Lewati bagian ini. Kalau mau menyalakan lagi: ikuti langkah di bawah, lalu tambahkan `"tiktok"` ke `jadwal.short.platform` di `antrean-jadwal.json`.
 

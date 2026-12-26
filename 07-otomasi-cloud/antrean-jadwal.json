@@ -1,6 +1,15 @@
 {
   "zonaWaktu": "Asia/Jakarta",
   "jamTayangWIB": "17:00",
+  "akunBuffer": {
+    "instagram": [
+      "dari.mejaguru"
+    ],
+    "facebook": [
+      "dari.mejaguru",
+      "Meja Guru"
+    ]
+  },
   "jadwal": {
     "short": {
       "aktif": true,

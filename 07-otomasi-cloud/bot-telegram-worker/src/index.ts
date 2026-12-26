@@ -236,6 +236,18 @@ function tanganiOAuthCallback(url: URL): Response {
 }
 
 export default {
+  // Pemicu cadangan 17.05 WIB: cron GitHub kadang terlambat atau tidak jalan sama sekali.
+  // Aman bila keduanya jalan, karena video yang sudah selesai tidak diproses lagi.
+  async scheduled(_event: unknown, env: Env): Promise<void> {
+    const r = await picuWorkflowGitHub(env, '04-tayang-17wib.yml', {});
+    if (!r.ok) {
+      await panggilTelegram(env.TELEGRAM_BOT_TOKEN, 'sendMessage', {
+        chat_id: env.TELEGRAM_CHAT_ID,
+        text: `⚠️ Pemicu cadangan 17.05 gagal: ${r.pesan}`,
+      });
+    }
+  },
+
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
