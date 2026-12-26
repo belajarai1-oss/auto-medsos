@@ -13,7 +13,7 @@
         "Sab",
         "Min"
       ],
-      "nomorBerikutnya": 5,
+      "nomorBerikutnya": 6,
       "platform": [
         "youtube",
         "tiktok",
@@ -44,7 +44,7 @@
       "target": "5",
       "judul": "Video 5 · Rabu, 30 Des 2026 · Solusi · CTA simpan",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_17WIB",
       "tanggalTargetWIB": "2026-12-26",
       "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
       "platform": [
@@ -76,12 +76,33 @@
         "fb": "Hadiah bisa bikin minat murid turun? 😮\nRiset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian \"pintar\".\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP\n\nBagian 3 (praktiknya) di video berikutnya.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Hadiah bisa bikin minat murid turun? 😮 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) di video berikutnya. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-26T02:51:24.415Z",
+      "diperbaruiPada": "2026-12-26T06:52:32.021Z",
       "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-05.mp4",
       "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-5/MG-05.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-5/cover-short-5.jpg",
       "releaseTag": "render-short-5",
-      "ukuranMB": 8
+      "ukuranMB": 8,
+      "hasilUpload": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "CRRzVfW-nsg",
+          "url": "https://youtu.be/CRRzVfW-nsg",
+          "pesan": "Dijadwalkan tayang 2026-12-26T10:00:00.000Z"
+        },
+        "tiktok": {
+          "status": "TERJADWAL_17WIB",
+          "pesan": "Akan dipublish otomatis oleh cron cloud tepat pukul 17:00 WIB (2026-12-26)"
+        },
+        "instagram": {
+          "status": "TERJADWAL_17WIB",
+          "pesan": "Akan dipublish otomatis oleh cron cloud tepat pukul 17:00 WIB (2026-12-26)"
+        },
+        "facebook": {
+          "status": "GAGAL",
+          "pesan": "FB Reels start gagal: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+        }
+      },
+      "antreanSudahDimajukan": true
     },
     "panjang": null
   },
