@@ -44,7 +44,7 @@
       "target": "5",
       "judul": "Video 5 · Rabu, 30 Des 2026 · Solusi · CTA simpan",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2026-12-26",
       "jadwalLabel": "Sab, 2026-12-26 pukul 17:00 WIB",
       "platform": [
@@ -76,7 +76,12 @@
         "fb": "Hadiah bisa bikin minat murid turun? 😮\nRiset menunjukkan hadiah yang dijanjikan bisa mengurangi minat, dan pujian untuk usaha lebih menolong daripada pujian \"pintar\".\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan: Lepper, Greene & Nisbett (1973), JPSP · Mueller & Dweck (1998), JPSP\n\nBagian 3 (praktiknya) di video berikutnya.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Hadiah bisa bikin minat murid turun? 😮 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) di video berikutnya. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-26T01:51:43.943Z"
+      "diperbaruiPada": "2026-12-26T02:51:24.415Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-05.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-5/MG-05.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-5/cover-short-5.jpg",
+      "releaseTag": "render-short-5",
+      "ukuranMB": 8
     },
     "panjang": null
   },
