@@ -22,7 +22,7 @@
         "Sab",
         "Min"
       ],
-      "nomorBerikutnya": 7,
+      "nomorBerikutnya": 8,
       "platform": [
         "youtube",
         "instagram",
@@ -52,7 +52,7 @@
       "target": "7",
       "judul": "Video 7 · Senin, 4 Jan 2027 · Masalah · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_17WIB",
       "tanggalTargetWIB": "2026-12-29",
       "jadwalLabel": "Sel, 2026-12-29 pukul 17:00 WIB",
       "platform": [
@@ -68,12 +68,29 @@
         "fb": "10 aturan kelas. Nggak ada yang ingat 📋\n\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "10 aturan kelas. Nggak ada yang ingat 📋 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-28T13:10:29.025Z",
+      "diperbaruiPada": "2026-12-28T16:35:53.791Z",
       "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-07.mp4",
       "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-7/MG-07.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-7/cover-short-7.jpg",
       "releaseTag": "render-short-7",
-      "ukuranMB": 11.5
+      "ukuranMB": 11.5,
+      "hasilUpload": {
+        "youtube": {
+          "status": "GAGAL",
+          "pesan": "YouTube OAuth gagal: Token has been expired or revoked."
+        },
+        "instagram": {
+          "status": "TERJADWAL_17WIB",
+          "via": "buffer",
+          "id": "6b328fe9fc98c3714238de9a",
+          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+        },
+        "facebook": {
+          "status": "GAGAL",
+          "pesan": "FB Reels start gagal: Any of the pages_read_engagement, pages_manage_metadata,\n        pages_read_user_content, pages_manage_ads, pages_show_list or\n        pages_messaging permission(s) must be granted before impersonating a\n        user's page."
+        }
+      },
+      "antreanSudahDimajukan": true
     },
     "panjang": null
   },
