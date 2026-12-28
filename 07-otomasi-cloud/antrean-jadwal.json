@@ -48,34 +48,17 @@
     }
   },
   "pekerjaanAktif": {
-    "short": {
+    "short": null,
+    "panjang": null
+  },
+  "riwayat": [
+    {
       "jenis": "short",
       "target": "7",
       "judul": "Video 7 · Senin, 4 Jan 2027 · Masalah · CTA komen",
-      "sumber": "naskah-siap",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2026-12-29",
-      "jadwalLabel": "Sel, 2026-12-29 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "10 Aturan Kelas, Nggak Ada yang Ingat 📋 | Meja Guru #shorts",
-        "ytDeskripsi": "\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku. Bagian 2 tayang Rabu.\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "10 aturan kelas. Nggak ada yang ingat 📋\n\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "10 aturan kelas. Nggak ada yang ingat 📋\n\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "10 aturan kelas. Nggak ada yang ingat 📋 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
-      },
-      "diperbaruiPada": "2026-12-28T18:03:45.072Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-07.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-7/MG-07.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-7/cover-short-7.jpg",
-      "releaseTag": "render-short-7",
-      "ukuranMB": 11.5,
-      "hasilUpload": {
+      "selesaiPada": "2026-12-28T20:31:50.601Z",
+      "tanggalTayangWIB": "2026-12-29",
+      "hasil": {
         "youtube": {
           "status": "BERHASIL",
           "id": "t6HGdkg_d3s",
@@ -83,23 +66,19 @@
           "pesan": "Dijadwalkan tayang 2026-12-29T10:00:00.000Z"
         },
         "instagram": {
-          "status": "TERJADWAL_17WIB",
+          "status": "DIPROSES",
           "via": "buffer",
           "id": "6b328fe9fc98c3714238de9a",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Sudah di Buffer, belum ada kabar tayang. Cek di aplikasi Buffer, jangan unggah manual dulu."
         },
         "facebook": {
-          "status": "TERJADWAL_17WIB",
+          "status": "DIPROSES",
           "via": "buffer",
           "id": "6b32a34abea3262700f39249",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Sudah di Buffer, belum ada kabar tayang. Cek di aplikasi Buffer, jangan unggah manual dulu."
         }
-      },
-      "antreanSudahDimajukan": true
+      }
     },
-    "panjang": null
-  },
-  "riwayat": [
     {
       "jenis": "short",
       "target": "6",
