@@ -9,8 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {hitungJadwalTayangWIB} from './lib/waktu.mjs';
-import {simpanYangMenunggu} from './lib/antrean.mjs';
+import {pilihJadwalTayang, simpanYangMenunggu} from './lib/antrean.mjs';
 import {kirimPesanTelegram, kirimVideoTelegram, kirimFotoTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 
@@ -222,7 +221,7 @@ try {
 
   const tagNama = `render-${jenis}-${String(target).replace(/[^a-zA-Z0-9._-]/g, '-')}`;
   const {downloadUrl, coverUrl, releaseTag} = await unggahKeGitHubRelease(fileVideo, fileCover, tagNama);
-  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
+  const jadwal = pilihJadwalTayang(antrean, {jenis, target});
   const ukuranMB = (fs.statSync(fileVideo).size / (1024 * 1024)).toFixed(1);
 
   // Data video lain (mis. hasil upload-nya) tidak boleh terbawa ke video ini

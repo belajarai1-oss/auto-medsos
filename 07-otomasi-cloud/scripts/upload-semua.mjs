@@ -8,9 +8,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
+import {sekarangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
-import {cariMenungguTayang, hapusDariMenunggu, titipkan} from './lib/antrean.mjs';
+import {cariMenungguTayang, hapusDariMenunggu, pilihJadwalTayang, titipkan} from './lib/antrean.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {uploadYouTube} from './upload-youtube.mjs';
 import {uploadFacebook} from './upload-facebook.mjs';
@@ -165,7 +165,7 @@ async function prosesSatuPekerjaan(jenis, mode, kerjaMenunggu = null) {
     return;
   }
 
-  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00', kerja.tanggalTargetWIB);
+  const jadwal = pilihJadwalTayang(antrean, kerja);
   const fileVideo = await pastikanFileVideoLokal(kerja);
   const fileCover = await unduhCoverJikaAda(kerja);
   const platforms = kerja.platform || antrean.jadwal[jenis].platform;
@@ -296,6 +296,7 @@ async function prosesSatuPekerjaan(jenis, mode, kerjaMenunggu = null) {
       target: kerja.target,
       judul: kerja.judul,
       selesaiPada: kerja.diperbaruiPada,
+      tanggalTayangWIB: mode === 'jadwal' ? jadwal.tanggalWIB : sekarangWIB().tanggalISO,
       hasil,
     });
     antrean.riwayat = antrean.riwayat.slice(0, 60);
@@ -318,6 +319,7 @@ async function prosesSatuPekerjaan(jenis, mode, kerjaMenunggu = null) {
       ? `🕔 <b>LAPORAN TAYANG 17:00 WIB (${jenis.toUpperCase()})</b>`
       : `🚀 <b>LAPORAN UPLOAD (${jenis.toUpperCase()})</b>`,
     `🎬 <b>${escHTML(kerja.judul)}</b>`,
+    ...(mode === 'jadwal' ? [`📅 Jadwal tayang: <b>${escHTML(jadwal.labelWIB)}</b>`] : []),
     '',
     ...barisHasil,
   ].join('\n');

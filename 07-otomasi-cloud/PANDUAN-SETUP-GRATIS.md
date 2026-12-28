@@ -138,5 +138,6 @@ Nama akun yang dicari ada di `akunBuffer` pada `antrean-jadwal.json`. Kalau nama
 - **Selesai Render:** Bot kirim pratinjau video ke HP → kamu klik `🚀 Setuju Upload (Jadwal 17:00 WIB)`.
 - **Jam 17:00 WIB:** Video otomatis tayang di YouTube, Facebook, dan Instagram, lalu bot kirim laporan link ke HP!
 - Video yang sudah disetujui tetapi belum tayang pindah ke `menungguTayang` di `antrean-jadwal.json` saat storyboard berikutnya dibuat, jadi tetap dicoba ulang dan dilaporkan pukul 17.05.
+- Satu Short per hari: kalau tanggalnya sudah terisi, video berikutnya otomatis memakai tanggal kosong terdekat. Tanggal pastinya tertulis di pesan Telegram.
 - Ingin ubah hari Video Panjang atau nomor antrean? Cukup edit [antrean-jadwal.json](file:///d:/Internet/02_MEJA-GURU/07-otomasi-cloud/antrean-jadwal.json).
 - Kalau bot mengirim `❌ Gagal menyiapkan storyboard`, balas `/buat_short` atau `/buat_panjang` untuk mencoba lagi. Kalau semua model Gemini gagal, perbarui daftar `MODEL_TEKS` di `scripts/buat-storyboard.mjs`.

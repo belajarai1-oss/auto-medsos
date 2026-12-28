@@ -8,8 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
-import {simpanYangMenunggu} from './lib/antrean.mjs';
+import {sekarangWIB} from './lib/waktu.mjs';
+import {pilihJadwalTayang, simpanYangMenunggu} from './lib/antrean.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {cariRisetGratis, ambilRujukanTersimpan, simpanRisetTerverifikasi} from './lib/riset.mjs';
@@ -449,7 +449,7 @@ async function prosesShort(antrean) {
     sumber = 'gemini-ai';
   }
 
-  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
+  const jadwal = pilihJadwalTayang(antrean, {jenis: 'short', target: nomor});
   const caption = ambilCaptionShort(ROOT, nomor, detail.judul);
   const daftarRujukan =
     detail.rujukan && detail.rujukan.length
@@ -533,7 +533,7 @@ async function prosesPanjang(antrean) {
     antrean.jadwal.panjang.nomorOtomatisBerikutnya = nomorAuto + 1;
   }
 
-  const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
+  const jadwal = pilihJadwalTayang(antrean, {jenis: 'panjang', target: slug});
   const caption = buatCaptionPanjang(data.judul, data.catatan);
 
   const daftarRujukan = Array.isArray(data.rujukan) && data.rujukan.length
