@@ -47,7 +47,29 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "7",
+      "judul": "Video 7 · Senin, 4 Jan 2027 · Masalah · CTA komen",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-28",
+      "jadwalLabel": "Sen, 2026-12-28 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [],
+      "caption": {
+        "ytJudul": "10 Aturan Kelas, Nggak Ada yang Ingat 📋 | Meja Guru #shorts",
+        "ytDeskripsi": "\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku. Bagian 2 tayang Rabu.\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "10 aturan kelas. Nggak ada yang ingat 📋\n\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "10 aturan kelas. Nggak ada yang ingat 📋\n\"Dimas, aturan nomor 4 apa?\" \"Ehh… nggak lari, Pak?\" Papan aturan masih cuma paku.\n\nKalau kamu jadi aku, apa yang kamu lakukan? Tulis di komentar 👇\nJawaban terbaik kupraktikkan dan kusebut namamu.\n\nBagian 2 tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "10 aturan kelas. Nggak ada yang ingat 📋 Tulis di komentar 👇 Bagian 2 tayang Rabu. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-28T07:53:07.129Z"
+    },
     "panjang": null
   },
   "riwayat": [
