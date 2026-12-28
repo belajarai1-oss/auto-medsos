@@ -10,6 +10,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
+import {cariMenungguTayang, hapusDariMenunggu, titipkan} from './lib/antrean.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {uploadYouTube} from './upload-youtube.mjs';
 import {uploadFacebook} from './upload-facebook.mjs';
@@ -126,9 +127,17 @@ async function unduhCoverJikaAda(kerja) {
   }
 }
 
-async function prosesSatuPekerjaan(jenis, mode) {
-  let kerja = antrean.pekerjaanAktif?.[jenis];
-  const targetDipakai = targetArg || kerja?.target || '';
+/** Platform yang sudah pernah berhasil untuk video ini, supaya tombol lama tidak membuat tayangan dobel. */
+function hasilYangSudahTayang(jenis, target) {
+  const lama = antrean.riwayat.find((r) => r.jenis === jenis && String(r.target) === String(target))?.hasil || {};
+  return Object.fromEntries(Object.entries(lama).filter(([, h]) => ['BERHASIL', 'DIPROSES'].includes(h?.status)));
+}
+
+async function prosesSatuPekerjaan(jenis, mode, kerjaMenunggu = null) {
+  const aktif = antrean.pekerjaanAktif?.[jenis];
+  const targetDipakai = kerjaMenunggu?.target || targetArg || aktif?.target || '';
+  const targetLain = Boolean(aktif && targetDipakai && String(aktif.target) !== String(targetDipakai));
+  let kerja = kerjaMenunggu || cariMenungguTayang(antrean, jenis, targetDipakai) || aktif;
 
   // Jika user klik ulang tombol Upload (mis. setelah perbaiki secret) atau state belum tersimpan,
   // pulihkan otomatis video & cover dari GitHub Release yang sudah jadi (tanpa perlu render ulang!)
@@ -139,9 +148,11 @@ async function prosesSatuPekerjaan(jenis, mode) {
       kerja = {
         ...(kerja && String(kerja.target) === String(targetDipakai) ? kerja : {}),
         ...pulih,
-        hasilUpload: {},
+        hasilUpload: hasilYangSudahTayang(jenis, targetDipakai),
       };
-      antrean.pekerjaanAktif[jenis] = kerja;
+      // Jangan menimpa video lain yang sedang disiapkan
+      if (targetLain) titipkan(antrean, kerja);
+      else antrean.pekerjaanAktif[jenis] = kerja;
     }
   }
 
@@ -258,6 +269,10 @@ async function prosesSatuPekerjaan(jenis, mode) {
   kerja.hasilUpload = hasil;
   const masihAdaAntre17 = Object.values(hasil).some((h) => h?.status === 'TERJADWAL_17WIB');
   kerja.status = masihAdaAntre17 ? 'TERJADWAL_17WIB' : 'SELESAI';
+  if (mode === 'jadwal') {
+    kerja.tanggalTargetWIB = jadwal.tanggalWIB;
+    kerja.jadwalLabel = jadwal.labelWIB;
+  }
   kerja.diperbaruiPada = new Date().toISOString();
 
   // Majukan nomor antrean bila baru pertama kali diproses upload
@@ -275,6 +290,7 @@ async function prosesSatuPekerjaan(jenis, mode) {
   }
 
   if (kerja.status === 'SELESAI') {
+    antrean.riwayat = antrean.riwayat.filter((r) => r.jenis !== kerja.jenis || String(r.target) !== String(kerja.target));
     antrean.riwayat.unshift({
       jenis: kerja.jenis,
       target: kerja.target,
@@ -283,7 +299,8 @@ async function prosesSatuPekerjaan(jenis, mode) {
       hasil,
     });
     antrean.riwayat = antrean.riwayat.slice(0, 60);
-    antrean.pekerjaanAktif[jenis] = null;
+    hapusDariMenunggu(antrean, kerja);
+    if (antrean.pekerjaanAktif[jenis] === kerja) antrean.pekerjaanAktif[jenis] = null;
   }
 
   fs.writeFileSync(FILE_ANTREAN, JSON.stringify(antrean, null, 2) + '\n', 'utf8');
@@ -333,11 +350,9 @@ try {
   if (modeCron17) {
     const wib = sekarangWIB();
     console.log(`🕔 Cron 17:00 WIB aktif (${wib.tanggalISO})`);
-    for (const jenis of ['short', 'panjang']) {
-      const kerja = antrean.pekerjaanAktif?.[jenis];
-      if (kerja && kerja.status === 'TERJADWAL_17WIB' && kerja.tanggalTargetWIB <= wib.tanggalISO) {
-        await prosesSatuPekerjaan(jenis, 'sekarang');
-      }
+    const sudahWaktunya = (k) => k?.status === 'TERJADWAL_17WIB' && k.tanggalTargetWIB <= wib.tanggalISO;
+    for (const kerja of [...(antrean.menungguTayang || []), antrean.pekerjaanAktif?.short, antrean.pekerjaanAktif?.panjang].filter(sudahWaktunya)) {
+      await prosesSatuPekerjaan(kerja.jenis, 'sekarang', kerja);
     }
   } else {
     if (!jenisArg) {

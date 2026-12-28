@@ -10,6 +10,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {hitungJadwalTayangWIB} from './lib/waktu.mjs';
+import {simpanYangMenunggu} from './lib/antrean.mjs';
 import {kirimPesanTelegram, kirimVideoTelegram, kirimFotoTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 
@@ -224,8 +225,11 @@ try {
   const jadwal = hitungJadwalTayangWIB(antrean.jamTayangWIB || '17:00');
   const ukuranMB = (fs.statSync(fileVideo).size / (1024 * 1024)).toFixed(1);
 
+  // Data video lain (mis. hasil upload-nya) tidak boleh terbawa ke video ini
+  const lama = antrean.pekerjaanAktif[jenis];
+  simpanYangMenunggu(antrean, lama, {jenis, target});
   antrean.pekerjaanAktif[jenis] = {
-    ...(antrean.pekerjaanAktif[jenis] || {}),
+    ...(String(lama?.target) === String(target) ? lama : {}),
     jenis,
     target: String(target),
     judul,

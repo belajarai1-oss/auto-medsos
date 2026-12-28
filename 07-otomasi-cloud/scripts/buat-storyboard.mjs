@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sekarangWIB, hitungJadwalTayangWIB} from './lib/waktu.mjs';
+import {simpanYangMenunggu} from './lib/antrean.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {cariRisetGratis, ambilRujukanTersimpan, simpanRisetTerverifikasi} from './lib/riset.mjs';
@@ -631,6 +632,7 @@ try {
     const pekerjaanLama = antrean.pekerjaanAktif[jenis];
     try {
       await proses(antrean);
+      simpanYangMenunggu(antrean, pekerjaanLama, antrean.pekerjaanAktif[jenis]);
     } catch (err) {
       antrean.pekerjaanAktif[jenis] = pekerjaanLama;
       process.exitCode = 1;
