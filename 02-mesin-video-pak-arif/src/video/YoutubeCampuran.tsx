@@ -33,9 +33,9 @@ type NamaKhusus = 'dimas' | 'nara' | 'bima' | 'sasa';
 export type BarisKertas = {teks: string; gaya?: 'tulis' | 'kutipan' | 'catatan'};
 export type AnakTangga = {teks: string; catatan?: string; sorot?: boolean};
 export type LangkahAlur = {nomor?: string; judul: string; sub?: string; warna?: string};
-export type KartuKolom = {judul: string; sub: string; isi?: string; sorot?: boolean; warna?: string};
+export type KartuKolom = {judul: string; sub?: string; isi?: string; sorot?: boolean; warna?: string};
 export type BandingDuaKolom = {kiriJudul: string; kiriIsi: string; kananJudul: string; kananIsi: string};
-export type JenisSimulasi = 'map-kurikulum' | 'kartu-kilat' | 'jam-kelas' | 'buku-modul' | 'kalender-jarak';
+export type JenisSimulasi = 'map-kurikulum' | 'kartu-kilat' | 'jam-kelas' | 'buku-modul' | 'kalender-jarak' | 'tutup-botol';
 export type SimulasiBenda = {
   benda: JenisSimulasi;
   judul?: string;
@@ -150,6 +150,69 @@ const Stabilo: React.FC<{teks: string; maju: number}> = ({teks, maju}) => (
     )}
   </>
 );
+
+// Perkalian sebagai kelompok benda: "3 × 4" = 3 wadah, masing-masing 4 tutup botol
+const KelompokTutupBotol: React.FC<{label: string[]}> = ({label}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const pop = (d: number) => spring({frame: frame - d * fps, fps, config: {damping: 12, stiffness: 180}});
+  const cocok = label.join(' ').match(/(\d+)\s*[x×*]\s*(\d+)/i);
+  const wadah = Math.min(5, Number(cocok?.[1] ?? 3));
+  const isi = Math.min(10, Number(cocok?.[2] ?? 4));
+  const jeda = Math.min(0.12, 2.4 / (wadah * isi));
+  const selesai = 0.5 + wadah * isi * jeda;
+  const lebarWadah = wadah > 4 ? 270 : 320;
+  const ukuran = isi > 6 ? 62 : 84;
+
+  return (
+    <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34}}>
+      <div style={{display: 'flex', gap: 34, justifyContent: 'center'}}>
+        {Array.from({length: wadah}, (_, w) => (
+          <div
+            key={w}
+            style={{
+              width: lebarWadah,
+              height: 300,
+              background: 'white',
+              border: `5px solid ${TEPI}`,
+              borderRadius: '24px 24px 60px 60px',
+              boxShadow: '7px 9px 0 rgba(0,0,0,0.18)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 14,
+              padding: '22px 24px 34px',
+              alignContent: 'center',
+              justifyContent: 'center',
+              transform: `scale(${pop(0.1 + w * 0.12)})`,
+            }}
+          >
+            {Array.from({length: isi}, (_, i) => {
+              const m = pop(0.45 + (w * isi + i) * jeda);
+              return (
+                <div
+                  key={i}
+                  style={{
+                    width: ukuran,
+                    height: ukuran,
+                    borderRadius: '50%',
+                    background: WARNA_ALUR[w % WARNA_ALUR.length],
+                    border: `5px dashed ${TEPI}`,
+                    boxShadow: 'inset 0 0 0 9px rgba(255,255,255,0.35)',
+                    opacity: m,
+                    transform: `translateY(${(1 - m) * -70}px)`,
+                  }}
+                />
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div style={{fontFamily: FREDOKA, fontSize: 64, color: WARNA.hijauPapan, opacity: pop(selesai), transform: `scale(${pop(selesai)})`}}>
+        {Array.from({length: wadah}, () => isi).join(' + ')} = {wadah} × {isi} = {wadah * isi}
+      </div>
+    </div>
+  );
+};
 
 // ---------- Layout Baru 4: Simulasi Benda Konkret (fokus alat peraga/benda, tanpa perlu karakter utama) ----------
 const SimulasiVisual: React.FC<{sim: SimulasiBenda; durasi: number}> = ({sim, durasi}) => {
@@ -384,6 +447,8 @@ const SimulasiVisual: React.FC<{sim: SimulasiBenda; durasi: number}> = ({sim, du
           })}
         </div>
       ) : null}
+
+      {sim.benda === 'tutup-botol' ? <KelompokTutupBotol label={label} /> : null}
 
       {sim.catatan ? (
         <div style={{fontFamily: NUNITO, fontWeight: 800, fontSize: 36, color: WARNA.hijauPapan, background: 'rgba(242,179,61,0.35)', padding: '10px 28px', borderRadius: 18}}>
@@ -623,9 +688,9 @@ const Halaman2D: React.FC<{s: SegmenYT}> = ({s}) => {
                   {k.judul} {k.sorot ? '★' : ''}
                 </div>
                 <div style={{padding: '32px 26px', textAlign: 'center'}}>
-                  <div style={{fontFamily: FREDOKA, fontSize: 42, color: BIRU_TUA}}>{k.sub}</div>
+                  {k.sub ? <div style={{fontFamily: FREDOKA, fontSize: 42, color: BIRU_TUA}}>{k.sub}</div> : null}
                   {k.isi ? (
-                    <div style={{fontFamily: NUNITO, fontWeight: 700, fontSize: 32, color: '#4A5568', marginTop: 14, lineHeight: 1.35}}>
+                    <div style={{fontFamily: NUNITO, fontWeight: 700, fontSize: k.sub ? 32 : 40, color: '#4A5568', marginTop: k.sub ? 14 : 0, lineHeight: 1.35, whiteSpace: 'pre-line'}}>
                       {k.isi}
                     </div>
                   ) : null}
@@ -797,17 +862,20 @@ const Adegan3D: React.FC<{s: SegmenYT; bicara: number}> = ({s, bicara}) => {
   let kam = campurKam(k1.dari, k1.ke, p);
   if (fokus[1]) {
     const k2 = kameraFokus(fokus[1]);
-    const pGeser = mulus(Math.min(1, Math.max(0, (t - lama * 0.45) / 1.4)));
+    // 'kelas' dilihat dari mata guru: potong langsung, supaya kamera tidak menembus badan host
+    const potongLangsung = fokus[0].jenis === 'kelas' || fokus[1].jenis === 'kelas';
+    const pGeser = potongLangsung ? Number(t >= lama * 0.45) : mulus(Math.min(1, Math.max(0, (t - lama * 0.45) / 1.4)));
     kam = campurKam(kam, campurKam(k2.dari, k2.ke, p), pGeser);
   }
   const fov = kam.fov * 0.88;
+  const dariMataGuru = (fokus[1] && t >= lama * 0.45 ? fokus[1] : fokus[0]).jenis === 'kelas';
   return (
     <ThreeCanvas width={width} height={height} camera={{position: kam.posisi, fov}}>
       <KameraGerak posisi={kam.posisi} tatap={kam.tatap} fov={fov} />
       <CahayaStandar />
       <ambientLight intensity={0.28} />
       <Kelas3B murid aturMurid={s.aturMurid ?? {}} papanTulis={s.papanTulis} />
-      <group position={TITIK_GURU} rotation={[0, 0.18, 0]}>
+      <group position={TITIK_GURU} rotation={[0, 0.18, 0]} visible={!dariMataGuru}>
         <PakArif ekspresi={s.ekspresiArif ?? 'netral'} bicara={bicara} />
       </group>
     </ThreeCanvas>

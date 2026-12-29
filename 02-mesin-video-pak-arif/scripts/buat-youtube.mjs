@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import readline from 'node:readline/promises';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {rapikanSegmen} from './rapikan-segmen.mjs';
 
 const MESIN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROYEK = path.resolve(MESIN, '..');
@@ -26,8 +27,10 @@ if (!fs.existsSync(fileAdegan)) berhenti(`Tidak ada ${fileAdegan}`);
 if (fs.existsSync(path.join(MESIN, '.env'))) process.loadEnvFile(path.join(MESIN, '.env'));
 
 const data = JSON.parse(fs.readFileSync(fileAdegan, 'utf8'));
-const sampai = Number(args.find((a) => a.startsWith('--sampai='))?.split('=')[1]) || data.segmen.length;
-const segmen = data.segmen.slice(0, sampai); // --sampai=N: hanya N segmen pertama (untuk tes)
+const {segmen: segmenRapi, masalah} = rapikanSegmen(data.segmen);
+if (masalah.length) berhenti(`Storyboard belum bisa dibuat video: ${masalah.join('; ')}.`);
+const sampai = Number(args.find((a) => a.startsWith('--sampai='))?.split('=')[1]) || segmenRapi.length;
+const segmen = segmenRapi.slice(0, sampai); // --sampai=N: hanya N segmen pertama (untuk tes)
 console.log(`\n🎬 ${data.judul} · ${segmen.length} segmen`);
 for (const [i, s] of segmen.entries()) console.log(`  ${String(i + 1).padStart(2)}. [${s.jenis}] ${s.teks.slice(0, 70)}…`);
 if (args.includes('--cek')) process.exit(0);

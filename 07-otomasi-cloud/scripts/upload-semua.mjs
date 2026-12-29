@@ -352,7 +352,12 @@ try {
   if (modeCron17) {
     const wib = sekarangWIB();
     console.log(`🕔 Cron 17:00 WIB aktif (${wib.tanggalISO})`);
-    const sudahWaktunya = (k) => k?.status === 'TERJADWAL_17WIB' && k.tanggalTargetWIB <= wib.tanggalISO;
+    // Cron GitHub bisa telat berjam-jam sampai lewat tengah malam: video hari ini tetap menunggu jam tayangnya
+    const [jamTayang, menitTayang = 0] = (antrean.jamTayangWIB || '17:00').split(':').map(Number);
+    const sudahJamTayang = wib.jam * 60 + wib.menit >= jamTayang * 60 + menitTayang;
+    const sudahWaktunya = (k) =>
+      k?.status === 'TERJADWAL_17WIB' &&
+      (k.tanggalTargetWIB < wib.tanggalISO || (k.tanggalTargetWIB === wib.tanggalISO && sudahJamTayang));
     for (const kerja of [...(antrean.menungguTayang || []), antrean.pekerjaanAktif?.short, antrean.pekerjaanAktif?.panjang].filter(sudahWaktunya)) {
       await prosesSatuPekerjaan(kerja.jenis, 'sekarang', kerja);
     }

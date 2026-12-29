@@ -199,10 +199,24 @@ try {
   } else {
     const r = spawnSync('node', ['scripts/buat-youtube.mjs', target, '--ya'], {
       cwd: MESIN,
-      stdio: 'inherit',
+      stdio: ['inherit', 'inherit', 'pipe'],
+      encoding: 'utf8',
+      maxBuffer: 50 * 1024 * 1024,
       env: {...process.env, CI: process.env.CI || 'true'},
     });
-    if (r.status !== 0) throw new Error(`Render buat-youtube "${target}" gagal (kode ${r.status}).`);
+    if (r.stderr) process.stderr.write(r.stderr);
+    if (r.status !== 0) {
+      // Sertakan penyebab aslinya supaya terbaca di Telegram, tidak hanya "kode 1"
+      const alasan = (r.stderr || '')
+        .replace(/\x1b\[[0-9;]*m/g, '')
+        .split('\n')
+        .filter((b) => /⛔|Error/.test(b))
+        .slice(0, 2)
+        .join(' ')
+        .trim()
+        .slice(0, 300);
+      throw new Error(`Render buat-youtube "${target}" gagal (kode ${r.status}). ${alasan}`);
+    }
     fileVideo = path.join(ROOT, '03-episode-dan-naskah', 'youtube-dari-kebijakan-ke-kelas', target, 'video', `${target}.mp4`);
     const fileAdegan = path.join(ROOT, '03-episode-dan-naskah', 'youtube-dari-kebijakan-ke-kelas', target, 'adegan.json');
     const dataAdegan = fs.existsSync(fileAdegan) ? JSON.parse(fs.readFileSync(fileAdegan, 'utf8')) : {judul: target};

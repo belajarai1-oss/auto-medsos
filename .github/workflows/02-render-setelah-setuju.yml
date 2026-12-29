@@ -52,6 +52,8 @@ jobs:
           node 07-otomasi-cloud/scripts/render-video.mjs --jenis="${INPUT_JENIS}" --target="${INPUT_TARGET}"
 
       - name: Simpan status hasil render & cache suara WAV
+        # Tetap simpan suara walau render gagal, supaya percobaan ulang tidak menghabiskan jatah suara Gemini
+        if: ${{ !cancelled() }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

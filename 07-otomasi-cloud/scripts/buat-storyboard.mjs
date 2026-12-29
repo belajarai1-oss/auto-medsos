@@ -10,6 +10,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {sekarangWIB} from './lib/waktu.mjs';
 import {pilihJadwalTayang, simpanYangMenunggu} from './lib/antrean.mjs';
+import {rapikanSegmen} from '../../02-mesin-video-pak-arif/scripts/rapikan-segmen.mjs';
 import {kirimPesanTelegram, escHTML} from './lib/telegram.mjs';
 import {ambilCaptionShort, buatCaptionPanjang} from './lib/caption.mjs';
 import {cariRisetGratis, ambilRujukanTersimpan, simpanRisetTerverifikasi} from './lib/riset.mjs';
@@ -139,8 +140,7 @@ function periksaShort(hasil) {
 function periksaPanjang(hasil) {
   if (!hasil?.judul) return 'judul kosong';
   if (!Array.isArray(hasil.segmen) || hasil.segmen.length < 7) return 'segmen kurang dari 7';
-  if (hasil.segmen.some((s) => typeof s?.teks !== 'string' || !s.teks.trim())) return 'ada segmen tanpa narasi';
-  return '';
+  return rapikanSegmen(hasil.segmen).masalah.join('; ');
 }
 
 const TOPIK_RISET_SD = [
@@ -365,7 +365,7 @@ Aturan WAJIB (Strategi 4.000 Jam Tayang & Lolos Monetisasi YPP):
 - Judul WAJIB ramah pencarian YouTube (SEO Evergreen yang sering dicari guru SD/MI: Kurikulum Merdeka, CP/TP/ATP, Modul Ajar, manajemen kelas, asesmen, dll.).
 - Segmen 1 (Hook 3D, 30 detik pertama) WAJIB langsung memvalidasi judul & menyebutkan manfaat konkret yang didapat penonton di akhir video (Cold Open, tanpa intro bertele-tele!).
 - Segmen 1 (Hook) dan Segmen terakhir (Penutup) gunakan "jenis": "3d" dengan "fokus" ("arif" / "kelas" / "arifDekat"), "ekspresiArif", dan "papanTulis" (array 2 baris tulisan kapur).
-- Segmen tengah gunakan "jenis": "2d" dengan variasi visual yang BERBEDA antar segmen (pattern interrupt, anti monoton/Inauthentic Content!): "alur" (diagram 4 kotak panah), "kolom" (3 kartu berjajar), "banding" (perbandingan 2 kolom ❌ vs ✅), dan "simulasi" (benda konkret: "map-kurikulum" | "kartu-kilat" | "jam-kelas" | "buku-modul" | "kalender-jarak").
+- Segmen tengah gunakan "jenis": "2d" dengan variasi visual yang BERBEDA antar segmen (pattern interrupt, anti monoton/Inauthentic Content!): "alur" (diagram 4 kotak panah), "kolom" (3 kartu berjajar), "banding" (perbandingan 2 kolom ❌ vs ✅), dan "simulasi" (benda konkret: "map-kurikulum" | "kartu-kilat" | "jam-kelas" | "buku-modul" | "kalender-jarak" | "tutup-botol"). JANGAN memakai nama benda lain, dan pakai nama kolom JSON persis seperti contoh di bawah. "tutup-botol" khusus perkalian maksimal 5 × 10 dengan label ["3 × 4"].
 - PENTING: Karakter utama ("host": "netral"|"ide"|"senang") TIDAK BOLEH tampil di semua segmen! Tampilkan "host" hanya di 2-3 segmen (mis. intro & perbandingan); di segmen simulasi benda & diagram fokus tampilkan visual benda/diagramnya saja tanpa "host".
 - Segmen terakhir WAJIB memakai Bridge CTA (JANGAN bilang "sekian terima kasih"! Langsung pancing ke topik/video berikutnya agar penonton klik End Screen / Playlist).
 - Sertakan juga 1 "idePolling" singkat untuk Tab Community YouTube (pertanyaan + 3 pilihan jawaban untuk guru SD/MI).
@@ -407,6 +407,20 @@ Balas HANYA JSON valid:
       "judul": "Simulasi **Praktik di Kelas**",
       "simulasi": {"benda": "jam-kelas", "label": ["5 mnt|Pembuka", "20 mnt|Inti", "10 mnt|Refleksi"], "catatan": "Cukup 1 aktivitas fokus!"},
       "teks": "Narasi simulasi konkret..."
+    },
+    {
+      "babak": "Babak 3/4 · Tiga Kartu",
+      "jenis": "2d",
+      "judul": "Tiga **Pilihan**",
+      "kolom": [{"judul": "Kartu 1", "sub": "Inti singkat", "isi": "Satu kalimat pendek"}, {"judul": "Kartu 2", "sub": "Inti singkat", "isi": "Satu kalimat pendek"}, {"judul": "Kartu 3", "sub": "Inti singkat", "isi": "Satu kalimat pendek"}],
+      "teks": "Narasi kartu..."
+    },
+    {
+      "babak": "Babak 4/4 · Perbandingan",
+      "jenis": "2d",
+      "judul": "Dulu dan **Sekarang**",
+      "banding": {"kiriJudul": "Jangan", "kiriIsi": "Cara yang keliru", "kananJudul": "Lakukan", "kananIsi": "Cara yang **lebih baik**"},
+      "teks": "Narasi perbandingan..."
     }
   ]
 }`;
@@ -425,7 +439,7 @@ Balas HANYA JSON valid:
     catatan: hasil.catatan || 'Dibuat otomatis oleh Gemini AI untuk Meja Guru.',
     ...(hasil.idePolling ? {idePolling: hasil.idePolling} : {}),
     ...(risetTerverifikasi.length ? {rujukan: risetTerverifikasi} : {}),
-    segmen: Array.isArray(hasil.segmen) ? hasil.segmen.slice(0, 10) : [],
+    segmen: rapikanSegmen(hasil.segmen).segmen.slice(0, 10),
   };
   fs.writeFileSync(path.join(folderEps, 'adegan.json'), JSON.stringify(adeganData, null, 2) + '\n', 'utf8');
   if (risetTerverifikasi.length) {
