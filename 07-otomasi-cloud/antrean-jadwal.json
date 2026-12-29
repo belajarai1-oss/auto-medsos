@@ -54,7 +54,7 @@
       "target": "8",
       "judul": "Video 8 · Rabu, 6 Jan 2027 · Solusi · CTA simpan",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2026-12-30",
       "jadwalLabel": "Rab, 2026-12-30 pukul 17:00 WIB",
       "platform": [
@@ -78,7 +78,12 @@
         "fb": "Aturan kelas itu dilatih, bukan cuma ditempel 📌\nPak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Aturan kelas itu dilatih, bukan cuma ditempel 📌 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-29T07:58:24.932Z"
+      "diperbaruiPada": "2026-12-29T14:50:57.875Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-08.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-8/MG-08.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-8/cover-short-8.jpg",
+      "releaseTag": "render-short-8",
+      "ukuranMB": 8.3
     },
     "panjang": {
       "jenis": "panjang",
