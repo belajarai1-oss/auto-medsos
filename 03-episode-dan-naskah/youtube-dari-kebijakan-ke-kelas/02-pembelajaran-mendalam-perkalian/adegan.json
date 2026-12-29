@@ -1,0 +1,207 @@
+{
+  "judul": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih",
+  "catatan": "Episode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.",
+  "idePolling": "Bagaimana cara Anda biasanya mengenalkan konsep perkalian pertama kali di kelas rendah? (A: Langsung menghafal tabel perkalian / B: Menggunakan benda konkret seperti biji-bijian atau tutup botol / C: Langsung mengerjakan latihan soal di buku paket)",
+  "rujukan": [
+    {
+      "sumber": "ERIC",
+      "sitasi": "Yildirim & Karabulut (2023)",
+      "judul": "The Effectiveness of Concrete-Pictorial-Abstract Learning Strategy in Teaching Mixtures of Science Subjects to Students with Intellectual Skills Disabilities",
+      "tahun": 2023,
+      "jurnal": "ERIC Peer-Reviewed Journal",
+      "doi": "",
+      "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1398748.pdf",
+      "halamanRingkas": "https://eric.ed.gov/?id=EJ1398748",
+      "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+      "abstrak": "The aim of this research is to examine the effectiveness of the concrete-pictorial-abstract learning strategy presented with the direct teaching method in teaching the subject of mixtures, which is one of the science subjects, to students with intellectual skills disabilities. The study used multiple-probe model with a probe phase, one of the single-subject research models. While the dependent variable of the research was the level of showing the mixtures of the students participating in the study; the independent variable is the concrete-pictorial-abstract learning strategy presented with the direct teaching method. The research was conducted with two girls and one boy living in Bolu, diagn",
+      "dicekPada": "2026-12-29"
+    },
+    {
+      "sumber": "ERIC",
+      "sitasi": "Putri dkk. (2020)",
+      "judul": "The Effect of Concrete-Pictorial-Abstract (CPA) Approach on Improving Elementary School Students&apos; Spatial Sense Ability",
+      "tahun": 2020,
+      "jurnal": "ERIC Peer-Reviewed Journal",
+      "doi": "",
+      "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1264986.pdf",
+      "halamanRingkas": "https://eric.ed.gov/?id=EJ1264986",
+      "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+      "abstrak": "The spatial sense ability of elementary school students is still low. Concrete-Pictorial-Abstract (CPA) approach is considered able to improve students' spatial sense abilities. This research aims to find out the increase of spatial sense of elementary school students who learned with CPA approach and conventional learning in terms of overall students as well as categories of high, medium, and low Mathematical Prior Ability (MPA). This research uses a quasi-experimental method with pretest and posttest control design in Mathematics subject with the topic of 3D geometry for 131 fifth grade elementary school students in Kotabaru District, Karawang Regency and Cipeundeuy District, Subang Regenc",
+      "dicekPada": "2026-12-29"
+    }
+  ],
+  "segmen": [
+    {
+      "babak": "Babak 1 · Masalah di Kelas",
+      "jenis": "3d",
+      "fokus": [
+        {
+          "jenis": "arif"
+        },
+        {
+          "jenis": "kelas"
+        }
+      ],
+      "ekspresiArif": "bingung",
+      "papanTulis": [
+        "PEMBELAJARAN MENDALAM?",
+        "**PAKAI APA DI KELAS 3?**"
+      ],
+      "teks": "Halo, aku guru baru yang minggu lalu sempat pusing tujuh keliling saat mendengar istilah pembelajaran mendalam atau deep learning. Di benakku, metode ini pasti membutuhkan proyektor canggih, laptop mahal, atau eksperimen laboratorium yang rumit untuk anak-anak Kelas 3B. Padahal, kenyataannya di meja guruku hanya ada setumpuk buku cetak, kapur tulis, dan beberapa kotak kosong bekas air mineral. Saat aku masuk ke kelas pagi itu, Bima dan Sasa sudah menatapku dengan mata penuh tanya menunggu pelajaran matematika perkalian dimulai. Aku sempat menarik napas dalam-dalam, merasa tidak siap, dan bertanya dalam hati: bagaimana caranya membuat anak-anak benar-benar paham konsep perkalian, bukan sekadar menghafal angka di luar kepala tanpa mengerti maknanya sama sekali?"
+    },
+    {
+      "babak": "Babak 2 · Aturannya Bilang Apa",
+      "jenis": "2d",
+      "label": "Membaca Dokumen Resmi 👓",
+      "host": "netral",
+      "posisiHost": "kiri",
+      "baris": [
+        {
+          "teks": "Prinsip **Pembelajaran Mendalam**"
+        },
+        {
+          "teks": "Fokus pada **Makna**, Bukan Hafalan"
+        }
+      ],
+      "teks": "Malam harinya, aku membuka dokumen panduan resmi untuk mencari tahu apa maksud sebenarnya dari pembelajaran mendalam. Ternyata, aturannya tidak menyuruh kita membeli alat mahal atau membuat media digital yang rumit. Inti dari pembelajaran mendalam adalah memberikan pengalaman bermakna, membuat murid memahami konsep dasar secara utuh, dan mengaitkan materi pelajaran dengan kehidupan nyata mereka sehari-hari di luar sekolah. Dokumen itu mengingatkan bahwa anak usia SD kelas rendah masih berada pada tahap berpikir konkret. Artinya, mereka harus memegang, melihat, dan merasakan langsung objek matematikanya sebelum bisa diajak berpikir abstrak menggunakan simbol angka dan tanda kali. Dari sinilah aku sadar, aku tidak butuh teknologi canggih. Aku hanya butuh benda-benda nyata yang ada di sekitar sekolah kita."
+    },
+    {
+      "babak": "Babak 2 · Diagram Alur",
+      "jenis": "2d",
+      "judul": "Tiga Pilar **Pembelajaran Mendalam**",
+      "alur": [
+        {
+          "nomor": "1",
+          "judul": "Konkret",
+          "sub": "Gunakan benda nyata sehari-hari"
+        },
+        {
+          "nomor": "2",
+          "judul": "Bermakna",
+          "sub": "Kaitkan dengan masalah dunia nyata"
+        },
+        {
+          "nomor": "3",
+          "judul": "Reflektif",
+          "sub": "Murid menjelaskan ulang dengan bahasanya"
+        }
+      ],
+      "teks": "Agar tidak bingung melangkah, aku merangkum panduan tersebut menjadi tiga pilar utama yang bisa diterapkan besok pagi di Kelas 3B. Pertama adalah tahap konkret, di mana murid wajib memegang benda nyata seperti tutup botol, lidi, atau kelereng. Kedua adalah tahap bermakna, yaitu memastikan mereka paham bahwa perkalian pada dasarnya adalah penjumlahan berulang, bukan sekadar mantra hafalan cepat. Ketiga adalah tahap reflektif, di mana murid diminta menceritakan kembali cara mereka mendapatkan hasil hitung dengan kalimat mereka sendiri di depan teman semeja. Dengan alur sederhana ini, aku merasa punya pegangan yang jelas untuk merancang satu jam pelajaran utuh dari awal sampai akhir tanpa harus merasa terbebani standar yang muluk-muluk."
+    },
+    {
+      "babak": "Babak 3 · Maksudnya Apa",
+      "jenis": "2d",
+      "judul": "Kenapa Harus **Benda Nyata?**",
+      "kolom": [
+        {
+          "judul": "Hafalan Angka",
+          "isi": [
+            "Cepat hafal",
+            "Mudah lupa",
+            "Bingung soal cerita"
+          ]
+        },
+        {
+          "judul": "Konsep Konkret",
+          "isi": [
+            "Paham makna",
+            "Ingat lebih lama",
+            "Tahu kapan dipakai"
+          ]
+        }
+      ],
+      "teks": "Mungkin ada teman semeja yang bertanya, kenapa kita harus repot-repot menggunakan benda konkret alih-alih langsung menyuruh anak menghafal tabel perkalian satu sampai sepuluh? Jawabannya sederhana: hafalan tanpa pemahaman konsep membuat anak langsung menyerah begitu berhadapan dengan soal cerita. Berdasarkan berbagai catatan praktik baik pendidikan dasar, ketika anak-anak melihat dan meraba langsung objek fisik seperti kelompok tutup botol, otak mereka membangun jembatan visual yang kuat antara angka abstrak dan dunia nyata. Saat Dimas menyusun tiga kelompok tutup botol yang masing-masing berisi empat buah, ia secara tidak langsung sedang melihat bentuk visual dari tiga kali empat. Ia tidak sedang menghafal mati, melainkan sedangmelihat kenyataan bahwa ada tiga piring yang masing-masing berisi empat kue."
+    },
+    {
+      "babak": "Babak 4 · Di Kelas Jadinya Begini",
+      "jenis": "2d",
+      "judul": "Simulasi **Praktik Tutup Botol**",
+      "simulasi": {
+        "benda": "tutup-botol",
+        "label": [
+          "3 Kelompok|Wadah A, B, C",
+          "4 Buah|Isi per wadah",
+          "Hasil|3 x 4 = 12"
+        ],
+        "catatan": "Ajak murid praktik langsung berpasangan!"
+      },
+      "teks": "Keesokan paginya di Kelas 3B, aku membawa sekardung tutup botol bekas yang sudah dicuci bersih dan membagikannya ke setiap kelompok meja. Aku meminta Nara dan Bima untuk mengambil tiga wadah kecil dan mengisi masing-masing wadah dengan empat buah tutup botol. Awalnya Nara sempat bingung dan bertanya, 'Pak, ini mau dibuat mainan apa?' Aku tersenyum dan menjawab, 'Coba hitung total seluruh tutup botol di tiga wadah itu dengan cara menjumlahkannya.' Mereka mulai menghitung satu per satu: empat ditambah empat ditambah empat, hasilnya dua belas. Lalu aku menuliskan bentuk perkaliannya di papan tulis: tiga kali empat sama dengan dua belas. Seketika itu juga, kacamata putihku seperti menangkap binar pemahaman di mata Nara. Ia berteriak kecil, 'Ooh, jadi tiga kali empat itu artinya empatnya ada tiga kali ya, Pak!'"
+    },
+    {
+      "babak": "Babak 4 · Refleksi Kesalahan",
+      "jenis": "2d",
+      "judul": "Ujian Kecil **yang Sempat Gagal**",
+      "banding": {
+        "salah": "Langsung menyuruh semua anak menghafal angka 3x4 tanpa peraga",
+        "benar": "Meminta murid membuktikan sendiri dengan kelompok tutup botol"
+      },
+      "teks": "Tentu saja praktik hari itu tidak berjalan seratus persen sempurna tanpa ada sedikit kekacauan di dalam kelas. Pada percobaan pertama, aku sempat melakukan kesalahan fatal dengan langsung memberikan soal latihan angka di papan tulis tanpa menyuruh mereka mempraktikkan ulang dengan wadah tutup botolnya. Akibatnya, separuh kelas langsung ribut berebut pensil dan sebagian anak malah menjadikan tutup botol sebagai mainan mobil-mobilan di lantai. Aku langsung meralat arah pembelajaran, menghentikan kegaduhan sejenak, dan meminta semua perhatian kembali ke meja guru. Aku mencontohkan kembali cara meletakkan wadah secara tertib dan menegaskan bahwa matematika itu bukan perlombaan cepat-cepatan menulis angka, melainkan perjalanan memahami makna di balik angka tersebut."
+    },
+    {
+      "babak": "Babak 5 · Senin Besok",
+      "jenis": "2d",
+      "judul": "Tiga Langkah **Senin Besok**",
+      "kolom": [
+        {
+          "judul": "1. Siapkan Benda",
+          "isi": [
+            "Kumpulkan tutup botol",
+            "Biji-bijian, atau lidi",
+            "Pastikan cukup untuk kelompok"
+          ]
+        },
+        {
+          "judul": "2. Buat Cerita",
+          "isi": [
+            "Ubahlah soal angka",
+            "Menjadi cerita berbagi kue",
+            "Atau membagi mainan"
+          ]
+        },
+        {
+          "judul": "3. Minta Bukti",
+          "isi": [
+            "Suruh murid jelaskan",
+            "Hasil hitungan mereka",
+            "Dengan kalimat sendiri"
+          ]
+        }
+      ],
+      "teks": "Nah, buat teman semeja yang ingin mencoba pendekatan pembelajaran mendalam ini di kelas masing-masing pada hari Senin besok, tidak perlu merasa cemas atau menyiapkan persiapan yang ribet. Kalian bisa langsung melakukan tiga langkah praktis ini tanpa harus mengubah seluruh rencana mingguan. Pertama, kumpulkan benda-benda konkret sederhana seperti tutup botol atau kelereng yang ada di sekitar lingkungan sekolah. Kedua, ubahlah latihan soal hitung angka di buku paket menjadi cerita nyata sehari-hari yang dekat dengan dunia anak-anak. Ketiga, berikan waktu bagi murid untuk menjelaskan kembali cara mereka menemukan jawaban di depan kelompoknya. Dengan cara ini, suasana kelas akan terasa jauh lebih hidup, bermakna, dan menyenangkan bagi guru maupun murid."
+    },
+    {
+      "babak": "Babak 5 · Penutup",
+      "jenis": "3d",
+      "fokus": [
+        {
+          "jenis": "arifDekat"
+        },
+        {
+          "jenis": "kelas"
+        }
+      ],
+      "ekspresiArif": "senang",
+      "papanTulis": [
+        "SEKOLAH KITA,",
+        "**CERITA KITA**"
+      ],
+      "teks": "Pelajaran hari ini di Kelas 3B mengajarkanku satu hal penting: menjadi guru baru bukan berarti harus langsung sempurna dan tahu segalanya. Kita belajar bersama murid-murid kita, mencoba metode baru yang sederhana, dan merayakan setiap kemajuan kecil yang terjadi di dalam kelas. Terima kasih sudah menemaniku di meja guru hari ini, teman semeja. Kalau kalian punya pengalaman seru saat mengajarkan perkalian atau konsep matematika dasar lainnya, jangan lupa tulis di kolom komentar di bawah ya. Mari kita saling berbagi inspirasi karena sekolah kita adalah cerita kita bersama."
+    },
+    {
+      "babak": "Babak 5 · Bridge CTA",
+      "jenis": "2d",
+      "label": "Lanjutkan Belajar 👓",
+      "host": "ide",
+      "posisiHost": "kanan",
+      "baris": [
+        {
+          "teks": "Jangan lewatkan video berikutnya!"
+        },
+        {
+          "teks": "Klik rekomendasi di layar akhir"
+        }
+      ],
+      "teks": "Sebelum kalian meninggalkan video ini, pastikan untuk menekan tombol subscribe dan menyalakan lonceng notifikasinya agar tidak ketinggalan cerita seru lainnya dari Kelas 3B. Di video berikutnya, kita akan membahas cara mengatasi tumpukan lembar kerja siswa agar guru tidak perlu lembur koreksi sampai malam. Sampai jumpa di video selanjutnya, tetap semangat mengajar, dan salam hangat dari meja guru!"
+    }
+  ]
+}

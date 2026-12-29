@@ -37,10 +37,11 @@
         "Jum"
       ],
       "antreanEpisode": [
-        "01-dari-kurikulum-ke-jam-pertama"
+        "01-dari-kurikulum-ke-jam-pertama",
+        "02-pembelajaran-mendalam-perkalian"
       ],
       "episodeBerikutnyaIndex": 1,
-      "nomorOtomatisBerikutnya": 2,
+      "nomorOtomatisBerikutnya": 3,
       "platform": [
         "youtube",
         "facebook"
@@ -48,8 +49,86 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
-    "panjang": null
+    "short": {
+      "jenis": "short",
+      "target": "8",
+      "judul": "Video 8 · Rabu, 6 Jan 2027 · Solusi · CTA simpan",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-30",
+      "jadwalLabel": "Rab, 2026-12-30 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "seri": "5 · Aturan Dilanggar",
+          "sitasi": "Simonsen, Fairbanks, Briesch, Myers & Sugai (2008)",
+          "urlGratis": "https://typeset.io/pdf/evidence-based-practices-in-classroom-management-4jwnv2w5rt.pdf",
+          "jenisTautan": "Tautan Sumber",
+          "catatan": "Jumlah praktik ditulis 20 di satu sumber, 21 di sumber lain. Jangan sebut angka sebelum baca"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Aturan Kelas yang Benar-benar Dipakai 📌 | Meja Guru #shorts",
+        "ytDeskripsi": "Pak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Simonsen dkk. (2008), Education and Treatment of Children (perlu dicek).\n#mejaguru #gurusd #tipsmengajar #shorts",
+        "ig": "Aturan kelas itu dilatih, bukan cuma ditempel 📌\nPak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "fb": "Aturan kelas itu dilatih, bukan cuma ditempel 📌\nPak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
+        "tiktok": "Aturan kelas itu dilatih, bukan cuma ditempel 📌 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
+      },
+      "diperbaruiPada": "2026-12-29T07:58:24.932Z"
+    },
+    "panjang": {
+      "jenis": "panjang",
+      "target": "02-pembelajaran-mendalam-perkalian",
+      "judul": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih",
+      "sumber": "gemini-ai",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2026-12-29",
+      "jadwalLabel": "Sel, 2026-12-29 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "sumber": "ERIC",
+          "sitasi": "Yildirim & Karabulut (2023)",
+          "judul": "The Effectiveness of Concrete-Pictorial-Abstract Learning Strategy in Teaching Mixtures of Science Subjects to Students with Intellectual Skills Disabilities",
+          "tahun": 2023,
+          "jurnal": "ERIC Peer-Reviewed Journal",
+          "doi": "",
+          "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1398748.pdf",
+          "halamanRingkas": "https://eric.ed.gov/?id=EJ1398748",
+          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+          "abstrak": "The aim of this research is to examine the effectiveness of the concrete-pictorial-abstract learning strategy presented with the direct teaching method in teaching the subject of mixtures, which is one of the science subjects, to students with intellectual skills disabilities. The study used multiple-probe model with a probe phase, one of the single-subject research models. While the dependent variable of the research was the level of showing the mixtures of the students participating in the study; the independent variable is the concrete-pictorial-abstract learning strategy presented with the direct teaching method. The research was conducted with two girls and one boy living in Bolu, diagn",
+          "dicekPada": "2026-12-29"
+        },
+        {
+          "sumber": "ERIC",
+          "sitasi": "Putri dkk. (2020)",
+          "judul": "The Effect of Concrete-Pictorial-Abstract (CPA) Approach on Improving Elementary School Students&apos; Spatial Sense Ability",
+          "tahun": 2020,
+          "jurnal": "ERIC Peer-Reviewed Journal",
+          "doi": "",
+          "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1264986.pdf",
+          "halamanRingkas": "https://eric.ed.gov/?id=EJ1264986",
+          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+          "abstrak": "The spatial sense ability of elementary school students is still low. Concrete-Pictorial-Abstract (CPA) approach is considered able to improve students' spatial sense abilities. This research aims to find out the increase of spatial sense of elementary school students who learned with CPA approach and conventional learning in terms of overall students as well as categories of high, medium, and low Mathematical Prior Ability (MPA). This research uses a quasi-experimental method with pretest and posttest control design in Mathematics subject with the topic of 3D geometry for 131 fifth grade elementary school students in Kotabaru District, Karawang Regency and Cipeundeuy District, Subang Regenc",
+          "dicekPada": "2026-12-29"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Cangg",
+        "ytDeskripsi": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru\n\nRujukan Riset Gratis:\n- Yildirim & Karabulut (2023): https://files.eric.ed.gov/fulltext/EJ1398748.pdf\n- Putri dkk. (2020): https://files.eric.ed.gov/fulltext/EJ1264986.pdf",
+        "fb": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "ig": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "tiktok": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih #mejaguru #gurusd #tipsmengajar"
+      },
+      "diperbaruiPada": "2026-12-29T07:58:44.591Z"
+    }
   },
   "riwayat": [
     {
