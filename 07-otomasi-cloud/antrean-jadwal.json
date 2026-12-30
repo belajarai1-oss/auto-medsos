@@ -125,6 +125,35 @@
   "riwayat": [
     {
       "jenis": "short",
+      "target": "8",
+      "judul": "Video 8 · Rabu, 6 Jan 2027 · Solusi · CTA simpan",
+      "selesaiPada": "2026-12-30T10:06:11.201Z",
+      "tanggalTayangWIB": "2026-12-30",
+      "hasil": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "dgRRNBK7z_M",
+          "url": "https://youtu.be/dgRRNBK7z_M",
+          "pesan": "Dijadwalkan tayang 2026-12-30T10:00:00.000Z"
+        },
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b348ac5929979eff79990d6",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.instagram.com/reel/DhkY8Z7v_nT/"
+        },
+        "facebook": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b348ac5131484acae526c59",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/1430416068956381/"
+        }
+      }
+    },
+    {
+      "jenis": "short",
       "target": "7",
       "judul": "Video 7 · Senin, 4 Jan 2027 · Masalah · CTA komen",
       "selesaiPada": "2026-12-28T20:31:50.601Z",
@@ -349,63 +378,5 @@
       }
     }
   ],
-  "menungguTayang": [
-    {
-      "jenis": "short",
-      "target": "8",
-      "judul": "Video 8 · Rabu, 6 Jan 2027 · Solusi · CTA simpan",
-      "sumber": "naskah-siap",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2026-12-30",
-      "jadwalLabel": "Rab, 2026-12-30 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [
-        {
-          "seri": "5 · Aturan Dilanggar",
-          "sitasi": "Simonsen, Fairbanks, Briesch, Myers & Sugai (2008)",
-          "urlGratis": "https://typeset.io/pdf/evidence-based-practices-in-classroom-management-4jwnv2w5rt.pdf",
-          "jenisTautan": "Tautan Sumber",
-          "catatan": "Jumlah praktik ditulis 20 di satu sumber, 21 di sumber lain. Jangan sebut angka sebelum baca"
-        }
-      ],
-      "caption": {
-        "ytJudul": "Aturan Kelas yang Benar-benar Dipakai 📌 | Meja Guru #shorts",
-        "ytDeskripsi": "Pak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Simonsen dkk. (2008), Education and Treatment of Children (perlu dicek).\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "Aturan kelas itu dilatih, bukan cuma ditempel 📌\nPak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "Aturan kelas itu dilatih, bukan cuma ditempel 📌\nPak Hadi: \"Kebanyakan, Pak. Anak kan bukan robot.\" Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai.\n\nSimpan video ini biar nggak lupa 🔖\n\nRujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children\n\nBagian 3 (praktiknya) tayang Jumat.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "Aturan kelas itu dilatih, bukan cuma ditempel 📌 Simpan biar nggak lupa 🔖 Bagian 3 (praktiknya) tayang Jumat. #mejaguru #gurusd #tipsmengajar #gurubaru"
-      },
-      "diperbaruiPada": "2026-12-30T04:38:29.702Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-08.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-8/MG-08.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-8/cover-short-8.jpg",
-      "releaseTag": "render-short-8",
-      "ukuranMB": 8.3,
-      "hasilUpload": {
-        "youtube": {
-          "status": "BERHASIL",
-          "id": "dgRRNBK7z_M",
-          "url": "https://youtu.be/dgRRNBK7z_M",
-          "pesan": "Dijadwalkan tayang 2026-12-30T10:00:00.000Z"
-        },
-        "instagram": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b348ac5929979eff79990d6",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        },
-        "facebook": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b348ac5131484acae526c59",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        }
-      },
-      "antreanSudahDimajukan": true
-    }
-  ]
+  "menungguTayang": []
 }
