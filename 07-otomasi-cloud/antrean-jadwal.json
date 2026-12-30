@@ -54,7 +54,7 @@
       "target": "9",
       "judul": "Video 9 · Jumat, 8 Jan 2027 · Praktik · CTA follow",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2026-12-31",
       "jadwalLabel": "Kam, 2026-12-31 pukul 17:00 WIB",
       "platform": [
@@ -70,7 +70,12 @@
         "fb": "Aturan dari murid + sinyal tepuk 👏👏\nMurid menulis 3 aturan sendiri. Tepuk 2x, semua tepuk 2x, lalu diam. Bima: \"Boleh tepuk 3x, Pak?\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Aturan dari murid + sinyal tepuk 👏👏 Follow ya ➕ Seri berikutnya mulai Senin. #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-30T07:45:04.866Z"
+      "diperbaruiPada": "2026-12-30T11:34:51.694Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-09.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-9/MG-09.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-9/cover-short-9.jpg",
+      "releaseTag": "render-short-9",
+      "ukuranMB": 8.6
     },
     "panjang": {
       "jenis": "panjang",
