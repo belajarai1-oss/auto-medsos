@@ -72,60 +72,16 @@
       },
       "diperbaruiPada": "2026-12-31T07:48:02.254Z"
     },
-    "panjang": {
+    "panjang": null
+  },
+  "riwayat": [
+    {
       "jenis": "panjang",
       "target": "02-pembelajaran-mendalam-perkalian",
       "judul": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih",
-      "sumber": "gemini-ai",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "facebook"
-      ],
-      "rujukan": [
-        {
-          "sumber": "ERIC",
-          "sitasi": "Yildirim & Karabulut (2023)",
-          "judul": "The Effectiveness of Concrete-Pictorial-Abstract Learning Strategy in Teaching Mixtures of Science Subjects to Students with Intellectual Skills Disabilities",
-          "tahun": 2023,
-          "jurnal": "ERIC Peer-Reviewed Journal",
-          "doi": "",
-          "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1398748.pdf",
-          "halamanRingkas": "https://eric.ed.gov/?id=EJ1398748",
-          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
-          "abstrak": "The aim of this research is to examine the effectiveness of the concrete-pictorial-abstract learning strategy presented with the direct teaching method in teaching the subject of mixtures, which is one of the science subjects, to students with intellectual skills disabilities. The study used multiple-probe model with a probe phase, one of the single-subject research models. While the dependent variable of the research was the level of showing the mixtures of the students participating in the study; the independent variable is the concrete-pictorial-abstract learning strategy presented with the direct teaching method. The research was conducted with two girls and one boy living in Bolu, diagn",
-          "dicekPada": "2026-12-29"
-        },
-        {
-          "sumber": "ERIC",
-          "sitasi": "Putri dkk. (2020)",
-          "judul": "The Effect of Concrete-Pictorial-Abstract (CPA) Approach on Improving Elementary School Students&apos; Spatial Sense Ability",
-          "tahun": 2020,
-          "jurnal": "ERIC Peer-Reviewed Journal",
-          "doi": "",
-          "urlGratis": "https://files.eric.ed.gov/fulltext/EJ1264986.pdf",
-          "halamanRingkas": "https://eric.ed.gov/?id=EJ1264986",
-          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
-          "abstrak": "The spatial sense ability of elementary school students is still low. Concrete-Pictorial-Abstract (CPA) approach is considered able to improve students' spatial sense abilities. This research aims to find out the increase of spatial sense of elementary school students who learned with CPA approach and conventional learning in terms of overall students as well as categories of high, medium, and low Mathematical Prior Ability (MPA). This research uses a quasi-experimental method with pretest and posttest control design in Mathematics subject with the topic of 3D geometry for 131 fifth grade elementary school students in Kotabaru District, Karawang Regency and Cipeundeuy District, Subang Regenc",
-          "dicekPada": "2026-12-29"
-        }
-      ],
-      "caption": {
-        "ytJudul": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Cangg",
-        "ytDeskripsi": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "fb": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "ig": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih\n\nEpisode panjang 16:9 tentang cara menerapkan Pembelajaran Mendalam (Deep Learning) menggunakan konsep nyata tutup botol pada materi perkalian di Kelas 3B.\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "tiktok": "Pembelajaran Mendalam di Kelas 3: Cara Mengajarkan Perkalian dari Awal sampai Akhir Tanpa Alat Canggih #mejaguru #gurusd #tipsmengajar"
-      },
-      "diperbaruiPada": "2026-12-30T22:36:36.817Z",
-      "fileRelatif": "03-episode-dan-naskah/youtube-dari-kebijakan-ke-kelas/02-pembelajaran-mendalam-perkalian/video/02-pembelajaran-mendalam-perkalian.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-02-pembelajaran-mendalam-perkalian/02-pembelajaran-mendalam-perkalian.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-02-pembelajaran-mendalam-perkalian/cover-panjang-02-pembelajaran-mendalam-perkalian.jpg",
-      "releaseTag": "render-panjang-02-pembelajaran-mendalam-perkalian",
-      "ukuranMB": 55.6,
-      "hasilUpload": {
+      "selesaiPada": "2026-12-31T10:07:37.462Z",
+      "tanggalTayangWIB": "2026-12-31",
+      "hasil": {
         "youtube": {
           "status": "BERHASIL",
           "id": "X8hkbitwCI0",
@@ -133,16 +89,43 @@
           "pesan": "Dijadwalkan tayang 2026-12-31T10:00:00.000Z + Thumbnail terpasang"
         },
         "facebook": {
-          "status": "TERJADWAL_17WIB",
+          "status": "BERHASIL",
           "via": "buffer",
           "id": "6b358774066df54c82bfbbe0",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/1192964776776311/"
         }
-      },
-      "antreanSudahDimajukan": true
-    }
-  },
-  "riwayat": [
+      }
+    },
+    {
+      "jenis": "short",
+      "target": "9",
+      "judul": "Video 9 · Jumat, 8 Jan 2027 · Praktik · CTA follow",
+      "selesaiPada": "2026-12-31T10:07:35.872Z",
+      "tanggalTayangWIB": "2026-12-31",
+      "hasil": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "GD-B_J9ik-M",
+          "url": "https://youtu.be/GD-B_J9ik-M",
+          "pesan": "Dijadwalkan tayang 2026-12-31T10:00:00.000Z"
+        },
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b34eeedefeef029ca034e0d",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.instagram.com/reel/Dhm-D_OOmQc/"
+        },
+        "facebook": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b34eeedefeef029ca034e0f",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/1157580903572665/"
+        }
+      }
+    },
     {
       "jenis": "short",
       "target": "8",
@@ -398,55 +381,5 @@
       }
     }
   ],
-  "menungguTayang": [
-    {
-      "jenis": "short",
-      "target": "9",
-      "judul": "Video 9 · Jumat, 8 Jan 2027 · Praktik · CTA follow",
-      "sumber": "naskah-siap",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2026-12-31",
-      "jadwalLabel": "Kam, 2026-12-31 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "Aturan Kelas Buatan Murid + Sinyal Tepuk 👏 | Meja Guru #shorts",
-        "ytDeskripsi": "Murid menulis 3 aturan sendiri. Tepuk 2x, semua tepuk 2x, lalu diam. Bima: \"Boleh tepuk 3x, Pak?\" Seri berikutnya mulai Senin.\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "Aturan dari murid + sinyal tepuk 👏👏\nMurid menulis 3 aturan sendiri. Tepuk 2x, semua tepuk 2x, lalu diam. Bima: \"Boleh tepuk 3x, Pak?\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "Aturan dari murid + sinyal tepuk 👏👏\nMurid menulis 3 aturan sendiri. Tepuk 2x, semua tepuk 2x, lalu diam. Bima: \"Boleh tepuk 3x, Pak?\"\n\nFollow biar kita belajar bareng tiap minggu ➕\n1 follow = 1 teman semeja.\n\nSeri berikutnya mulai Senin.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "Aturan dari murid + sinyal tepuk 👏👏 Follow ya ➕ Seri berikutnya mulai Senin. #mejaguru #gurusd #tipsmengajar #gurubaru"
-      },
-      "diperbaruiPada": "2026-12-30T11:45:49.579Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-09.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-9/MG-09.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-9/cover-short-9.jpg",
-      "releaseTag": "render-short-9",
-      "ukuranMB": 8.6,
-      "hasilUpload": {
-        "youtube": {
-          "status": "BERHASIL",
-          "id": "GD-B_J9ik-M",
-          "url": "https://youtu.be/GD-B_J9ik-M",
-          "pesan": "Dijadwalkan tayang 2026-12-31T10:00:00.000Z"
-        },
-        "instagram": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b34eeedefeef029ca034e0d",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        },
-        "facebook": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b34eeedefeef029ca034e0f",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        }
-      },
-      "antreanSudahDimajukan": true
-    }
-  ]
+  "menungguTayang": []
 }
