@@ -451,6 +451,7 @@ const petaAdegan = (a, indeks, totalAdegan) => {
     ekspresiHadi,
     pembicara,
     hookBanner: indeks === 0,
+    ...(indeks === 0 ? {chip: chipVideo} : {}),
     aturMurid,
     kartu: null,
     papanTulis: papanPendek,
@@ -462,6 +463,16 @@ const petaAdegan = (a, indeks, totalAdegan) => {
 const adalahBatchBulanan = /^# (?:JANUARI \d{4}|OTOMATIS) ·/.test(
   baris.slice(0, mulaiBagian).reverse().find((b) => b.startsWith('# ')) || '',
 );
+// Chip label pilar di atas banner hook (aman di grid IG 4:5)
+const pilihChip = (j) => {
+  if (/Misi 16|Murid #/i.test(j)) return 'SERIAL KELAS 3B';
+  if (/Hadi|Printer/i.test(j)) return 'GURU vs PAK HADI';
+  if (/Bisik|Trik|Cara|Tips/i.test(j)) return 'TRIK 1 MENIT';
+  if (/Murid|Bima|Dimas|Sasa|Nara|Toilet|Ikan/i.test(j)) return 'MURID 3B';
+  return 'KOMEDI GURU';
+};
+const chipVideo = pilihChip(judul);
+
 const props = {
   label:
     !adalahBatchBulanan && urutanDiSeri <= 3 && seri

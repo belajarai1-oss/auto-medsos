@@ -20,6 +20,9 @@
 | [05-DASHBOARD-PERTUMBUHAN.csv](./05-DASHBOARD-PERTUMBUHAN.csv) | Data metrik 22 video YouTube aktual hasil tarikan otomatis + kolom input YouTube Studio | Diperbarui mingguan via skrip otomatis |
 | [06-USULAN-PERBAIKAN-SISTEM.md](./06-USULAN-PERBAIKAN-SISTEM.md) | 5 perbaikan teknis & identitas YouTube (sudah dieksekusi 1 Jan 2027) | Ceklis status perubahan sistem |
 | [07-CEKLIS-YOUTUBE-STUDIO-5-MENIT.md](./07-CEKLIS-YOUTUBE-STUDIO-5-MENIT.md) | Panduan salin-tempel 5 menit untuk profil, About, 4 Playlist, & 2 Polling Community YouTube Studio | Eksekusi manual sekali di YouTube Studio |
+| [08-INSTAGRAM-JAN-2027.md](./08-INSTAGRAM-JAN-2027.md) | Audit profil IG (23 pengikut, 1,8 rb tayangan/30 hari), usulan bio/foto/link, rutinitas Story & Carousel ringan | Pendamping YouTube |
+| [09-ANALISIS-AKUN-REFERENSI.md](./09-ANALISIS-AKUN-REFERENSI.md) | Analisis 3 akun referensi (`@renalgiguniman`, `@ramalabz`, `@siapngajar.id`) dari screenshot pemilik, pelajaran cover/hook/profil, bank hook tambahan | Rujukan desain cover dan hook |
+| [10-PAKET-PASANG-MANUAL.md](./10-PAKET-PASANG-MANUAL.md) | Paket salin-tempel 3 menit untuk update profil IG, Story Polling, dan Polling Komunitas YouTube | Eksekusi manual oleh pemilik |
 | [scripts/tarik-metrik-youtube.mjs](./scripts/tarik-metrik-youtube.mjs) | Skrip Node.js gratis (tanpa API key, berbasis `yt-dlp`) untuk menarik statistik publik terbaru YouTube ke CSV | Jalankan tiap Minggu: `node 09-strategi-pertumbuhan-2027/scripts/tarik-metrik-youtube.mjs` |
 | [scripts/riset-kompetitor-yt.mjs](./scripts/riset-kompetitor-yt.mjs) | Skrip Node.js gratis untuk menganalisis video *outlier* kompetitor & kata kunci niche guru/sekolah di YouTube | Jalankan tiap Minggu saat riset ide |
 | [scripts/cek-kualitas-naskah.mjs](./scripts/cek-kualitas-naskah.mjs) | Skrip QA otomatis penjaga aturan karakter (deteksi nama lama, URL lama, penanda `perlu dicek`, topik terlarang) | Jalankan sebelum render/unggah tiap naskah |

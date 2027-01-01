@@ -34,6 +34,18 @@
 
 ---
 
+### Baseline Instagram (`@dari.mejaguru`, 1 Jan 2027 20:38 WIB, screenshot pemilik)
+| Metrik IG | Baseline | M1 (8 Jan) | M2 (15 Jan) | M3 (22 Jan) | 31 Jan |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Pengikut | **23** | `[Isi]` | `[Isi]` | `[Isi]` | `[Isi]` |
+| Tayangan 30 hari | **1,8 rb** | `[Isi]` | `[Isi]` | `[Isi]` | `[Isi]` |
+| Sends/Shares (2 Reels teratas) | `[Belum tersedia]` | `[Isi]` | `[Isi]` | `[Isi]` | `[Isi]` |
+| Postingan | 17 | `[Isi]` | `[Isi]` | `[Isi]` | `[Isi]` |
+
+Detail dan usulan profil: [08-INSTAGRAM-JAN-2027.md](./08-INSTAGRAM-JAN-2027.md).
+
+---
+
 ## 2. LOG HASIL EKSPERIMEN YOUTUBE JANUARI 2027
 
 | Kode | Hipotesis & Variabel | Video Grup A (Kontrol) | Video Grup B (Uji) | Hasil Aktual (Data Nyata) | Keputusan |

@@ -57,6 +57,7 @@ export type AdeganShorts = {
   ekspresiHadi?: EkspresiHadi;
   pembicara?: 'guru' | 'hadi';
   hookBanner?: boolean;
+  chip?: string; // label pilar kecil di atas banner hook (mis. KOMEDI GURU)
   aturMurid: Partial<Record<NamaKhusus, Partial<MuridProps>>>;
   kartu: string[] | null;
   papanTulis?: string[];
@@ -499,7 +500,25 @@ const Adegan: React.FC<{a: AdeganShorts; indeks: number; bicara: number}> = ({a,
       </ThreeCanvas>
 
       {a.judul ? (
-        <div style={{position: 'absolute', top: adalahHook ? 175 : 185, left: 48, right: 48, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', top: adalahHook ? 1020 : 185, left: 48, right: 48, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14}}>
+          {adalahHook && a.chip ? (
+            <div
+              style={{
+                background: WARNA.kuningPensil,
+                color: '#171717',
+                fontFamily: NUNITO,
+                fontWeight: 900,
+                fontSize: 30,
+                letterSpacing: 2,
+                padding: '6px 24px',
+                borderRadius: 14,
+                border: '4px solid #171717',
+                opacity: judulMasuk,
+              }}
+            >
+              {a.chip}
+            </div>
+          ) : null}
           <div
             style={
               adalahHook
