@@ -1,0 +1,202 @@
+{
+  "judul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka",
+  "catatan": "Episode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).",
+  "idePolling": "Apa beban administrasi yang paling menyita waktu teman-teman semeja? (A: Koreksi buku latihan / B: Input nilai ke aplikasi rapor / C: Menyusun soal ulangan harian)",
+  "rujukan": [
+    {
+      "sumber": "ERIC",
+      "sitasi": "Blazer (2011)",
+      "judul": "How Students' Beliefs about Their Intelligence Influence Their Academic Performance. Information Capsule. Volume 1012",
+      "tahun": 2011,
+      "jurnal": "ERIC Education Archive",
+      "doi": "",
+      "urlGratis": "https://files.eric.ed.gov/fulltext/ED536502.pdf",
+      "halamanRingkas": "https://eric.ed.gov/?id=ED536502",
+      "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+      "abstrak": "Students' academic success may be influenced not only by their actual ability, but also by their beliefs about their intelligence. Studies have found that students enter a classroom with one of two distinct conceptions of their intellectual ability: some students believe their intelligence is expandable (growth mindset), while others believe their intelligence is a fixed trait (fixed mindset). A review of the research suggests that students with growth mindsets outperform their classmates who hold fixed mindsets. In addition, the adoption of a growth mindset may decrease or even close achievement gaps. This Information Capsule also summarizes strategies that teachers can use to foster growth",
+      "dicekPada": "2027-01-01"
+    },
+    {
+      "sumber": "EuropePMC",
+      "sitasi": "Liang dkk. (2026)",
+      "judul": "Growth mindset and learning engagement among primary school students: a moderated sequential mediation model via grit and effort belief under perceived teacher support.",
+      "tahun": 2026,
+      "jurnal": "Frontiers in psychology",
+      "doi": "https://doi.org/10.3389/fpsyg.2026.1891828",
+      "urlGratis": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587616/",
+      "jenisTautan": "Artikel Gratis Penuh (PMC) ✅",
+      "abstrak": "BackgroundGrowth mindset is often theorized to energize learning engagement; however, belief rarely translates directly into sustained participation. We, therefore, examined whether a growth mindset fosters engagement by first strengthening perseverance toward long-term goals (grit) and, in turn, consolidating the belief that effort effectively improves ability (effort belief), and whether this motivational pathway depends on perceived teacher support.MethodsUsing cluster sampling, 1,959 primary school students completed measures of growth mindset, learning engagement, grit, effort belief, and perceived teacher support.ResultsGrowth mindset was positively associated with learning engagement.",
+      "dicekPada": "2027-01-01"
+    }
+  ],
+  "segmen": [
+    {
+      "babak": "Babak 1/4 · Masalah di Kelas",
+      "jenis": "3d",
+      "fokus": [
+        {
+          "jenis": "arifDekat"
+        },
+        {
+          "jenis": "kelas"
+        }
+      ],
+      "ekspresiArif": "bingung",
+      "papanTulis": [
+        "TUMPUKAN KOREKSI",
+        "KAPAN ISTIRAHAT?"
+      ],
+      "teks": "Pernah tidak, teman-teman semeja merasa meja guru itu bukan lagi tempat bekerja, tapi gunung kertas yang siap longsor? Aku baru saja selesai mengajar matematika di Kelas 3B, dan sejujurnya, melihat tumpukan buku latihan di depanku ini membuatku ingin menangis diam-diam. Rasanya setiap malam dihabiskan hanya untuk mencoret benar dan salah, tapi besoknya, murid-murid tetap melakukan kesalahan yang sama. Seperti Bima yang tadi siang masih bingung pembagian padahal kemarin sudah aku beri nilai seratus. Apakah menilai harus seberat ini? Di video kali ini, aku ingin berbagi perjalananku menemukan cara menilai yang tidak menyiksa guru, tapi justru bikin murid makin paham. Kita akan belajar mengubah tumpukan koreksi menjadi percakapan yang bermakna. Aku akan tunjukkan bagaimana metode sederhana bisa menghemat waktu lembur kita sampai berjam-jam. Jadi, mari kita rapikan meja ini dan mulai belajar cara menilai yang lebih cerdas, bukan lebih keras, agar kita punya waktu lebih untuk istirahat."
+    },
+    {
+      "babak": "Babak 1/4 · Intro",
+      "jenis": "2d",
+      "label": "Halo, aku guru baru 👓",
+      "host": "netral",
+      "posisiHost": "kiri",
+      "baris": [
+        {
+          "teks": "Wali **Kelas 3B**"
+        },
+        {
+          "teks": "Topik hari ini: **Asesmen Efektif**"
+        }
+      ],
+      "teks": "Halo, aku guru baru yang belajar mengajar di Kelas 3B. Sebagai guru baru, aku sempat terjebak dalam pikiran bahwa 'semakin banyak yang aku koreksi, semakin rajin aku sebagai guru'. Ternyata, itu salah besar. Aku malah kelelahan dan muridku tidak mendapat umpan balik yang cepat. Hari ini kita akan membahas tentang Asesmen Formatif, sebuah cara menilai yang fokusnya bukan pada angka di rapor, tapi pada proses belajar murid saat itu juga. Berdasarkan panduan asesmen terbaru, kita sebenarnya tidak perlu menilai semua hal secara formal dengan angka yang rumit. Tujuannya adalah agar kita tahu di mana posisi murid kita sekarang, sehingga kita bisa menyesuaikan cara mengajar kita besok pagi. Jangan khawatir, ini bukan tentang menambah pekerjaan baru, tapi tentang mengganti cara lama yang melelahkan dengan cara baru yang lebih lincah dan menyenangkan bagi kita maupun bagi anak-anak di kelas."
+    },
+    {
+      "babak": "Babak 2/4 · Aturan & Riset",
+      "jenis": "2d",
+      "judul": "Asesmen **Bukan Sekadar Nilai**",
+      "alur": [
+        {
+          "nomor": "1",
+          "judul": "Asesmen Awal",
+          "sub": "Cek kesiapan murid"
+        },
+        {
+          "nomor": "2",
+          "judul": "Formatif",
+          "sub": "Menilai saat proses"
+        },
+        {
+          "nomor": "3",
+          "judul": "Sumatif",
+          "sub": "Evaluasi akhir bab"
+        },
+        {
+          "nomor": "4",
+          "judul": "Umpan Balik",
+          "sub": "Perbaikan belajar"
+        }
+      ],
+      "teks": "Setelah aku membuka kembali Panduan Pembelajaran dan Asesmen, aku baru sadar kalau asesmen itu ada jenisnya. Ada yang namanya 'Assessment for Learning' atau asesmen untuk perbaikan pembelajaran. Riset dari Black dan Wiliam tahun sembilan puluh delapan menunjukkan bahwa umpan balik yang cepat dan tepat sasaran justru lebih efektif meningkatkan prestasi murid daripada sekadar memberi nilai huruf atau angka. Bayangkan, jika Nara salah mengerjakan soal perkalian, dia butuh tahu salahnya di mana saat itu juga, bukan seminggu kemudian saat bukunya aku kembalikan dengan coretan merah besar. Aturan kurikulum kita sekarang sangat mendukung ini. Kita diminta memperbanyak porsi asesmen formatif yang ringan agar beban asesmen sumatif di akhir semester tidak terlalu menumpuk. Ini adalah kabar baik untuk kita para guru, karena kita diberikan kemerdekaan untuk menentukan cara menilai yang paling pas tanpa harus selalu berakhir dengan tumpukan kertas koreksi yang menggunung di meja setiap malam."
+    },
+    {
+      "babak": "Babak 2/4 · Maksudnya Apa?",
+      "jenis": "2d",
+      "judul": "Kenapa Harus **Formatif?**",
+      "kolom": [
+        {
+          "judul": "Deteksi Dini",
+          "sub": "Cari tahu masalah",
+          "isi": "Tahu murid bingung sebelum ujian tiba."
+        },
+        {
+          "judul": "Hemat Waktu",
+          "sub": "Tanpa lembur",
+          "isi": "Selesai di jam sekolah, tanpa bawa pulang buku."
+        },
+        {
+          "judul": "Bebas Stres",
+          "sub": "Murid tenang",
+          "isi": "Murid tidak merasa dihakimi oleh nilai."
+        }
+      ],
+      "teks": "Maksud dari semua ini adalah agar proses belajar menjadi lebih manusiawi. Selama ini, aku sering merasa bersalah kalau tidak sempat mengoreksi buku murid satu per satu di malam hari. Padahal, inti dari mengajar bukan di situ. Dengan memperkuat asesmen formatif, kita bisa melakukan deteksi dini. Misalnya, saat aku sedang menjelaskan tentang pecahan, aku bisa langsung tahu kalau Sasa masih bingung hanya dengan melihat respon cepatnya di kelas. Ini jauh lebih efektif daripada aku baru tahu Sasa tidak paham dua minggu kemudian saat ulangan harian. Selain itu, ini sangat membantu kesehatan mental kita sebagai guru. Kita tidak lagi membawa beban emosional berupa tumpukan buku ke rumah. Kita bisa pulang dengan perasaan tenang karena kita sudah tahu persis sejauh mana pemahaman murid kita hari ini. Murid pun merasa lebih nyaman karena mereka tahu bahwa kesalahan dalam proses belajar adalah hal yang wajar dan merupakan bagian dari perjalanan mereka untuk menjadi lebih pintar."
+    },
+    {
+      "babak": "Babak 3/4 · Simulasi Praktik",
+      "jenis": "2d",
+      "judul": "Praktik **Tiket Keluar**",
+      "simulasi": {
+        "benda": "kartu-kilat",
+        "label": [
+          "Apa yang dipelajari?",
+          "Satu hal yang bingung",
+          "Jawaban soal cepat"
+        ],
+        "catatan": "Berikan 5 menit sebelum bel pulang!"
+      },
+      "teks": "Nah, ini cara favoritku yang baru: Tiket Keluar atau Exit Tickets. Caranya mudah sekali. Lima menit sebelum bel pulang berbunyi, aku membagikan potongan kertas kecil atau kartu kilat kepada setiap murid. Aku hanya memberikan satu pertanyaan sederhana terkait pelajaran hari itu. Misalnya, 'Tuliskan satu hal yang paling kamu ingat dari pelajaran hari ini' atau 'Tuliskan satu pertanyaan yang masih membuatmu bingung'. Anak-anak seperti Dimas dan Nara biasanya sangat antusias karena mereka merasa ini seperti permainan, bukan ujian. Mereka harus menyerahkan kartu ini ke tanganku sebelum boleh keluar kelas untuk pulang atau istirahat. Dari tumpukan kartu kecil ini, aku bisa langsung memetakan siapa yang sudah paham dan siapa yang butuh bantuan ekstra besok pagi. Tidak perlu koreksi pakai pulpen merah, cukup baca sekilas sambil berdiri di depan pintu. Ini benar-benar pengubah permainan bagi jadwal harian guru yang super sibuk seperti kita semua."
+    },
+    {
+      "babak": "Babak 3/4 · Di Kelas 3B",
+      "jenis": "3d",
+      "fokus": [
+        {
+          "jenis": "arif"
+        },
+        {
+          "jenis": "kelas"
+        }
+      ],
+      "ekspresiArif": "ide",
+      "papanTulis": [
+        "TIKET KELUAR",
+        "SIAP PULANG?"
+      ],
+      "teks": "Awalnya aku ragu, apakah anak-anak Kelas 3B bisa melakukan ini? Ternyata mereka hebat! Tadi siang, aku mencoba metode Tiket Keluar ini setelah pelajaran IPA. Sasa menulis di kartunya kalau dia masih bingung membedakan antara akar tunggang dan akar serabut. Sementara itu, Bima menulis kalau dia sangat senang belajar tentang daun karena bentuknya lucu-lucu. Hanya butuh waktu kurang dari sepuluh menit bagiku untuk membaca semua kartu itu sambil merapikan meja. Hasilnya? Aku tidak perlu membawa satu pun buku IPA ke rumah malam ini! Aku sudah tahu kalau besok pagi, aku harus meluangkan waktu lima menit untuk menjelaskan kembali konsep akar kepada Sasa dan beberapa teman lainnya yang menulis hal serupa. Metode ini membuatku merasa lebih dekat dengan kebutuhan mereka. Aku tidak lagi menebak-nebak siapa yang paham dan siapa yang tidak. Semuanya tertulis jelas di potongan-potongan kertas kecil itu tanpa perlu proses koreksi yang melelahkan sampai larut malam."
+    },
+    {
+      "babak": "Babak 3/4 · Alternatif Lain",
+      "jenis": "2d",
+      "judul": "Tiga Cara **Kilat Menilai**",
+      "kolom": [
+        {
+          "judul": "Ibu Jari",
+          "sub": "Sinyal tangan",
+          "isi": "Atas: Paham, Samping: Ragu, Bawah: Bingung."
+        },
+        {
+          "judul": "Lampu Lalu Lintas",
+          "sub": "Warna kertas",
+          "isi": "Hijau: Lancar, Kuning: Butuh bantuan, Merah: Macet."
+        },
+        {
+          "judul": "Satu Menit",
+          "sub": "Ringkasan lisan",
+          "isi": "Murid bicara 60 detik tentang inti pelajaran."
+        }
+      ],
+      "teks": "Selain Tiket Keluar, ada banyak cara kilat lainnya untuk menilai tanpa lembur. Salah satu yang paling sering aku pakai adalah sinyal ibu jari. Di tengah penjelasan, aku sering bertanya, 'Siapa yang sudah paham sampai sini? Tunjukkan jempolmu!'. Jika jempol mereka ke atas, artinya aman. Jika ke samping, artinya aku harus menjelaskan sedikit lagi. Jika ke bawah, aku harus berhenti dan mengulang dengan cara yang berbeda. Ada juga teknik lampu lalu lintas menggunakan potongan kertas warna-warni yang diletakkan di pojok meja murid. Warna hijau berarti mereka bisa bekerja mandiri, kuning berarti butuh bantuan sedikit, dan merah berarti mereka benar-benar butuh aku datang ke mejanya. Terakhir, ada teknik ringkasan satu menit, di mana aku menunjuk satu murid secara acak untuk merangkum pelajaran hari ini secara lisan. Semua metode ini adalah asesmen formatif yang valid, diakui kurikulum, dan yang paling penting: tidak meninggalkan jejak koreksi di rumah kita."
+    },
+    {
+      "babak": "Babak 4/4 · Perbandingan",
+      "jenis": "2d",
+      "judul": "Dulu vs **Sekarang**",
+      "banding": {
+        "kiriJudul": "Cara Lama (Lembur)",
+        "kiriIsi": "Mengoreksi semua buku setiap malam, memberikan nilai angka tanpa komentar, baru tahu murid bingung saat ulangan akhir.",
+        "kananJudul": "Cara Baru (Lincah)",
+        "kananIsi": "Asesmen formatif di dalam kelas, umpan balik langsung secara lisan atau kartu kecil, tahu kesulitan murid setiap hari."
+      },
+      "teks": "Mari kita bandingkan. Dulu, aku sering merasa menjadi guru yang baik berarti membawa pulang tas yang penuh dengan buku latihan murid. Aku menghabiskan waktu berjam-jam untuk memberi nilai delapan puluh atau sembilan puluh tanpa benar-benar tahu apakah murid itu paham atau hanya menyalin jawaban temannya. Sekarang, aku lebih memilih untuk 'hadir' sepenuhnya di kelas. Aku lebih banyak berkeliling, mendengarkan percakapan mereka saat diskusi kelompok, dan menggunakan alat-alat asesmen formatif yang sudah kita bahas tadi. Perbedaannya sangat terasa. Aku jadi punya lebih banyak energi untuk merancang kegiatan yang seru karena tidak kelelahan mengoreksi. Murid-murid pun merasa lebih dihargai karena aku langsung menanggapi kebingungan mereka saat itu juga. Ingat teman-teman semeja, tugas kita bukan untuk menjadi mesin koreksi, tapi untuk menjadi pemandu yang membantu anak-anak menemukan jalan mereka sendiri dalam belajar."
+    },
+    {
+      "babak": "Babak 4/4 · Penutup",
+      "jenis": "3d",
+      "fokus": [
+        {
+          "jenis": "arif"
+        }
+      ],
+      "ekspresiArif": "senang",
+      "papanTulis": [
+        "MEJA BERSIH",
+        "HATI TENANG"
+      ],
+      "teks": "Jadi, Senin besok, jangan langsung tumpuk buku latihan di meja ya. Coba siapkan potongan kertas kecil dan lakukan Tiket Keluar di akhir pelajaran. Lihat bagaimana itu akan mengubah suasana kelas dan kualitas istirahat teman-teman di rumah. Kalau aku yang guru baru ini saja bisa melakukannya, aku yakin teman-teman semeja yang jauh lebih berpengalaman pasti bisa lebih hebat lagi. Terima kasih sudah menemaniku belajar merapikan meja guru hari ini. Oh iya, setelah masalah asesmen ini selesai, aku mulai berpikir tentang sesuatu yang lebih menantang: bagaimana kalau di dalam satu kelas itu kemampuan anak-anaknya jauh berbeda? Ada yang sudah bisa lari, ada yang baru mau melangkah. Sepertinya itu topik yang menarik untuk kita bahas di video berikutnya tentang Pembelajaran Berdiferensiasi. Sampai jumpa di meja guru selanjutnya, karena sekolah kita adalah cerita kita!"
+    }
+  ]
+}

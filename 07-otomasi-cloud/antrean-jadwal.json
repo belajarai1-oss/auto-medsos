@@ -38,10 +38,11 @@
       ],
       "antreanEpisode": [
         "01-dari-kurikulum-ke-jam-pertama",
-        "02-pembelajaran-mendalam-perkalian"
+        "02-pembelajaran-mendalam-perkalian",
+        "03-menilai-murid-tanpa-lembur-koreksi"
       ],
       "episodeBerikutnyaIndex": 2,
-      "nomorOtomatisBerikutnya": 3,
+      "nomorOtomatisBerikutnya": 4,
       "platform": [
         "youtube",
         "facebook"
@@ -70,9 +71,56 @@
         "fb": "Aku minta Nara membaca di depan kelas. Dia hampir menangis 😢\nAku bilang \"pelan-pelan saja\". Ternyata makin menunduk.\n\nGimana caramu membantu murid pemalu membaca? Tulis di komentar 👇\n\nBagian berikutnya tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Murid pemalu disuruh baca, hampir menangis 😢 Gimana caramu? #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2026-12-31T07:48:02.254Z"
+      "diperbaruiPada": "2027-01-01T07:58:14.805Z"
     },
-    "panjang": null
+    "panjang": {
+      "jenis": "panjang",
+      "target": "03-menilai-murid-tanpa-lembur-koreksi",
+      "judul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka",
+      "sumber": "gemini-ai",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2027-01-01",
+      "jadwalLabel": "Jum, 2027-01-01 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "facebook"
+      ],
+      "rujukan": [
+        {
+          "sumber": "ERIC",
+          "sitasi": "Blazer (2011)",
+          "judul": "How Students' Beliefs about Their Intelligence Influence Their Academic Performance. Information Capsule. Volume 1012",
+          "tahun": 2011,
+          "jurnal": "ERIC Education Archive",
+          "doi": "",
+          "urlGratis": "https://files.eric.ed.gov/fulltext/ED536502.pdf",
+          "halamanRingkas": "https://eric.ed.gov/?id=ED536502",
+          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
+          "abstrak": "Students' academic success may be influenced not only by their actual ability, but also by their beliefs about their intelligence. Studies have found that students enter a classroom with one of two distinct conceptions of their intellectual ability: some students believe their intelligence is expandable (growth mindset), while others believe their intelligence is a fixed trait (fixed mindset). A review of the research suggests that students with growth mindsets outperform their classmates who hold fixed mindsets. In addition, the adoption of a growth mindset may decrease or even close achievement gaps. This Information Capsule also summarizes strategies that teachers can use to foster growth",
+          "dicekPada": "2027-01-01"
+        },
+        {
+          "sumber": "EuropePMC",
+          "sitasi": "Liang dkk. (2026)",
+          "judul": "Growth mindset and learning engagement among primary school students: a moderated sequential mediation model via grit and effort belief under perceived teacher support.",
+          "tahun": 2026,
+          "jurnal": "Frontiers in psychology",
+          "doi": "https://doi.org/10.3389/fpsyg.2026.1891828",
+          "urlGratis": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587616/",
+          "jenisTautan": "Artikel Gratis Penuh (PMC) ✅",
+          "abstrak": "BackgroundGrowth mindset is often theorized to energize learning engagement; however, belief rarely translates directly into sustained participation. We, therefore, examined whether a growth mindset fosters engagement by first strengthening perseverance toward long-term goals (grit) and, in turn, consolidating the belief that effort effectively improves ability (effort belief), and whether this motivational pathway depends on perceived teacher support.MethodsUsing cluster sampling, 1,959 primary school students completed measures of growth mindset, learning engagement, grit, effort belief, and perceived teacher support.ResultsGrowth mindset was positively associated with learning engagement.",
+          "dicekPada": "2027-01-01"
+        }
+      ],
+      "caption": {
+        "ytJudul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka | Meja Guru",
+        "ytDeskripsi": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru\n\nRujukan Riset Gratis:\n- Blazer (2011): https://files.eric.ed.gov/fulltext/ED536502.pdf\n- Liang dkk. (2026): https://pmc.ncbi.nlm.nih.gov/articles/PMC13587616/",
+        "fb": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "ig": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
+        "tiktok": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka #mejaguru #gurusd #tipsmengajar"
+      },
+      "diperbaruiPada": "2027-01-01T07:58:40.850Z"
+    }
   },
   "riwayat": [
     {
