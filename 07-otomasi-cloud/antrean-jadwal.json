@@ -50,108 +50,17 @@
     }
   },
   "pekerjaanAktif": {
-    "short": {
-      "jenis": "short",
-      "target": "10",
-      "judul": "Video 10 · Senin, 11 Jan 2027 · Masalah · CTA komen",
-      "sumber": "naskah-siap",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2027-01-01",
-      "jadwalLabel": "Jum, 2027-01-01 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "Murid Pemalu Disuruh Baca, Hampir Menangis | Meja Guru #shorts",
-        "ytDeskripsi": "Pak Arif salah langkah dengan Nara. Gimana caramu membantu murid pemalu? Tulis di komentar. Bagian 2 tayang Rabu.\n#mejaguru #gurusd #tipsmengajar #shorts",
-        "ig": "Aku minta Nara membaca di depan kelas. Dia hampir menangis 😢\nAku bilang \"pelan-pelan saja\". Ternyata makin menunduk.\n\nGimana caramu membantu murid pemalu membaca? Tulis di komentar 👇\n\nBagian berikutnya tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "fb": "Aku minta Nara membaca di depan kelas. Dia hampir menangis 😢\nAku bilang \"pelan-pelan saja\". Ternyata makin menunduk.\n\nGimana caramu membantu murid pemalu membaca? Tulis di komentar 👇\n\nBagian berikutnya tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
-        "tiktok": "Murid pemalu disuruh baca, hampir menangis 😢 Gimana caramu? #mejaguru #gurusd #tipsmengajar #gurubaru"
-      },
-      "diperbaruiPada": "2027-01-01T08:34:59.169Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-10.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-10/MG-10.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-10/cover-short-10.jpg",
-      "releaseTag": "render-short-10",
-      "ukuranMB": 10.3,
-      "hasilUpload": {
-        "youtube": {
-          "status": "BERHASIL",
-          "id": "ktM_9tGgp1U",
-          "url": "https://youtu.be/ktM_9tGgp1U",
-          "pesan": "Dijadwalkan tayang 2027-01-01T10:00:00.000Z"
-        },
-        "instagram": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b3765324ded4d9c91d77fea",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        },
-        "facebook": {
-          "status": "TERJADWAL_17WIB",
-          "via": "buffer",
-          "id": "6b376533bb0f54f22d528a62",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
-        }
-      },
-      "antreanSudahDimajukan": true
-    },
-    "panjang": {
+    "short": null,
+    "panjang": null
+  },
+  "riwayat": [
+    {
       "jenis": "panjang",
       "target": "03-menilai-murid-tanpa-lembur-koreksi",
       "judul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka",
-      "sumber": "gemini-ai",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2027-01-01",
-      "jadwalLabel": "Jum, 2027-01-01 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "facebook"
-      ],
-      "rujukan": [
-        {
-          "sumber": "ERIC",
-          "sitasi": "Blazer (2011)",
-          "judul": "How Students' Beliefs about Their Intelligence Influence Their Academic Performance. Information Capsule. Volume 1012",
-          "tahun": 2011,
-          "jurnal": "ERIC Education Archive",
-          "doi": "",
-          "urlGratis": "https://files.eric.ed.gov/fulltext/ED536502.pdf",
-          "halamanRingkas": "https://eric.ed.gov/?id=ED536502",
-          "jenisTautan": "PDF Gratis Resmi (ERIC) ✅",
-          "abstrak": "Students' academic success may be influenced not only by their actual ability, but also by their beliefs about their intelligence. Studies have found that students enter a classroom with one of two distinct conceptions of their intellectual ability: some students believe their intelligence is expandable (growth mindset), while others believe their intelligence is a fixed trait (fixed mindset). A review of the research suggests that students with growth mindsets outperform their classmates who hold fixed mindsets. In addition, the adoption of a growth mindset may decrease or even close achievement gaps. This Information Capsule also summarizes strategies that teachers can use to foster growth",
-          "dicekPada": "2027-01-01"
-        },
-        {
-          "sumber": "EuropePMC",
-          "sitasi": "Liang dkk. (2026)",
-          "judul": "Growth mindset and learning engagement among primary school students: a moderated sequential mediation model via grit and effort belief under perceived teacher support.",
-          "tahun": 2026,
-          "jurnal": "Frontiers in psychology",
-          "doi": "https://doi.org/10.3389/fpsyg.2026.1891828",
-          "urlGratis": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587616/",
-          "jenisTautan": "Artikel Gratis Penuh (PMC) ✅",
-          "abstrak": "BackgroundGrowth mindset is often theorized to energize learning engagement; however, belief rarely translates directly into sustained participation. We, therefore, examined whether a growth mindset fosters engagement by first strengthening perseverance toward long-term goals (grit) and, in turn, consolidating the belief that effort effectively improves ability (effort belief), and whether this motivational pathway depends on perceived teacher support.MethodsUsing cluster sampling, 1,959 primary school students completed measures of growth mindset, learning engagement, grit, effort belief, and perceived teacher support.ResultsGrowth mindset was positively associated with learning engagement.",
-          "dicekPada": "2027-01-01"
-        }
-      ],
-      "caption": {
-        "ytJudul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka | Meja Guru",
-        "ytDeskripsi": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "fb": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "ig": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
-        "tiktok": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka #mejaguru #gurusd #tipsmengajar"
-      },
-      "diperbaruiPada": "2027-01-01T09:15:18.282Z",
-      "fileRelatif": "03-episode-dan-naskah/youtube-dari-kebijakan-ke-kelas/03-menilai-murid-tanpa-lembur-koreksi/video/03-menilai-murid-tanpa-lembur-koreksi.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-03-menilai-murid-tanpa-lembur-koreksi/03-menilai-murid-tanpa-lembur-koreksi.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-03-menilai-murid-tanpa-lembur-koreksi/cover-panjang-03-menilai-murid-tanpa-lembur-koreksi.jpg",
-      "releaseTag": "render-panjang-03-menilai-murid-tanpa-lembur-koreksi",
-      "ukuranMB": 79,
-      "hasilUpload": {
+      "selesaiPada": "2027-01-01T10:06:16.493Z",
+      "tanggalTayangWIB": "2027-01-01",
+      "hasil": {
         "youtube": {
           "status": "BERHASIL",
           "id": "008lLFdMAH0",
@@ -159,16 +68,43 @@
           "pesan": "Dijadwalkan tayang 2027-01-01T10:00:00.000Z + Thumbnail terpasang"
         },
         "facebook": {
-          "status": "TERJADWAL_17WIB",
+          "status": "BERHASIL",
           "via": "buffer",
           "id": "6b376ea685d68a419c1cae94",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/1213131167881014/"
         }
-      },
-      "antreanSudahDimajukan": true
-    }
-  },
-  "riwayat": [
+      }
+    },
+    {
+      "jenis": "short",
+      "target": "10",
+      "judul": "Video 10 · Senin, 11 Jan 2027 · Masalah · CTA komen",
+      "selesaiPada": "2027-01-01T10:06:15.192Z",
+      "tanggalTayangWIB": "2027-01-01",
+      "hasil": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "ktM_9tGgp1U",
+          "url": "https://youtu.be/ktM_9tGgp1U",
+          "pesan": "Dijadwalkan tayang 2027-01-01T10:00:00.000Z"
+        },
+        "instagram": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b3765324ded4d9c91d77fea",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.instagram.com/reel/Dhpibbgvo54/"
+        },
+        "facebook": {
+          "status": "BERHASIL",
+          "via": "buffer",
+          "id": "6b376533bb0f54f22d528a62",
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/4567480543467910/"
+        }
+      }
+    },
     {
       "jenis": "panjang",
       "target": "02-pembelajaran-mendalam-perkalian",
