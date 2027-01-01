@@ -19,11 +19,9 @@
         "Sel",
         "Rab",
         "Kam",
-        "Jum",
-        "Sab",
-        "Min"
+        "Jum"
       ],
-      "nomorBerikutnya": 11,
+      "nomorBerikutnya": 25,
       "platform": [
         "youtube",
         "instagram",
@@ -31,7 +29,7 @@
       ]
     },
     "panjang": {
-      "aktif": true,
+      "aktif": false,
       "hari": [
         "Sel",
         "Jum"

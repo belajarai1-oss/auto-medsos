@@ -50,8 +50,8 @@ Durasi target: 35 detik
 |---|---|---|
 | 0-5 | [A] arif_bingung | Kemarin: perkalian hilang dalam semalam 😵 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
-| 9-17 | [A] arif_ide | **KARTU RISET:** Cepeda dkk. (2006) · belajar diberi jarak lebih awet · *(perlu dicek)* |
-| 17-27 | [B] dimas | **KARTU RISET:** Karpicke dkk. (2016) · murid SD: mencoba mengingat > membaca ulang · *(perlu dicek)* |
+| 9-17 | [A] arif_ide | **KARTU RISET:** Cepeda dkk. (2006) · belajar diberi jarak lebih awet |
+| 17-27 | [B] dimas | **KARTU RISET:** Karpicke dkk. (2016) · murid SD: mencoba mengingat > membaca ulang |
 | 27-35 | [A] arif_senang | **ULANG SEBENTAR, BESOK DAN LUSA** 🔖 Simpan |
 
 **Naskah suara (±82 kata):**
@@ -99,8 +99,8 @@ Durasi target: 35 detik
 |---|---|---|
 | 0-5 | [A] arif_capek | Kemarin: hadiah habis, kelas ricuh 🍬 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
-| 9-18 | [A] arif_ide | **KARTU RISET:** Lepper dkk. (1973) · hadiah yang dijanjikan bisa mengurangi minat · *(perlu dicek)* |
-| 18-27 | [B] nara | **KARTU RISET:** Mueller & Dweck (1998) · puji usahanya, bukan pintarnya · *(perlu dicek)* |
+| 9-18 | [A] arif_ide | **KARTU RISET:** Lepper dkk. (1973) · hadiah yang dijanjikan bisa mengurangi minat |
+| 18-27 | [B] nara | **KARTU RISET:** Mueller & Dweck (1998) · puji usahanya, bukan pintarnya |
 | 27-35 | [A] arif_senang | **PUJI YANG SPESIFIK** 🔖 Simpan |
 
 **Naskah suara (±84 kata):**
@@ -149,7 +149,7 @@ Durasi target: 35 detik
 | 0-5 | [A] arif_capek | Kemarin: 10 aturan, nol yang ingat 📋 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
 | 9-16 | [B] hadi_netral | Pak Hadi: "Kebanyakan, Pak. Anak kan bukan robot." |
-| 16-27 | [A] arif_ide | **KARTU RISET:** Simonsen dkk. (2008) · aturan sedikit, positif, diajarkan · *(perlu dicek)* |
+| 16-27 | [A] arif_ide | **KARTU RISET:** Simonsen dkk. (2008) · aturan sedikit, positif, diajarkan |
 | 27-35 | [A] arif_senang | **3-5 ATURAN, LATIH SEPERTI PELAJARAN** 🔖 Simpan |
 
 **Naskah suara (±80 kata):**
@@ -197,7 +197,7 @@ Durasi target: 35 detik
 | 0-5 | [B] nara | Kemarin: Nara hampir menangis |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
 | 9-16 | [B] hadi_netral | Pak Hadi: "Jangan di depan semua, Pak." |
-| 16-27 | [A] arif_ide | **KARTU RISET:** Fuchs dkk. (1997) · PALS, membaca berpasangan · *(perlu dicek)* |
+| 16-27 | [A] arif_ide | **KARTU RISET:** Fuchs dkk. (1997) · PALS, membaca berpasangan |
 | 27-35 | [A] arif_senang | **BACA BERDUA, BUKAN DI DEPAN KELAS** 🔖 Simpan |
 
 **Naskah suara (±80 kata):**
@@ -214,10 +214,10 @@ Durasi target: 35 detik
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
 | 9-18 | kotak teks (2 kartu) | 📖 Pembaca: baca 1 paragraf · 🎓 Pelatih: bantu kata sulit |
 | 18-26 | [B] nara + [B] bima | Nara berpasangan dengan Bima. Nara mulai membaca 📖 |
-| 26-35 | [A] arif_senang | **CATATAN PAK ARIF #4:** pasangan diganti tiap minggu · ➕ Follow |
+| 26-35 | [A] arif_senang | **CATATAN GURU BARU #4:** pasangan diganti tiap minggu · ➕ Subscribe |
 
 **Naskah suara (±80 kata):**
-Ini yang kubuat semalam. Kartu Pembaca dan Pelatih. Halo, aku guru baru yang belajar membantu murid pemalu. Murid berpasangan. Satu pegang kartu Pembaca, satu pegang kartu Pelatih. Pembaca baca satu paragraf. Pelatih bantu kata yang sulit. Lalu tukar. Nara berpasangan dengan Bima. Suaranya kecil, tapi dia membaca. Catatan Pak Arif: pasangan kuganti tiap minggu. Follow, ya, jadi teman semejaku.
+Ini yang kubuat semalam. Kartu Pembaca dan Pelatih. Halo, aku guru baru yang belajar membantu murid pemalu. Murid berpasangan. Satu pegang kartu Pembaca, satu pegang kartu Pelatih. Pembaca baca satu paragraf. Pelatih bantu kata yang sulit. Lalu tukar. Nara berpasangan dengan Bima. Suaranya kecil, tapi dia membaca. Catatanku hari ini: pasangan kuganti tiap minggu. Ikuti terus ya, jadi teman semejaku.
 
 ---
 
@@ -244,7 +244,7 @@ Durasi target: 35 detik
 |---|---|---|
 | 0-5 | [A] arif_bingung | Kemarin: hafal rumus, nggak paham ukuran 📏 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
-| 9-20 | [A] arif_ide | **KARTU RISET:** Bruner (1966) · benda → gambar → simbol · *(perlu dicek)* |
+| 9-20 | [A] arif_ide | **KARTU RISET:** Bruner (1966) · benda → gambar → simbol |
 | 20-27 | kotak teks (3 langkah) | 1. Pegang tali 1 m · 2. Gambar garisnya · 3. Baru tulis 1 m |
 | 27-35 | [A] arif_senang | **PEGANG DULU, RUMUS BELAKANGAN** 🔖 Simpan |
 
@@ -293,7 +293,7 @@ Durasi target: 35 detik
 | 0-5 | [A] arif_capek | Kemarin: 10x nasihat, tetap ramai |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
 | 9-16 | [B] hadi_netral | Pak Hadi: "Jadikan permainan, Pak." |
-| 16-27 | [A] arif_ide | **KARTU RISET:** Barrish dkk. (1969) · Good Behavior Game · *(perlu dicek)* |
+| 16-27 | [A] arif_ide | **KARTU RISET:** Barrish dkk. (1969) · Good Behavior Game |
 | 27-35 | [A] arif_senang | **KELAS DIBAGI TIM, BUKAN DIOMELI** 🔖 Simpan |
 
 **Naskah suara (±80 kata):**
@@ -310,7 +310,7 @@ Durasi target: 35 detik
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
 | 9-18 | kotak teks (papan 4 tim) | Tim Pensil · Tim Penghapus · Tim Buku · Tim Penggaris |
 | 18-26 | [B] dimas + [B] bima | Dimas jaga timnya. Bima tanya aturannya 3x 😄 |
-| 26-35 | [A] arif_senang | **CATATAN PAK ARIF #2:** hadiahnya pilih lagu kelas, bukan barang (saldo kas Rp12.000) · ➕ Follow |
+| 26-35 | [A] arif_senang | **CATATAN GURU BARU #2:** hadiahnya pilih lagu kelas, bukan barang (saldo kas Rp12.000) · ➕ Subscribe |
 
 **Naskah suara (±80 kata):**
 Ini yang kubuat semalam. Papan skor tim. Halo, aku guru baru yang belajar bikin murid mau berbuat baik. Kelas kubagi empat tim. Aturannya tiga saja, ditempel di papan. Kalau ada yang melanggar, timnya dapat satu garis. Tim dengan garis paling sedikit menang. Dimas malah jadi penjaga timnya. Bima tanya aturan tiga kali. Hadiahnya? Pilih lagu kelas. Soalnya saldo kas kelas cuma dua belas ribu. Follow, ya, jadi teman semejaku.
@@ -340,7 +340,7 @@ Durasi target: 35 detik
 |---|---|---|
 | 0-5 | [A] arif_capek | Kemarin: remedial 2x, hasil sama 📉 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
-| 9-20 | [A] arif_ide | **KARTU RISET:** Black & Wiliam (1998) · penilaian formatif · *(perlu dicek)* |
+| 9-20 | [A] arif_ide | **KARTU RISET:** Black & Wiliam (1998) · penilaian formatif |
 | 20-27 | [B] dimas | Cari tahu salahnya di mana, lalu ajarkan lagi |
 | 27-35 | [A] arif_senang | **NILAI = PETUNJUK, BUKAN VONIS** 🔖 Simpan |
 
@@ -388,7 +388,7 @@ Durasi target: 35 detik
 |---|---|---|
 | 0-5 | [A] arif_capek | Kemarin: Ibu Dimas datang cemas 😟 |
 | 5-9 | [A] arif_netral | Halo, aku **guru baru** 👓 |
-| 9-20 | [A] arif_ide | **KARTU RISET:** Kraft & Dougherty (2013) · kabar rutin ke keluarga · murid kelas 6 & 9 di AS · *(perlu dicek)* |
+| 9-20 | [A] arif_ide | **KARTU RISET:** Kraft & Dougherty (2013) · kabar rutin ke keluarga · murid kelas 6 & 9 di AS |
 | 20-27 | [B] hadi_netral | Pak Hadi: "Kabar baik juga dikirim, Pak." |
 | 27-35 | [A] arif_senang | **JANGAN CUMA KABAR BURUK** 🔖 Simpan |
 
@@ -410,3 +410,104 @@ Durasi target: 35 detik
 
 **Naskah suara (±80 kata):**
 Kemarin aku belajar: kabari rutin, jangan cuma saat ada masalah. Halo, aku guru baru yang belajar bicara dengan wali murid. Aku bikin pesan tiga bagian. Satu, kabar baik. Dua, yang sedang dilatih. Tiga, cara Ibu bisa membantu di rumah. Malamnya Ibu Dimas membalas, "Terima kasih, Pak." Ini akhir Musim 1. Terima kasih sudah jadi teman semejaku. Follow, ya, Musim 2 segera mulai.
+
+
+---
+
+# JANUARI 2027 · Seri "Misi 16 Murid & Komedi Kelas 3B"
+
+## Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen
+Durasi target: 35 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [C] kelas-dari-mata-guru | **16 MURID BELUM PUNYA SIFAT?!** | KELAS 3B / **4/20 TERISI** | pop |
+| 4-10 | [B] dimas + [B] bima | Baru ada **4 murid** bernama | DIMAS · BIMA / **SASA · NARA** | whoosh |
+| 10-17 | [C] kelas-dari-belakang | Sisanya masih **tanda tanya...** | 16 BANGKU / **MASIH ???** | derit |
+| 17-24 | [A] arif_ide | **KAMU TENTUKAN MURID #5!** | MISI KELAS 3B / **MURID #5** | ding |
+| 24-30 | kotak teks | Tulis di komen: · 1. Nama panggilan · 2. Sifat lucunya | CONTOH / **HOBI PINJAM PULPEN** | kertas |
+| 30-35 | [A] arif_senang | **NAMA AKUNMU MASUK VIDEO!** | MINGGU DEPAN / **MURID #5 LAHIR** | pop |
+
+**Naskah suara (±86 kata · ~34 detik · EXP-01B + EXP-06):**
+Kelasku punya dua puluh bangku, tapi enam belas muridnya belum punya sifat! Sejauh ini baru ada empat: Dimas yang kaus kakinya selalu melorot, Bima yang nggak berhenti nanya, Sasa yang hobi menguap, sama Nara yang pemalu. Nah, enam belas murid sisanya? Di kartu nama mereka masih tanda tanya semua. Makanya, aku butuh teman semeja buat nentuin sifat Murid Nomor Lima! Tulis di komentar: nama panggilan dan satu sifat paling kocak atau nyata yang sering kamu temui di sekolah. Komentar paling seru kubikin jadi murid beneran minggu depan, plus nama akunmu kutulis di layar!
+
+## Video 26 · Senin, 5 Jan 2027 · J02 Pura-pura Galak Padahal Panik · CTA komen
+Durasi target: 30 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [A] arif_kaget | **LATIHAN WAJAH GALAK 10 MENIT!** | MISI HARI INI / **JADI TEGAS!** | pop |
+| 4-10 | [C] kelas-dari-belakang | Masuk kelas… pasang **muka dingin** | KELAS 3B / **HENING...** | whoosh |
+| 10-15 | [A] arif_netral | "Anak-anak, **DUDUK RAPI!**" | DETIK 1-3 / **BERHASIL?!** | ding |
+| 15-21 | [B] dimas | Dimas: **"Bapak sakit perut ya?"** | PLOT TWIST / **SAKIT PERUT?!** | gagal |
+| 21-26 | [A] arif_gugup | Satu kelas malah **khawatir...** | WIBAWA / **0%** | derit |
+| 26-30 | [A] arif_capek | **PERNAH GAGAL GALAK?** Komen 👇 | MEJA GURU / **KOMEN 👇** | pop |
+
+**Naskah suara (±76 kata · ~30 detik · EXP-01B + EXP-02B):**
+Pagi ini aku latihan wajah galak di kaca sepuluh menit. Niatnya biar hari ini kelihatan berwibawa di depan Kelas 3B. Begitu masuk, aku berdiri tegak, alis turun, langsung bilang, "Anak-anak, duduk rapi!" Tiga detik pertama, satu kelas beneran hening. Aku udah mau bangga dalam hati. Eh, tiba-tiba Dimas angkat tangan, mukanya serius banget: "Pak... Bapak lagi sakit perut, ya?" Kipas angin langsung bunyi berderit. Wibawa sepuluh menitku runtuh dalam dua detik. Ada yang gagal galak juga di kelas?
+
+## Video 27 · Selasa, 6 Jan 2027 · J03 Pertanyaan Bima Soal Ikan · Seamless Loop
+Durasi target: 29 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [B] bima | **MATEMATIKA → DEBAT BIOLOGI?!** | PERKALIAN 6 / **6 × 7 = ?** | pop |
+| 4-9 | [A] arif_netral | Baru nulis **6 × 7** di papan... | 6 × 7 = ? / **FOKUS...** | whoosh |
+| 9-15 | [B] bima | Bima: **"Ikan minum air nggak, Pak?"** | PERTANYAAN / **IKAN HAUS?!** | gagal |
+| 15-20 | [A] arif_bingung | Satu kelas langsung **debat serius!** | DIMAS: NGGAK / **SASA: HAUS!** | derit |
+| 20-25 | banding | Rencana vs Realita Kelas 3B | Kemarin: Perkalian 6 / Ternyata: Debat Ikan 15 Menit | kertas |
+| 25-29 | [A] arif_gugup | Dan begitulah ceritanya… | 6 × 7 = ? / **BELUM KELAR** | whoosh |
+
+**Naskah suara (±74 kata · ~29 detik · EXP-02B + EXP-05A):**
+Gara-gara satu pertanyaan Bima, jam matematika malah jadi debat biologi. Padahal aku baru banget nulis enam kali tujuh di papan tulis. Bima langsung angkat tangan, wajahnya super serius: "Pak, kalau ikan itu... minum air nggak sih?" Aku terdiam. Eh, Dimas langsung nyaut, "Enggak lah, kan rumahnya air!" Sasa nggak mau kalah, "Kalau ikan laut gimana, kan asin?" Lima belas menit berlalu, perkalian enam nggak kelar-kelar. Dan begitulah ceritanya...
+
+## Video 28 · Rabu, 7 Jan 2027 · J04 Mode Bisik-Bisik Saat Kelas Ramai · CTA simpan
+Durasi target: 44 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [B] dimas | **MAKIN TERIAK, MAKIN RAMAI!** | HABIS ISTIRAHAT / **KELAS = PASAR** | gagal |
+| 4-9 | [A] arif_netral | Halo, aku **guru baru** 👓 | KELAS 3B / **SUARA HABIS** | pop |
+| 9-17 | [A] arif_gugup | Baru jam ke-4, **suara sudah serak** | TERIAK / **AWET 10 DTK** | derit |
+| 17-26 | [A] arif_ide | Balik caranya: **DIAM LALU BISIK!** | JURUS BARU / **MODE BISIK** | ding |
+| 26-36 | kotak teks | 1. Berdiri tenang 3 detik · 2. Bicara pelan banget · 3. "Yang dengar, pegang kepala!" | — | kertas |
+| 36-44 | [A] arif_senang | **TENGGOROKAN SELAMAT!** Simpan 🔖 | SIMPAN BUAT / **BESOK PAGI** | ding |
+
+**Naskah suara (±112 kata · ~44 detik · EXP-01A Kontrol + EXP-02A):**
+Semakin keras aku teriak, kelas malah makin kayak pasar! Halo, aku guru baru yang belajar menenangkan kelas tanpa bikin tenggorokan habis. Dulu, setiap habis istirahat, suaraku pasti lomba kencang sama suara Dimas. Hasilnya? Mereka diam sepuluh detik, terus ramai lagi, sementara suaraku serak sampai sore. Terus aku coba kebalikannya: Mode Bisik-Bisik. Begitu kelas ramai, aku berdiri diam tiga detik di depan. Lalu aku bicara pelan banget: "Yang dengar suaraku, pegang kepala." Anehnya, murid barisan depan langsung ikut, yang belakang penasaran dan ikut diam biar bisa dengar! Tenggorokan selamat, kelas langsung fokus. Simpan buat dicoba besok pagi, ya!
+
+## Video 29 · Kamis, 8 Jan 2027 · J05 Printer Ruang Guru Macet (Guru Baru + Pak Hadi) · Dual Voice
+Durasi target: 35 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [A] arif_kaget | **5 MENIT LAGI MASUK, PRINTER MOGOK!** | JAM 06:55 / **SOAL NYANGKUT** | gagal |
+| 4-11 | [A] arif_gugup | Restart, cabut kabel, **PANIK!** | TOMBOL DIPENCET / **12 KALI** | whoosh |
+| 11-18 | [B] hadi_netral | Pak Hadi: **"Jangan dimarahin."** | ILMU SENIOR / **TEH HANGAT** | pop |
+| 18-24 | [B] hadi_senyum + [A] arif_kaget | *PLAK!* **LANGSUNG JALAN?!** | TEPUK 1X / **LANCAR JAYA** | gedebuk |
+| 24-30 | [A] arif_bingung + [B] hadi_senyum | **"Tepukannya harus ikhlas."** | ILMU SENIOR / **LEVEL 99** | ding |
+| 30-35 | [A] arif_gugup + [B] hadi_netral | **PRINTERMU GITU JUGA?** Komen 👇 | RUANG GURU / **KOMEN 👇** | pop |
+
+**Naskah suara (±88 kata · ~35 detik · EXP-04B Dual Voice Achird + Algenib):**
+[Guru]: Lima menit sebelum bel masuk, soal ulangan nyangkut di printer ruang guru! Aku udah restart laptop, cabut colokan, pencet semua tombol, tetap macet! Keringat dingin udah bercucuran.
+[Pak Hadi]: Eh, jangan dimarahin printernya. Nanti ngambek.
+[Guru]: Lah, terus diapain, Pak?
+[Pak Hadi]: Nah, jalan kan?
+[Guru]: Hah?! Kok bisa?!
+[Pak Hadi]: Kuncinya satu: tepukannya harus ikhlas. Ilmu begini nggak ada di buku modul.
+[Guru]: Printer ruang gurumu juga cuma nurut sama guru senior nggak?
+
+## Video 30 · Senin, 12 Jan 2027 · J08 4 Murid Izin Toilet Barengan · CTA komen
+Durasi target: 30 detik
+
+| Detik | Gambar | Teks layar | Papan tulis | SFX |
+|---|---|---|---|---|
+| 0-4 | [C] kelas-dari-mata-guru | **4 MURID IZIN TOILET BARENGAN!** | MENIT KE-10 / **DARURAT?!** | pop |
+| 4-10 | [B] dimas | #1 Dimas: **"Perutku bunyi lagu!"** | ALASAN #1 / **KONSER PERUT** | whoosh |
+| 10-15 | [B] bima | #2 Bima: **"Cek keran bocor, Pak."** | ALASAN #2 / **INSPEKTUR AIR** | pop |
+| 15-20 | [B] sasa | #3 Sasa: **"Cuci muka, ngantuk."** | ALASAN #3 / **JUJUR BANGET** | pop |
+| 20-25 | [A] arif_ide | **"Boleh, tapi SATU-SATU ya."** | JURUS GURU / **SATU-SATU!** | ding |
+| 25-30 | [C] kelas-dari-belakang | **Tiba-tiba semua sembuh total.** | AJAIB! / **ALASAN MURIDMU?** | gagal |
+
+**Naskah suara (±76 kata · ~30 detik · EXP-03B):**
+Baru sepuluh menit pelajaran, empat murid izin ke toilet barengan! Dimas duluan: "Pak, perutku bunyi lagu!" Disusul Bima yang serius banget: "Aku mau ngecek keran bocor, Pak." Terus Sasa jujur: "Mau cuci muka, ngantuk." Nah, aku sudah hafal polanya. Aku cuma senyum dan bilang, "Boleh, tapi perginya satu-satu, nggak boleh barengan ya." Anehnya? Empat tangan langsung turun serentak. Semuanya mendadak sembuh total. Alasan paling kocak muridmu izin keluar kelas apa?

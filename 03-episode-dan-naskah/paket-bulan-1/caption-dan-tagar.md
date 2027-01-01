@@ -48,7 +48,7 @@ Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih aw
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology
+Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology
 
 Bagian 3 (praktiknya) tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -60,7 +60,7 @@ Kenapa perkalian hilang dalam semalam? 🤔 Simpan biar nggak lupa 🔖 Bagian 3
 **YT**
 ```
 Judul: Cara Biar Perkalian Nggak Cepat Lupa 🧠 | Meja Guru #shorts
-Deskripsi: Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology (perlu dicek).
+Deskripsi: Ternyata belajar yang diberi jarak dan dilatih dengan mencoba mengingat lebih awet daripada dijejalkan sekali. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Cepeda dkk. (2006), Psychological Bulletin · Karpicke, Blunt & Smith (2016), Frontiers in Psychology.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -200,7 +200,7 @@ Pak Hadi: "Kebanyakan, Pak. Anak kan bukan robot." Ternyata aturan yang sedikit,
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Simonsen dkk. (2008), Education and Treatment of Children
+Rujukan: Simonsen dkk. (2008), Education and Treatment of Children
 
 Bagian 3 (praktiknya) tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -212,7 +212,7 @@ Aturan kelas itu dilatih, bukan cuma ditempel 📌 Simpan biar nggak lupa 🔖 B
 **YT**
 ```
 Judul: Aturan Kelas yang Benar-benar Dipakai 📌 | Meja Guru #shorts
-Deskripsi: Pak Hadi: "Kebanyakan, Pak. Anak kan bukan robot." Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Simonsen dkk. (2008), Education and Treatment of Children (perlu dicek).
+Deskripsi: Pak Hadi: "Kebanyakan, Pak. Anak kan bukan robot." Ternyata aturan yang sedikit, positif, dan diajarkan lebih dipakai. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Simonsen dkk. (2008), Education and Treatment of Children.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -261,7 +261,7 @@ Murid pemalu disuruh baca, hampir menangis 😢 Gimana caramu? #mejaguru #gurusd
 **YT**
 ```
 Judul: Murid Pemalu Disuruh Baca, Hampir Menangis | Meja Guru #shorts
-Deskripsi: Pak Arif salah langkah dengan Nara. Gimana caramu membantu murid pemalu? Tulis di komentar. Bagian 2 tayang Rabu.
+Deskripsi: Aku salah langkah saat meminta Nara membaca di depan kelas. Gimana caramu membantu murid pemalu? Tulis di komentar. Bagian 2 di video berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -276,7 +276,7 @@ PALS (Fuchs dkk., 1997): murid membaca berdua dan bergantian jadi pembaca dan pe
 
 🔖 Simpan dulu.
 
-Rujukan: Fuchs, D., dkk. (1997). [judul & jurnal: perlu dicek]
+Rujukan: Fuchs, D., Fuchs, L. S., Mathes, P. G., & Simmons, D. C. (1997), American Educational Research Journal
 
 Bagian berikutnya tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -288,7 +288,7 @@ Murid pemalu? Coba membaca berpasangan (PALS, Fuchs dkk., 1997). Simpan 🔖 #me
 **YT**
 ```
 Judul: Membaca Berpasangan untuk Murid Pemalu | Meja Guru #shorts
-Deskripsi: Bukan di depan kelas, tapi berdua. Rujukan: Fuchs dkk. (1997) [lengkapi setelah dicek]. Bagian 3 tayang Jumat.
+Deskripsi: Bukan di depan kelas, tapi berdua. Rujukan: Fuchs dkk. (1997), AERJ. Bagian 3 di video berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -301,8 +301,8 @@ Ini yang kubuat semalam: Kartu Pembaca & Pelatih 📖🎓
 Pembaca: baca 1 paragraf. Pelatih: bantu kata sulit. Lalu tukar.
 Nara berpasangan dengan Bima. Suaranya kecil, tapi dia membaca.
 
-Catatan Pak Arif #4: pasangan diganti tiap minggu.
-➕ Follow, jadi teman semeja Pak Arif.
+Catatan Guru Baru #4: pasangan diganti tiap minggu.
+➕ Ikuti terus, jadi teman semeja!
 
 TAMAT · Seri Nara Tak Mau Baca.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -314,7 +314,7 @@ Kartu Pembaca & Pelatih: Nara akhirnya membaca 📖 Follow, jadi teman semeja! #
 **YT**
 ```
 Judul: Kartu Pembaca & Pelatih, Nara Akhirnya Membaca | Meja Guru #shorts
-Deskripsi: Cara Pak Arif membuat murid pemalu mau membaca: berpasangan dan bergantian. Subscribe untuk seri berikutnya.
+Deskripsi: Cara membuat murid pemalu mau membaca di Kelas 3B: berpasangan dan bergantian jadi pembaca & pelatih. Subscribe untuk seri berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -353,7 +353,7 @@ Benda nyata → gambar → simbol. Selama ini aku langsung lompat ke simbol.
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Bruner (1966), Toward a Theory of Instruction, Harvard University Press
+Rujukan: Bruner (1966), Toward a Theory of Instruction, Harvard University Press
 
 Bagian 3 (praktiknya) tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -365,7 +365,7 @@ Pegang dulu, rumus belakangan ✋ Simpan biar nggak lupa 🔖 Bagian 3 (praktikn
 **YT**
 ```
 Judul: Urutan Mengajar Ukuran yang Sering Terlewat ✋ | Meja Guru #shorts
-Deskripsi: Benda nyata → gambar → simbol. Selama ini aku langsung lompat ke simbol. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Bruner (1966), Toward a Theory of Instruction, Harvard University Press (perlu dicek).
+Deskripsi: Benda nyata → gambar → simbol. Selama ini aku langsung lompat ke simbol. Bagian 3 (praktiknya) di video berikutnya. Rujukan: Bruner (1966), Toward a Theory of Instruction, Harvard University Press.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -414,7 +414,7 @@ Bagian berikutnya tayang Rabu.
 **YT**
 ```
 Judul: 10 Kali Menasihati, Kelas Makin Ramai 😅 | Meja Guru #shorts
-Deskripsi: Pak Arif menasihati Kelas 3B berkali-kali, tapi tidak didengar. Gimana caramu? Tulis di komentar. Bagian 2 tayang Rabu.
+Deskripsi: Menasihati Kelas 3B berkali-kali, tapi malah makin ramai. Gimana caramu? Tulis di komentar. Bagian 2 di video berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -429,7 +429,7 @@ Good Behavior Game (Barrish dkk., 1969): kelas dibagi tim, tim dengan pelanggara
 
 🔖 Simpan dulu.
 
-Rujukan: Barrish, H. H., Saunders, M., & Wolf, M. M. (1969). [jurnal: perlu dicek]
+Rujukan: Barrish, H. H., Saunders, M., & Wolf, M. M. (1969), Journal of Applied Behavior Analysis
 
 Bagian berikutnya tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -441,7 +441,7 @@ Nasihat tak didengar? Coba Good Behavior Game (Barrish dkk., 1969). Simpan 🔖 
 **YT**
 ```
 Judul: Kelas Ramai? Jadikan Permainan Tim | Meja Guru #shorts
-Deskripsi: Riset lama yang masih dipakai: Good Behavior Game. Rujukan: Barrish dkk. (1969) [lengkapi setelah dicek]. Bagian 3 tayang Jumat.
+Deskripsi: Riset lama yang masih dipakai: Good Behavior Game. Rujukan: Barrish dkk. (1969), JABA. Bagian 3 di video berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -454,8 +454,8 @@ Ini yang kubuat semalam: Papan Skor Tim 🏆
 4 tim, 3 aturan. Melanggar = 1 garis. Garis paling sedikit menang.
 Hadiahnya: pilih lagu kelas. (Saldo kas kelas cuma Rp12.000 😅)
 
-Catatan Pak Arif #2: Dimas malah jadi penjaga timnya.
-➕ Follow, jadi teman semeja Pak Arif.
+Catatan Guru Baru #2: Dimas malah jadi penjaga timnya.
+➕ Ikuti terus, jadi teman semeja!
 
 TAMAT · Seri Berebut Berbuat Baik. Seri baru mulai Senin.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -467,7 +467,7 @@ Papan skor tim: hadiahnya pilih lagu, bukan barang 🏆 Follow, jadi teman semej
 **YT**
 ```
 Judul: Papan Skor Tim, Hadiahnya Gratis | Meja Guru #shorts
-Deskripsi: 4 tim, 3 aturan, hadiah pilih lagu kelas. Cara Pak Arif membuat Kelas 3B berebut berbuat baik. Subscribe untuk seri berikutnya.
+Deskripsi: 4 tim, 3 aturan, hadiah pilih lagu kelas. Cara membuat Kelas 3B berebut berbuat baik. Subscribe untuk seri berikutnya.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -508,7 +508,7 @@ Penilaian formatif: cari tahu di mana murid salah, lalu ubah cara mengajarnya. B
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Black & Wiliam (1998), Phi Delta Kappan
+Rujukan: Black & Wiliam (1998), Phi Delta Kappan
 
 Bagian 3 (praktiknya) tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -520,7 +520,7 @@ Nilai itu petunjuk, bukan vonis 🔍 Simpan biar nggak lupa 🔖 Bagian 3 (prakt
 **YT**
 ```
 Judul: Nilai Itu Petunjuk, Bukan Vonis 🔍 | Meja Guru #shorts
-Deskripsi: Penilaian formatif: cari tahu di mana murid salah, lalu ubah cara mengajarnya. Bukan soalnya yang diulang. Bagian 3 (praktiknya) tayang Jumat. Rujukan: Black & Wiliam (1998), Phi Delta Kappan (perlu dicek).
+Deskripsi: Penilaian formatif: cari tahu di mana murid salah, lalu ubah cara mengajarnya. Bukan soalnya yang diulang. Bagian 3 (praktiknya) di video berikutnya. Rujukan: Black & Wiliam (1998), Phi Delta Kappan.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -584,7 +584,7 @@ Riset: kabar rutin dari guru ke keluarga membuat murid lebih rajin mengerjakan P
 
 Simpan video ini biar nggak lupa 🔖
 
-Rujukan (perlu dicek): Kraft & Dougherty (2013), Journal of Research on Educational Effectiveness
+Rujukan: Kraft & Dougherty (2013), Journal of Research on Educational Effectiveness
 
 Bagian 3 (praktiknya) tayang Jumat.
 #mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3
@@ -596,7 +596,7 @@ Jangan hubungi wali murid cuma saat ada masalah 📱 Simpan biar nggak lupa 🔖
 **YT**
 ```
 Judul: Kabari Wali Murid, Jangan Cuma Kabar Buruk 📱 | Meja Guru #shorts
-Deskripsi: Riset: kabar rutin dari guru ke keluarga membuat murid lebih rajin mengerjakan PR (pesertanya kelas 6 & 9 di AS, bukan SD). Bagian 3 (praktiknya) tayang Jumat. Rujukan: Kraft & Dougherty (2013), Journal of Research on Educational Effectiveness (perlu dicek).
+Deskripsi: Riset: kabar rutin dari guru ke keluarga membuat murid lebih rajin mengerjakan PR (pesertanya kelas 6 & 9 di AS, bukan SD). Bagian 3 (praktiknya) di video berikutnya. Rujukan: Kraft & Dougherty (2013), Journal of Research on Educational Effectiveness.
 #mejaguru #gurusd #tipsmengajar #shorts
 ```
 
@@ -623,4 +623,114 @@ Template pesan 3 bagian untuk wali murid 💬 Follow ya ➕ Musim 2 segera mulai
 Judul: Template Pesan ke Wali Murid + Akhir Musim 1 💬 | Meja Guru #shorts
 Deskripsi: 1. Kabar baik · 2. Yang sedang dilatih · 3. Cara Ibu membantu. Ibu Dimas membalas, "Terima kasih, Pak." Ini akhir Musim 1 🙏 Musim 2 segera mulai.
 #mejaguru #gurusd #tipsmengajar #shorts
+```
+
+
+---
+
+## Video 25 · Jumat, 2 Jan · J01 Misi 16 Murid Kelas 3B (Eps 1)
+**IG**
+```
+16 murid di Kelas 3B masih kosong sifatnya 😭
+Sejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!
+
+Bantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇
+Komentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!
+
+#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3
+```
+**YT**
+```
+Judul: 16 Murid di Kelasku Masih Tanda Tanya! Bantu Isi
+Deskripsi: Kelas 3B baru punya 4 murid: Dimas, Bima, Sasa, dan Nara. Tulis di komentar usulan nama panggilan dan sifat unik untuk Murid #5 — komentar terbaik masuk episode minggu depan! Tonton serial lengkapnya di Playlist channel Meja Guru. #Shorts #MejaGuru #GuruBaru
+```
+
+---
+
+## Video 26 · Senin, 5 Jan · J02 Pura-pura Galak Padahal Panik
+**IG**
+```
+Udah latihan muka tegas di kaca 10 menit, ujung-ujungnya dikira sakit perut sama Dimas 😭
+Wibawa guru baru memang setipis tisu.
+
+Pernah gagal galak juga di kelas? Tulis ceritamu di komentar 👇
+
+#mejaguru #gurubaru #kehidupanguru #komedisekolah #kelas3
+```
+**YT**
+```
+Judul: Niatnya Jadi Guru Galak, Malah Ditanya Begini
+Deskripsi: Latihan wajah tegas 10 menit sebelum masuk Kelas 3B, tapi respons polos Dimas langsung bikin satu kelas batal takut. Pernah mengalami momen gagal galak di kelas? Tulis ceritamu di komentar! #Shorts #MejaGuru #KomediSekolah
+```
+
+---
+
+## Video 27 · Selasa, 6 Jan · J03 Pertanyaan Bima Soal Ikan
+**IG**
+```
+Baru nulis 6 × 7 di papan tulis, Bima malah nanya: "Ikan minum air nggak sih, Pak?" 😭
+Alhasil jam matematika berubah jadi debat biologi 15 menit!
+
+Tim Dimas (ikan nggak minum) atau Tim Sasa (ikan laut haus)? Tulis di komentar 😂
+
+#mejaguru #ceritamurid #gurubaru #komedisekolah #kelas3
+```
+**YT**
+```
+Judul: Lagi Ngajar Perkalian, Murid Ini Nanya Soal Ikan
+Deskripsi: Baru nulis 6 x 7 di papan tulis Kelas 3B, Bima langsung angkat tangan dengan pertanyaan yang bikin satu kelas debat 15 menit. Pertanyaan paling polos apa yang pernah bikin kamu terdiam? #Shorts #MejaGuru #CeritaSekolah
+```
+
+---
+
+## Video 28 · Rabu, 7 Jan · J04 Mode Bisik-Bisik Saat Kelas Ramai
+**IG**
+```
+Makin keras aku teriak, kelas malah makin kayak pasar 😭
+Coba balik caranya: berdiri diam 3 detik, lalu bicara paling pelan ("Mode Bisik-Bisik"). Tenggorokan selamat, kelas langsung tenang!
+
+Simpan buat dicoba besok pagi 🔖 Kalau di kelasmu, sinyal diam paling ampuh pakai apa?
+
+#mejaguru #tipsmengajar #gurubaru #gurusd #kelas3
+```
+**YT**
+```
+Judul: Jangan Teriak Saat Kelas Ramai! Coba Cara Ini
+Deskripsi: Tenggorokan sering habis tiap habis istirahat? Coba trik Mode Bisik-Bisik 3 langkah di Kelas 3B ini — tanpa membentak, murid justru penasaran dan langsung tenang. Tonton juga panduan Modul Ajar 1 Halaman di Video Terkait! #Shorts #MejaGuru #TipsMengajar
+```
+
+---
+
+## Video 29 · Kamis, 8 Jan · J05 Printer Ruang Guru Macet (Guru Baru + Pak Hadi)
+**IG**
+```
+5 menit sebelum masuk, printer ruang guru malah mogok!
+Guru baru panik restart 12 kali, eh Pak Hadi cuma menepuk sekali... langsung jalan?! 😭
+
+"Tepukannya harus ikhlas." Di sekolahmu ada alat yang cuma nurut sama guru senior nggak?
+
+#mejaguru #ruangguru #gurubaru #komedisekolah #ceritaguru
+```
+**YT**
+```
+Judul: Printer Ruang Guru Macet, Guru Senior Cuma Gini
+Deskripsi: Lima menit sebelum bel masuk, soal ulangan nyangkut di printer. Guru baru panik restart berkali-kali, eh Pak Hadi cuma melakukan satu hal ini... Printer sekolahmu begini juga? #Shorts #MejaGuru #RuangGuru
+```
+
+---
+
+## Video 30 · Senin, 12 Jan · J08 4 Murid Izin Toilet Barengan
+**IG**
+```
+Baru 10 menit pelajaran, 4 murid izin ke toilet barengan!
+Begitu dibilang "perginya satu-satu ya", semuanya mendadak sembuh total 😂
+
+Alasan paling kocak muridmu izin keluar kelas apa nih?
+
+#mejaguru #gurubaru #komedisekolah #ceritamurid #kelas3
+```
+**YT**
+```
+Judul: 4 Murid Izin ke Toilet Barengan, Cukup Bilang Ini
+Deskripsi: Baru 10 menit belajar di Kelas 3B, Dimas, Bima, dan Sasa kompak angkat tangan izin ke toilet. Cukup satu kalimat sederhana dari guru baru, semuanya mendadak batal! #Shorts #MejaGuru #KomediSekolah
 ```

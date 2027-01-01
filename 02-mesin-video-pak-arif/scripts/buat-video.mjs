@@ -45,7 +45,7 @@ let seri = '';
 let mulaiBagian = -1;
 let urutanDiSeri = 0;
 for (let i = 0; i < baris.length; i++) {
-  const m = baris[i].match(/^# MINGGU \d+ · Seri "([^"]+)"/);
+  const m = baris[i].match(/^# (?:MINGGU \d+|JANUARI 2027|OTOMATIS) · Seri "([^"]+)"/);
   if (m) {
     seri = m[1];
     urutanDiSeri = 0;
@@ -63,14 +63,50 @@ const bagian = baris.slice(mulaiBagian, akhirBagian);
 const judul = bagian[0].replace(/^## /, '');
 
 const iNaskah = bagian.findIndex((b) => b.startsWith('**Naskah suara'));
-const teksSuara = bagian.slice(iNaskah + 1).find((b) => b.trim())?.trim();
+const barisSuara = [];
+if (iNaskah >= 0) {
+  for (let i = iNaskah + 1; i < bagian.length; i++) {
+    const t = bagian[i].trim();
+    if (!t) {
+      if (barisSuara.length) break;
+      continue;
+    }
+    if (/^(>|⚠️|## |# |---)/.test(t)) break;
+    barisSuara.push(t);
+  }
+}
+const teksSuara = barisSuara.join('\n').trim();
 if (iNaskah < 0 || !teksSuara) berhenti('Naskah suara tidak ditemukan.');
 const catatan = bagian.filter((b) => b.startsWith('> ') || b.startsWith('⚠️')).map((b) => b.replace(/^> /, ''));
 
-// tabel adegan: | 0-5 | gambar | teks | [opsional: papan tulis] |
+// tabel adegan: | 0-5 | gambar | teks | [opsional: papan tulis] | [opsional: sfx] |
+const NAMA_3D_LANGSUNG = new Set([
+  'arif_netral',
+  'arif_bingung',
+  'arif_capek',
+  'arif_gugup',
+  'arif_ide',
+  'arif_senang',
+  'arif_kaget',
+  'hadi_netral',
+  'hadi_heran',
+  'hadi_senyum',
+  'duet',
+  'dimas',
+  'nara',
+  'bima',
+  'sasa',
+  'murid_0',
+  'murid_1',
+  'murid_2',
+  'murid_3',
+  'kelas-dari-mata-guru',
+  'kelas-dari-belakang',
+]);
+const SFX_VALID = new Set(['whoosh', 'pop', 'ding', 'gagal', 'derit', 'gedebuk', 'kertas']);
 const adegan = [];
 for (const b of bagian) {
-  const m = b.match(/^\|\s*(\d+)-(\d+)\s*\|([^|]+)\|([^|]+)(?:\|([^|]+))?\|\s*$/);
+  const m = b.match(/^\|\s*(\d+)-(\d+)\s*\|([^|]+)\|([^|]+)(?:\|([^|]+))?(?:\|([^|]+))?\|\s*$/);
   if (!m) continue;
   const sel = m[3].trim();
   const teks = m[4]
@@ -78,20 +114,29 @@ for (const b of bagian) {
     .replace(/\s*·?\s*\*\(perlu dicek\)\*/g, '')
     .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1$2');
   const papanRaw = m[5]?.trim() || '';
-  const papanTulis = papanRaw
+  const papanTulis = papanRaw && papanRaw !== '—' && papanRaw !== '-'
     ? papanRaw
         .split(' / ')
         .map((s) => s.trim())
         .filter(Boolean)
     : null;
+  const sfxRaw = (m[6] || '').trim().toLowerCase().replace(/`/g, '').split(/\s+/)[0];
+  const sfxMasuk = SFX_VALID.has(sfxRaw) ? sfxRaw : undefined;
   const gambar = [];
   for (const g of sel.matchAll(/\[(A|B|C|S)\]\s*([\w-]+)/g)) {
-    const file = path.join(FOLDER_GAMBAR[g[1]], `${g[2]}.png`);
-    if (!fs.existsSync(file)) berhenti(`Gambar tidak ada: ${file}`);
-    gambar.push(file);
+    const namaKode = g[2];
+    const file = path.join(FOLDER_GAMBAR[g[1]], `${namaKode}.png`);
+    if (fs.existsSync(file)) {
+      gambar.push(file);
+    } else if (NAMA_3D_LANGSUNG.has(namaKode)) {
+      // Aset 3D bawaan (mis. arif_kaget, arif_gugup, hadi_senyum, duet) tidak perlu PNG 2D
+      gambar.push(`${namaKode}.png`);
+    } else {
+      berhenti(`Gambar tidak ada: ${file}`);
+    }
   }
   const kartu = /kotak teks/.test(sel) ? teks.replace(/\*\*/g, '').split(' · ').map((s) => s.trim()) : null;
-  adegan.push({dari: Number(m[1]), sampai: Number(m[2]), teks, gambar, kartu, papanTulis, sel});
+  adegan.push({dari: Number(m[1]), sampai: Number(m[2]), teks, gambar, kartu, papanTulis, sel, sfxMasuk});
 }
 if (!adegan.length) berhenti('Tabel adegan tidak ditemukan.');
 
@@ -117,7 +162,8 @@ if (!args.includes('--ya')) {
 }
 
 // ---------- 4. Audio ----------
-const pratinjau = args.includes('--pratinjau');
+const pratinjau = args.includes('--pratinjau') || args.includes('--props-saja');
+const propsSaja = args.includes('--props-saja');
 const folderAudio = path.join(PAKET, 'audio');
 fs.mkdirSync(folderAudio, {recursive: true});
 const fileAudio = path.join(folderAudio, `vo-${XX}.wav`);
@@ -158,6 +204,30 @@ if (pratinjau) {
   const kunci = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_TTS_MODEL || 'gemini-2.5-flash-preview-tts';
   const suara = process.env.SUARA || 'Achird';
+  const suaraHadi = process.env.SUARA_HADI || 'Algenib';
+  const adalahDialogDuaSuara = /^\[?(?:Pak\s+Hadi|Hadi)\]?\s*:/im.test(teksSuara);
+  const teksTts = adalahDialogDuaSuara
+    ? teksSuara
+        .split('\n')
+        .map((b) =>
+          b
+            .replace(/^\[?(?:Guru(?:\s+Baru)?)\]?\s*:/i, 'Guru:')
+            .replace(/^\[?(?:Pak\s+Hadi|Hadi)\]?\s*:/i, 'Hadi:')
+            .trim(),
+        )
+        .filter(Boolean)
+        .join('\n')
+    : teksSuara;
+  const speechConfig = adalahDialogDuaSuara
+    ? {
+        multiSpeakerVoiceConfig: {
+          speakerVoiceConfigs: [
+            {speaker: 'Guru', voiceConfig: {prebuiltVoiceConfig: {voiceName: suara}}},
+            {speaker: 'Hadi', voiceConfig: {prebuiltVoiceConfig: {voiceName: suaraHadi}}},
+          ],
+        },
+      }
+    : {voiceConfig: {prebuiltVoiceConfig: {voiceName: suara}}};
   if (!kunci) {
     berhenti(
       `GEMINI_API_KEY belum diisi di .env, dan file audio manual belum ada.\n` +
@@ -166,15 +236,19 @@ if (pratinjau) {
         `   - buat suara Achird di Google AI Studio, simpan sebagai ${fileAudio}`,
     );
   }
-  console.log(`🎙️ Minta suara "${suara}" ke Gemini API (${model})...`);
+  console.log(
+    adalahDialogDuaSuara
+      ? `🎙️ Minta dialog 2 suara ("${suara}" + "${suaraHadi}") ke Gemini API (${model})...`
+      : `🎙️ Minta suara "${suara}" ke Gemini API (${model})...`,
+  );
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: 'POST',
     headers: {'Content-Type': 'application/json', 'x-goog-api-key': kunci},
     body: JSON.stringify({
-      contents: [{parts: [{text: teksSuara}]}],
+      contents: [{parts: [{text: teksTts}]}],
       generationConfig: {
         responseModalities: ['AUDIO'],
-        speechConfig: {voiceConfig: {prebuiltVoiceConfig: {voiceName: suara}}},
+        speechConfig,
       },
     }),
   });
@@ -214,7 +288,7 @@ for (let p = 12; p + 8 <= wav.length; ) {
 if (!byteRate || !dataLen) berhenti('Header WAV tidak terbaca.');
 durasiAudio = dataLen / byteRate;
 console.log(`⏱️ Durasi suara: ${durasiAudio.toFixed(1)} detik`);
-if (durasiAudio < 42 || durasiAudio > 65) console.log('⚠️ Durasi di luar 45-60 detik. Cek panjang naskah suara.');
+if (durasiAudio < 24 || durasiAudio > 62) console.log('⚠️ Durasi di luar 25-60 detik. Cek panjang naskah suara.');
 }
 
 // ---------- 5. Salin aset ke public/ (disalin, bukan dipindah) ----------
@@ -242,7 +316,12 @@ const kataSorot = new Set(
     .map((w) => w.replace(/[^\p{L}\p{N}-]/gu, ''))
     .filter((w) => w.length > 3),
 );
-const kataSuara = teksSuara.split(/\s+/).filter(Boolean);
+const teksSubtitlePolos = teksSuara
+  .split('\n')
+  .map((b) => b.replace(/^\[?(?:Guru(?:\s+Baru)?|Pak\s+Hadi|Hadi)\]?\s*:\s*/i, '').trim())
+  .filter(Boolean)
+  .join(' ');
+const kataSuara = teksSubtitlePolos.split(/\s+/).filter(Boolean);
 const potongan = [];
 let kini = [];
 for (const k of kataSuara) {
@@ -274,15 +353,29 @@ const subtitle = potongan.map((p) => {
   return isi;
 });
 
-// ---------- Naskah -> adegan 3D + Sisipan Visual 2D (Upgrade v2) ----------
-const EKSPRESI_ARIF = {netral: 'netral', bingung: 'bingung', capek: 'gugup', ide: 'ide', senang: 'senang'};
+// ---------- Naskah -> adegan 3D + Sisipan Visual 2D (Upgrade v3: Pak Hadi + Hook Kuat) ----------
+const EKSPRESI_ARIF = {
+  netral: 'netral',
+  bingung: 'bingung',
+  capek: 'gugup',
+  gugup: 'gugup',
+  ide: 'ide',
+  senang: 'senang',
+  kaget: 'kaget',
+};
+const EKSPRESI_HADI = {netral: 'tenang', tenang: 'tenang', heran: 'heran', senyum: 'senyum'};
 const MURID_BERNAMA = ['dimas', 'nara', 'bima', 'sasa'];
 const namaFile = (g) => path.basename(g, '.png');
 const petaAdegan = (a, indeks, totalAdegan) => {
   const nama = a.gambar.map(namaFile);
   const murid = nama.filter((n) => MURID_BERNAMA.includes(n));
   const arif = nama.find((n) => n.startsWith('arif_'));
+  const hadi = nama.find((n) => n.startsWith('hadi_'));
+  const adalahDuet = nama.includes('duet') || Boolean(arif && hadi);
   const ekspresiArif = arif ? EKSPRESI_ARIF[arif.replace('arif_', '')] ?? 'netral' : 'netral';
+  const ekspresiHadi = hadi ? EKSPRESI_HADI[hadi.replace('hadi_', '')] ?? 'tenang' : 'tenang';
+  const tampilHadi = Boolean(hadi || adalahDuet);
+  const pembicara = hadi && !arif ? 'hadi' : 'guru';
   const adalahAkhir = indeks === totalAdegan - 1;
   const selLower = (a.sel || '').toLowerCase();
   const teksPolos = a.teks.replace(/\*\*/g, '').trim();
@@ -320,13 +413,17 @@ const petaAdegan = (a, indeks, totalAdegan) => {
   }
 
   let fokus;
-  if (murid.length) {
+  if (adalahDuet) {
+    fokus = [{jenis: 'duet'}];
+  } else if (hadi) {
+    fokus = [{jenis: 'hadi'}];
+  } else if (murid.length) {
     fokus = murid.slice(0, 2).map((n) => ({jenis: 'murid', nama: n}));
   } else if (nama.includes('kelas-dari-belakang')) {
     fokus = [{jenis: 'belakang'}];
   } else if (nama.includes('kelas-dari-mata-guru') || nama.includes('kelas-dari-mata-guru-tanpa-jendela')) {
     fokus = [{jenis: 'kelas'}];
-  } else if (adalahAkhir) {
+  } else if (adalahAkhir || indeks === 0) {
     fokus = [{jenis: 'arifDekat'}];
   } else {
     fokus = [{jenis: 'arif'}];
@@ -350,15 +447,26 @@ const petaAdegan = (a, indeks, totalAdegan) => {
     judul: tampilan2d ? '' : a.teks,
     fokus,
     ekspresiArif: tampilan2d ? 'ide' : ekspresiArif,
+    tampilHadi,
+    ekspresiHadi,
+    pembicara,
+    hookBanner: indeks === 0,
     aturMurid,
     kartu: null,
     papanTulis: papanPendek,
     tampilan2d,
+    ...(a.sfxMasuk ? {sfxMasuk: a.sfxMasuk} : {}),
   };
 };
 
+const adalahBatchBulanan = /^# (?:JANUARI \d{4}|OTOMATIS) ·/.test(
+  baris.slice(0, mulaiBagian).reverse().find((b) => b.startsWith('# ')) || '',
+);
 const props = {
-  label: `Seri ${seri} · ${urutanDiSeri}/3`,
+  label:
+    !adalahBatchBulanan && urutanDiSeri <= 3 && seri
+      ? `Seri ${seri} · ${urutanDiSeri}/3`
+      : 'Cerita Kelas 3B · 2027',
   logo: logoPublik,
   audio: audioPublik,
   sfx: fs.existsSync(path.join(MESIN, 'public', 'sfx', 'whoosh-short.wav')),
@@ -375,6 +483,10 @@ const fileVideo = path.join(folderVideo, `MG-${XX}${pratinjau ? '-pratinjau' : '
 fs.mkdirSync(path.join(MESIN, 'out'), {recursive: true});
 const fileProps = path.join(MESIN, 'out', `props-MG-${XX}.json`);
 fs.writeFileSync(fileProps, JSON.stringify(props, null, 2));
+if (propsSaja) {
+  console.log(`\n✅ Props siap untuk still/pratinjau: ${fileProps}\n`);
+  process.exit(0);
+}
 
 console.log('\n🎞️ Render dimulai (bisa beberapa menit)...');
 const r = spawnSync('npx', ['remotion', 'render', 'src/index.ts', 'ShortsPaket', `"${fileVideo}"`, `--props="${fileProps}"`], {

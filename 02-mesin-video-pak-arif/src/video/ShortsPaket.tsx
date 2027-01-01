@@ -21,6 +21,7 @@ import {
 import {ThreeCanvas} from '@remotion/three';
 import {CahayaStandar} from '../karakter/CahayaStandar';
 import {EkspresiPakArif, PakArif} from '../karakter/PakArif';
+import {EkspresiHadi, PakHadi} from '../karakter/PakHadi';
 import {MuridProps} from '../karakter/Murid';
 import {Kelas3B, TITIK_GURU, posisiMurid} from '../latar/Kelas3B';
 import {KameraGerak, Vec3, campur} from '../KameraGerak';
@@ -29,7 +30,7 @@ import {VIDEO, WARNA} from '../warna';
 
 type NamaKhusus = 'dimas' | 'nara' | 'bima' | 'sasa';
 export type Fokus3D = {
-  jenis: 'arif' | 'arifDekat' | 'papan' | 'murid' | 'kelas' | 'belakang';
+  jenis: 'arif' | 'arifDekat' | 'papan' | 'murid' | 'kelas' | 'belakang' | 'hadi' | 'duet';
   nama?: NamaKhusus;
 };
 
@@ -44,18 +45,24 @@ export type Tampilan2DShort = {
   catatan?: string;
 };
 
+export type JenisSfxShort = 'whoosh' | 'pop' | 'ding' | 'gagal' | 'derit' | 'gedebuk' | 'kertas';
+
 export type AdeganShorts = {
   mulai: number; // detik
   durasi: number; // detik
   judul: string; // teks layar singkat (maks 1 baris bersih); **tebal** = disorot kuning
   fokus: Fokus3D[]; // 1-2 arah kamera
   ekspresiArif: EkspresiPakArif;
+  tampilHadi?: boolean;
+  ekspresiHadi?: EkspresiHadi;
+  pembicara?: 'guru' | 'hadi';
+  hookBanner?: boolean;
   aturMurid: Partial<Record<NamaKhusus, Partial<MuridProps>>>;
   kartu: string[] | null;
   papanTulis?: string[];
   popup?: {siapa?: string; teks: string} | null;
   tampilan2d?: Tampilan2DShort | null; // jika diisi, tampilkan visual simulasi 2D penuh 9:16!
-  sfxMasuk?: 'whoosh' | 'pop' | 'ding' | null;
+  sfxMasuk?: JenisSfxShort | null;
 };
 
 export type PotonganSubtitle = {mulai: number; akhir: number; kata: {teks: string; sorot: boolean}[]};
@@ -383,8 +390,23 @@ export const campurKam = (a: Kam, b: Kam, t: number): Kam => ({
 });
 
 const [GX, , GZ] = TITIK_GURU;
+const TITIK_HADI: Vec3 = [0.36, 0, -3.18];
 
 export const kameraFokus = (f: Fokus3D): {dari: Kam; ke: Kam} => {
+  if (f.jenis === 'hadi') {
+    const [hx, , hz] = TITIK_HADI;
+    return {
+      dari: {posisi: [hx - 0.04, 1.86, -1.15], tatap: [hx, 1.62, hz], fov: 56},
+      ke: {posisi: [hx - 0.02, 1.84, -1.4], tatap: [hx, 1.64, hz], fov: 52},
+    };
+  }
+  if (f.jenis === 'duet') {
+    const tengahX = (GX + TITIK_HADI[0]) / 2;
+    return {
+      dari: {posisi: [tengahX, 1.88, -0.05], tatap: [tengahX, 1.54, -3.22], fov: 62},
+      ke: {posisi: [tengahX, 1.85, -0.32], tatap: [tengahX, 1.56, -3.22], fov: 58},
+    };
+  }
   if (f.jenis === 'murid' && f.nama) {
     const [x, , z] = posisiMurid(f.nama);
     const lorong = x > 0 ? x - 0.85 : x + 0.85;
@@ -431,9 +453,12 @@ const Adegan: React.FC<{a: AdeganShorts; indeks: number; bicara: number}> = ({a,
   const t = frame / fps;
   const lama = Math.max(0.5, a.durasi);
 
-  // Potongan tajam (hard cut) + sedikit punch-in 6 frame biar terasa gesit & bebas bayangan bertumpuk!
-  const punch = indeks === 0 ? 1 : interpolate(frame, [0, 6], [1.035, 1], {extrapolateRight: 'clamp'});
-  const judulMasuk = spring({frame: frame - 2, fps, config: {damping: 12, stiffness: 210}});
+  // Potongan tajam (hard cut) + zoom punch energik (di detik 0 langsung gerak biar scroll-stopper!)
+  const adalahHook = Boolean(a.hookBanner ?? indeks === 0);
+  const punch = adalahHook
+    ? interpolate(frame, [0, 8], [1.065, 1], {extrapolateRight: 'clamp'})
+    : interpolate(frame, [0, 6], [1.035, 1], {extrapolateRight: 'clamp'});
+  const judulMasuk = spring({frame: frame - 1, fps, config: {damping: 11, stiffness: 230}});
 
   // Jika adegan punya visual 2D simulasi penuh, tampilkan langsung (tanpa kotak judul tempelan)
   if (a.tampilan2d) {
@@ -453,6 +478,9 @@ const Adegan: React.FC<{a: AdeganShorts; indeks: number; bicara: number}> = ({a,
     kam = campurKam(kam, campurKam(k2.dari, k2.ke, p), pGeser);
   }
 
+  const bicaraGuru = a.pembicara === 'hadi' ? 0 : bicara;
+  const bicaraHadi = a.pembicara === 'hadi' ? bicara : 0;
+
   return (
     <AbsoluteFill style={{transform: `scale(${punch})`}}>
       <ThreeCanvas width={width} height={height} camera={{position: kam.posisi, fov: kam.fov}}>
@@ -460,29 +488,52 @@ const Adegan: React.FC<{a: AdeganShorts; indeks: number; bicara: number}> = ({a,
         <CahayaStandar />
         <ambientLight intensity={0.28} />
         <Kelas3B murid aturMurid={a.aturMurid} papanTulis={a.papanTulis} papanSempit />
-        <group position={TITIK_GURU} rotation={[0, 0.12, 0]}>
-          <PakArif ekspresi={a.ekspresiArif} bicara={bicara} />
+        <group position={TITIK_GURU} rotation={[0, a.tampilHadi ? 0.24 : 0.12, 0]}>
+          <PakArif ekspresi={a.ekspresiArif} bicara={bicaraGuru} />
         </group>
+        {a.tampilHadi ? (
+          <group position={TITIK_HADI} rotation={[0, -0.22, 0]}>
+            <PakHadi ekspresi={a.ekspresiHadi ?? 'tenang'} bicara={bicaraHadi} />
+          </group>
+        ) : null}
       </ThreeCanvas>
 
       {a.judul ? (
-        <div style={{position: 'absolute', top: 185, left: 54, right: 54, display: 'flex', justifyContent: 'center'}}>
+        <div style={{position: 'absolute', top: adalahHook ? 175 : 185, left: 48, right: 48, display: 'flex', justifyContent: 'center'}}>
           <div
-            style={{
-              background: 'rgba(251,245,233,0.97)',
-              border: `4px solid ${WARNA.hijauPapan}`,
-              borderRadius: 24,
-              padding: '14px 30px',
-              maxWidth: 960,
-              fontFamily: FREDOKA,
-              fontSize: 42,
-              lineHeight: 1.25,
-              textAlign: 'center',
-              color: WARNA.hijauPapan,
-              boxShadow: '0 10px 24px rgba(0,0,0,0.2)',
-              transform: `scale(${interpolate(judulMasuk, [0, 1], [0.78, 1])})`,
-              opacity: judulMasuk,
-            }}
+            style={
+              adalahHook
+                ? {
+                    background: WARNA.hijauPapan,
+                    border: `7px solid ${WARNA.kuningPensil}`,
+                    borderRadius: 28,
+                    padding: '18px 34px',
+                    maxWidth: 980,
+                    fontFamily: FREDOKA,
+                    fontSize: 48,
+                    lineHeight: 1.18,
+                    textAlign: 'center',
+                    color: WARNA.kremKertas,
+                    boxShadow: '0 14px 32px rgba(0,0,0,0.38)',
+                    transform: `rotate(-1.2deg) scale(${interpolate(judulMasuk, [0, 1], [0.72, 1])})`,
+                    opacity: judulMasuk,
+                  }
+                : {
+                    background: 'rgba(251,245,233,0.97)',
+                    border: `4px solid ${WARNA.hijauPapan}`,
+                    borderRadius: 24,
+                    padding: '14px 30px',
+                    maxWidth: 960,
+                    fontFamily: FREDOKA,
+                    fontSize: 42,
+                    lineHeight: 1.25,
+                    textAlign: 'center',
+                    color: WARNA.hijauPapan,
+                    boxShadow: '0 10px 24px rgba(0,0,0,0.2)',
+                    transform: `scale(${interpolate(judulMasuk, [0, 1], [0.78, 1])})`,
+                    opacity: judulMasuk,
+                  }
+            }
           >
             <TeksSorot teks={a.judul} />
           </div>
@@ -624,13 +675,21 @@ export const ShortsPaket: React.FC<ShortsPaketProps> = ({label, logo, audio, sfx
 
       {sfx
         ? adegan.map((a, i) => {
-            const jenisSfx = a.sfxMasuk ?? (i === 0 ? null : i === adegan.length - 1 ? 'ding' : a.tampilan2d ? 'pop' : 'whoosh');
+            const jenisSfx = a.sfxMasuk ?? (i === 0 ? 'pop' : i === adegan.length - 1 ? 'ding' : a.tampilan2d ? 'pop' : 'whoosh');
             if (!jenisSfx) return null;
-            const fileSfx = jenisSfx === 'ding' ? 'sfx/ding.wav' : jenisSfx === 'pop' ? 'sfx/pop.wav' : 'sfx/whoosh-short.wav';
-            const vol = jenisSfx === 'ding' ? 0.22 : jenisSfx === 'pop' ? 0.24 : 0.13;
+            const PETA_SFX: Record<JenisSfxShort, {file: string; vol: number; dur: number}> = {
+              ding: {file: 'sfx/ding.wav', vol: 0.22, dur: 1.2},
+              pop: {file: 'sfx/pop.wav', vol: 0.24, dur: 0.8},
+              whoosh: {file: 'sfx/whoosh-short.wav', vol: 0.14, dur: 1.0},
+              gagal: {file: 'sfx/gagal.wav', vol: 0.25, dur: 1.3},
+              derit: {file: 'sfx/derit.wav', vol: 0.22, dur: 1.8},
+              gedebuk: {file: 'sfx/gedebuk.wav', vol: 0.28, dur: 1.1},
+              kertas: {file: 'sfx/kertas.wav', vol: 0.22, dur: 1.0},
+            };
+            const cfg = PETA_SFX[jenisSfx] ?? PETA_SFX.whoosh;
             return (
-              <Sequence key={`sfx${i}`} from={Math.max(0, f(a.mulai) - 1)} durationInFrames={f(1.2)}>
-                <Audio src={staticFile(fileSfx)} volume={vol} />
+              <Sequence key={`sfx${i}`} from={Math.max(0, f(a.mulai) - (i === 0 ? 0 : 1))} durationInFrames={f(cfg.dur)}>
+                <Audio src={staticFile(cfg.file)} volume={cfg.vol} />
               </Sequence>
             );
           })

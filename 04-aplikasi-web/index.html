@@ -3,13 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Strategi mengajar, media siap cetak, dan belajar membaca untuk guru SD/MI.">
-<title>Meja Guru | Pendidikan Dasar</title>
+<meta name="description" content="Buat modul ajar satu halaman dari HP lalu cetak, gratis. Ada juga 16 strategi kelas dan latihan membaca untuk guru SD/MI.">
+<title>Meja Guru: modul ajar 1 halaman dan strategi kelas SD/MI</title>
+<link rel="canonical" href="https://dari-mejaguru.pages.dev/">
+<meta name="theme-color" content="#1F4E45">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Meja Guru"><meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://dari-mejaguru.pages.dev/">
+<meta property="og:title" content="Senin mengajar apa? Rencanakan dalam satu halaman.">
+<meta property="og:description" content="Alat gratis untuk guru SD/MI: tulis modul ajar satu halaman dari HP, lalu cetak. Ada juga strategi kelas dan latihan membaca.">
+<meta property="og:image" content="https://dari-mejaguru.pages.dev/aset/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="aset/ikon.png"><link rel="apple-touch-icon" href="aset/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Meja Guru","url":"https://dari-mejaguru.pages.dev/","inLanguage":"id","description":"Modul ajar satu halaman, strategi kelas, dan latihan membaca untuk guru SD/MI."}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
 <style>
 :root{--hijau:#1F4E45;--muda:#2F6B5F;--krem:#FBF5E9;--kuning:#F2B33D;--merah:#E2574C;--tinta:#2B2B2B}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--krem);color:var(--tinta);font:16px/1.5 Nunito,system-ui,sans-serif;padding-bottom:90px}
+body{overflow-x:clip;background:var(--krem);color:var(--tinta);font:16px/1.5 Nunito,system-ui,sans-serif;padding-bottom:90px}
 h1,h2,h3,button.big,.soal{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.25}
 header{background:var(--hijau);color:var(--krem);padding:20px 16px;border-bottom:6px solid var(--kuning)}
 header div,main{max-width:640px;margin:auto}
@@ -37,12 +48,52 @@ nav button[aria-current=page]{background:var(--kuning);font-weight:700}
 #st{position:fixed;left:12px;right:12px;bottom:96px;background:var(--tinta);color:#fff;padding:12px;border-radius:12px;z-index:2}
 header a{color:var(--kuning);font-weight:700;display:inline-block;padding:10px 0}
 .pv>div{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px}.pv canvas{width:82%;height:auto;align-self:flex-start;flex-shrink:0;border:1px solid #999;scroll-snap-align:start}
+.hero{background:var(--hijau);color:var(--krem);margin:-16px calc(50% - 50vw) 16px;padding:22px 16px 26px}
+.hero>div{max-width:640px;margin:auto;display:grid;grid-template-columns:1fr 150px;gap:14px;align-items:end}
+.hero h2{color:var(--krem);font-size:29px;margin:0 0 8px}.hero p{margin-bottom:14px}.hero img{width:100%;height:auto;align-self:end;margin-bottom:-26px}
+.kuning{background:var(--kuning);color:#22201E;border-color:var(--kuning);font-weight:700}
+.tautan{display:inline-block;text-decoration:none;border-radius:12px;padding:11px 16px;min-height:46px;border:2px solid var(--hijau);color:var(--tinta);background:#fff}
+.tautan.kuning{background:var(--kuning)}.hero .garis{background:none;color:var(--krem);border-color:var(--krem)}
+section{margin:26px 0}section>p{margin-bottom:8px}
+.rak{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px}.rak img{width:44%;height:auto;flex-shrink:0;border:1px solid #cfc4aa;border-radius:6px;scroll-snap-align:start;background:#fff}
+label{display:block;font-weight:700;margin:12px 0 4px}label small,.bantu{font-weight:400;color:#5b564e;font-size:14px}
+textarea{width:100%;field-sizing:content;font:inherit;color:inherit;padding:11px;border:2px solid var(--muda);border-radius:12px;background:#fff;resize:vertical}
+textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dua input,.dua select{margin-bottom:0}
+.cek{background:#FFF4D9;border-radius:10px;padding:9px 12px;font-size:15px;margin-top:6px}
+.nomor{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--kuning);font-family:Fredoka;margin-right:8px}
+#lembar{display:none}
+@media(max-width:480px){header{padding:12px 16px}header h1{font-size:21px;margin:0}.hero>div{grid-template-columns:1fr 128px}.hero h2{font-size:25px}nav button{padding:8px 4px;font-size:14px}}
+.brs{height:7.6mm;border-bottom:.3mm solid #B9B2A5}
+@media print{@page{size:A4;margin:0}body>*:not(#lembar){display:none!important}body{background:#fff;padding:0}
+#lembar{display:block;width:210mm;height:296mm;padding:12mm 13mm 9mm;font:11.5pt/1.42 Nunito,Arial,sans-serif;color:#1b1b1b;overflow:hidden}
+.brs{height:7.6mm;border-bottom:.3mm solid #B9B2A5}
+#lembar *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.lb h1{font-size:19pt;color:#1F4E45;line-height:1.1}.lb .atas{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid #F2B33D;padding-bottom:3mm;margin-bottom:3mm}
+.lb table{width:100%;border-collapse:collapse;margin-bottom:3mm}.lb td{border:1px solid #b9ae97;padding:1.6mm 2.4mm;width:50%;vertical-align:top}
+.lb .kk{border:2px solid #1F4E45;border-radius:3mm;padding:2.6mm 4mm 3mm;margin-bottom:3mm;overflow:hidden}.lb .kk h2{font-size:12.5pt;margin:0 0 1mm;color:#1F4E45}
+.lb .kk p{white-space:pre-wrap}.lb .by{border-color:#F2B33D;background:#FFF9EA}.lb .kaki{font-size:8.5pt;color:#6b6357;display:flex;justify-content:space-between}
+.lb .grs{background:repeating-linear-gradient(#0000 0 7.6mm,#c9bfa8 7.6mm calc(7.6mm + 1px));}
 </style>
 </head>
 <body>
 <header><div><h1>Meja Guru | Pendidikan Dasar</h1><p><a href="https://www.instagram.com/dari.mejaguru/" target="_blank" rel="noopener">IG @dari.mejaguru</a></p></div></header>
-<main id="isi"></main>
-<div id="st" role="status" hidden></div>
+<main><div id="awal">
+<div class="hero"><div><div><h2>Senin mengajar apa? Rencanakan dalam satu halaman.</h2><p>Tulis tujuan, langkah, dan cara cek paham dari HP. Lalu cetak. Gratis, tanpa daftar akun.</p><div class="baris"><button class="kuning" data-tab="modul">Buat modul 1 halaman</button><button class="garis" data-ke="kenapa">Cari strategi kelas</button></div></div><img src="aset/guru.webp" width="300" height="749" alt="Guru baru Meja Guru, berkacamata putih dan memegang pensil kuning"></div></div>
+</div><div id="isi"></div><div id="akhir">
+<section aria-labelledby="jp"><h2 id="jp">Paket Main Perkalian Kelas 3</h2><p>Murid hafal perkalian hari ini, besok lupa. Paket cetak ini mengubah latihan pendek jadi permainan, sekitar 7 menit sehari.</p>
+<div class="rak" tabindex="0" aria-label="Contoh halaman paket, geser ke samping"><img src="aset/paket-1.webp" width="420" height="594" loading="lazy" alt="Sampul Paket Main Perkalian"><img src="aset/paket-2.webp" width="420" height="594" loading="lazy" alt="Contoh kartu fakta perkalian"><img src="aset/paket-3.webp" width="420" height="594" loading="lazy" alt="Contoh kartu bingo"><img src="aset/paket-4.webp" width="420" height="594" loading="lazy" alt="Papan ular tangga perkalian"></div>
+<ol><li><b>Pagi, 3 menit.</b> Tunjukkan 3 kartu, murid menjawab.</li><li><b>Habis istirahat, 2 menit.</b> Ulang tanpa melihat jawaban.</li><li><b>Sebelum pulang, 2 menit.</b> Tanya acak, beri centang.</li></ol>
+<p>Isinya 72 kartu fakta, 24 kartu bingo, ular tangga, 3 lembar kerja dan kunci, papan pantau, serta sertifikat. PDF A4, tetap terbaca kalau dicetak hitam putih.</p>
+<div class="baris" id="beli"></div></section>
+<section><h2>Yang sering ditanyakan</h2>
+<details><summary>Apakah modul satu halaman boleh dipakai?</summary><p>Permendikdasmen Nomor 1 Tahun 2026 tentang Standar Proses, Pasal 5, menyebut dokumen perencanaan paling sedikit memuat tujuan pembelajaran, langkah pembelajaran, dan penilaian atau asesmen. Ketiganya ada di lembar ini. Kalau sekolah atau madrasahmu punya format sendiri, ikuti format itu.</p></details>
+<details><summary>Tulisanku disimpan di mana?</summary><p>Hanya di HP atau laptop yang kamu pakai. Meja Guru tidak menerima isinya. Kalau data browser dihapus, tulisannya ikut hilang, jadi cetak atau simpan PDF-nya.</p></details>
+<details><summary>Bagaimana menyimpan jadi PDF?</summary><p>Ketuk "Cetak atau simpan PDF". Di pilihan printer, pilih "Simpan sebagai PDF".</p></details>
+<details><summary>Bisa untuk MI?</summary><p>Bisa. Lembarnya tidak terikat mata pelajaran. Untuk PAI dan Bahasa Arab, pakai kalimat CP dari Kementerian Agama.</p></details></section>
+<section><h2>Tentang Meja Guru</h2><p>Meja Guru bercerita tentang guru baru di Kelas 3B yang belajar mengajar, lengkap dengan salahnya. Sekolah Kita, Cerita Kita.</p><div class="baris"><a class="tautan" data-klik="ig" href="https://www.instagram.com/dari.mejaguru/" target="_blank" rel="noopener">Tanya lewat Instagram</a></div></section>
+</div></main>
+<div id="st" role="status" hidden></div><div id="lembar" class="lb"></div>
 <nav id="nav"></nav>
 <script>
 // [nama, masalah, kelas, menit, bahan, langkah[], tips]
@@ -141,6 +192,34 @@ if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=cariSuara;setTim
 function ucap(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=suara;u.lang=suara.lang;u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
 function layarBaca(m){const t=B[bc.t],d=t[2],x=d[bc.i];m.innerHTML=`<div class="baris" style="justify-content:space-between;align-items:center"><button data-keluar>← Kembali</button><b>${bc.i+1} / ${d.length}</b></div><h2>Tahap ${bc.t+1}: ${t[0]}</h2><p>${t[1]}</p><div class="kartu" style="text-align:center"><p class="soal" style="font-size:${x[0].length>10?34:72}px">${x[0]}</p><p style="font-size:24px">${x[1]}</p></div>${suara?'<button class="primer" data-dengar style="width:100%">🔊 Dengar</button><p><small>Suara bahasa Indonesia dari HP. Bila kurang tepat, guru yang membacakan.</small></p>':""}<div class="grid" style="margin-top:10px"><button data-geser="-1" ${bc.i?"":"disabled style='opacity:.3'"}>Sebelumnya</button><button data-geser="1">${bc.i<d.length-1?"Berikutnya":bc.t<B.length-1?"Tahap berikutnya":"Selesai"}</button></div>`}
 
+// ---------- Produk: isi dua baris ini saat siap dijual, tombolnya berubah sendiri ----------
+const HARGA="";      // contoh: "Rp25.000"
+const LINK_BELI="";  // contoh: tautan halaman pembayaran
+
+// ---------- Modul satu halaman ----------
+const KOSONG={mapel:"",kelas:"3",topik:"",waktu:"",cp:"",tujuan:"",langkah:"",cek:"",bingung:""};
+const CONTOH={mapel:"Matematika",kelas:"3",topik:"Pengukuran panjang",waktu:"2 x 35 menit",cp:"Mengukur panjang benda menggunakan satuan baku dan menentukan hubungan cm dan m.",tujuan:"Murid menjelaskan kenapa kita butuh satuan yang sama untuk mengukur.",langkah:"1. Pembuka: menurutmu, berapa jengkal panjang meja ini?\n2. Berpasangan, ukur meja yang sama dengan jengkal masing-masing.\n3. Tulis semua hasil di papan. Kenapa angkanya beda?\n4. Ukur lagi pakai penggaris, lalu bandingkan.\n5. Simpulkan bersama: satuan yang sama membuat hasilnya sama.",cek:"Kertas kecil sebelum pulang: \"Kenapa hasil jengkalmu dan temanmu bisa beda?\"",bingung:"mengajak dua murid menempelkan telapak tangan, lalu membandingkan besarnya."};
+let md={...KOSONG};try{md={...KOSONG,...JSON.parse(localStorage.getItem("mg-modul")||"{}")}}catch(e){}
+const aman=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fase=k=>k<3?"A":k<5?"B":"C";
+const SAMAR=/\b(memahami|paham|mengerti|mengetahui|tahu|mengenal|menguasai)\b/i;
+function cekTujuan(){const e=$("#cekt");if(!e)return;const x=md.tujuan.match(SAMAR);e.hidden=!x;if(x)e.innerHTML=`Kata <b>${aman(x[0])}</b> belum kelihatan. Coba tanya: kalau murid sudah bisa, aku melihat apa? Misalnya menjelaskan, mengukur, membandingkan, atau menunjukkan.`}
+function isiLembar(k){const v=(t,b)=>t?`<p>${aman(t)}</p>`:`<div class="brs"></div>`.repeat(b),s=t=>t?aman(t):"";
+$("#lembar").innerHTML=`<div class="atas"><h1>Modul Ajar Satu Halaman</h1><span>Tanggal: ........................</span></div>
+<table><tr><td><b>Mata pelajaran:</b> ${s(k.mapel)}</td><td><b>Kelas / fase:</b> ${k.kelas?k.kelas+" / Fase "+fase(+k.kelas):""}</td></tr><tr><td><b>Topik:</b> ${s(k.topik)}</td><td><b>Waktu:</b> ${s(k.waktu)}</td></tr></table>
+<div class="kk"><h2>Kalimat CP yang kupakai</h2>${v(k.cp,2)}</div><div class="kk"><h2>1. Tujuan hari ini</h2>${v(k.tujuan,2)}</div><div class="kk"><h2>2. Langkah</h2>${v(k.langkah,7)}</div><div class="kk"><h2>3. Cara aku tahu mereka paham</h2>${v(k.cek,3)}</div><div class="kk by"><h2>Kalau murid bingung, aku akan...</h2>${v(k.bingung,2)}</div><div class="kk" style="border-style:dashed"><h2>Catatan setelah mengajar</h2><div class="brs"></div><div class="brs"></div></div><div class="kaki"><span>Dibuat dengan lembar gratis Meja Guru</span><span>mejaguru.pages.dev</span></div>`}
+function cetak(k){isiLembar(k);const L=$("#lembar");L.style.fontSize="";const lama=document.title;document.title="Modul-1-Halaman"+(k.topik?"-"+k.topik.replace(/[^A-Za-z0-9]+/g,"-"):"");
+// kecilkan huruf kalau isinya panjang, supaya tetap satu halaman
+L.style.cssText="display:block;position:absolute;left:-9999px;top:0;width:184mm;padding:0;font:11.5pt/1.42 Nunito,Arial";let z=11.5;while(L.scrollHeight>275*3.7795&&z>7.5){z-=.25;L.style.fontSize=z+"pt"}const c=L.querySelector(".kaki").previousElementSibling;for(let i=0;i<9;i++){c.insertAdjacentHTML("beforeend",'<div class="brs" style="height:7.6mm"></div>');if(L.scrollHeight>268*3.7795){c.lastChild.remove();break}}L.style.cssText="";L.style.fontSize=z+"pt";
+print();document.title=lama}
+function layarModul(m){const i=(n,l,b,ph)=>`<label for="f-${n}">${l}${b?` <small>${b}</small>`:""}</label><input id="f-${n}" data-f="${n}" value="${aman(md[n])}" placeholder="${ph||""}">`,t=(n,l,b,r,ph)=>`<label for="f-${n}">${l}${b?`<br><small>${b}</small>`:""}</label><textarea id="f-${n}" data-f="${n}" rows="${r}" placeholder="${ph||""}">${aman(md[n])}</textarea>`;
+m.innerHTML=`<h2>Modul ajar satu halaman</h2><p>Isi tiga kotak, tambah satu baris penyelamat, lalu cetak. Tulisanmu tersimpan di HP ini saja.</p><div class="baris"><button data-md="contoh">Isi dengan contoh</button><button data-md="kosongcetak">Cetak lembar kosong</button></div>
+<div class="kartu"><div class="dua"><div>${i("mapel","Mata pelajaran","","Matematika")}</div><div><label for="f-kelas">Kelas <small id="fs">Fase ${fase(+md.kelas)}</small></label><select id="f-kelas" data-f="kelas">${[1,2,3,4,5,6].map(k=>`<option ${+md.kelas===k?"selected":""}>${k}</option>`).join("")}</select></div><div>${i("topik","Topik","","Pengukuran")}</div><div>${i("waktu","Waktu","","2 x 35 menit")}</div></div>${t("cp","Satu kalimat CP","Salin satu kalimat saja, sesuai fase kelasmu.",2)}</div>
+<div class="kartu"><h3><span class="nomor">1</span>Tujuan hari ini</h3>${t("tujuan","Murid bisa apa setelah pelajaran?","Pakai kata yang bisa dilihat: menjelaskan, mengukur, menunjukkan.",2,"Murid menjelaskan...")}<div class="cek" id="cekt" hidden></div></div>
+<div class="kartu"><h3><span class="nomor">2</span>Langkah</h3>${t("langkah","Apa yang dilakukan murid?","Mulai dari yang bisa dipegang atau dilihat.",6,"1. Pembuka: ...")}</div>
+<div class="kartu"><h3><span class="nomor">3</span>Cara aku tahu mereka paham</h3>${t("cek","Satu pertanyaan atau tugas kecil","Misalnya kertas kecil sebelum pulang.",2)}</div>
+<div class="kartu"><h3>Baris penyelamat</h3>${t("bingung","Kalau murid bingung, aku akan...","",2)}</div>
+<button class="big primer" data-md="cetak" style="width:100%">Cetak atau simpan PDF</button><div class="baris"><button data-md="hapus">Kosongkan isian</button></div>`;cekTujuan()}
 const UNDUH=false; // ubah ke true untuk memunculkan tombol unduh
 let fav=[];try{fav=JSON.parse(localStorage.getItem("mg-fav"))||[]}catch(e){}
 let tab="beranda",f={q:"",m:"",k:"",fav:false},g=null;
@@ -154,8 +233,10 @@ $("#daftar").innerHTML=h.length?h.map(s=>kartu(s)).join(""):"<p>Belum ada strate
 const masalah=[...new Set(S.map(s=>s[1]))];
 function render(){
 const m=$("#isi");
-$("#nav").innerHTML=[["beranda","Beranda"],["strategi","Strategi"],["anak","Belajar Anak"]].map(([i,t])=>`<button data-tab="${i}" ${tab===i?'aria-current="page"':""}>${t}</button>`).join("");
-if(tab==="beranda"){m.innerHTML=`<h2>Hari ini kelasmu kenapa?</h2><div class="grid">${masalah.map(x=>`<button data-masalah="${x}">${x}</button>`).join("")}</div><h2>Strategi hari ini</h2>${kartu(S[Math.floor((Date.now()+25200000)/864e5)%S.length])}<button class="big primer" data-tab="anak" style="width:100%">Mulai belajar bersama anak</button>`}
+$("#nav").innerHTML=[["beranda","Beranda"],["modul","Modul"],["strategi","Strategi"],["anak","Belajar Anak"]].map(([i,t])=>`<button data-tab="${i}" ${tab===i?'aria-current="page"':""}>${t}</button>`).join("");
+$("#awal").hidden=$("#akhir").hidden=tab!=="beranda";
+if(tab==="modul"){layarModul(m)}
+else if(tab==="beranda"){m.innerHTML=`<h2 id="kenapa">Hari ini kelasmu kenapa?</h2><div class="grid">${masalah.map(x=>`<button data-masalah="${x}">${x}</button>`).join("")}</div><h2>Strategi hari ini</h2>${kartu(S[Math.floor((Date.now()+25200000)/864e5)%S.length])}<button class="big primer" data-tab="anak" style="width:100%">Mulai belajar bersama anak</button>`}
 else if(tab==="strategi"){m.innerHTML=`<h2>Strategi mengajar</h2><input id="q" type="search" placeholder="Cari strategi…" aria-label="Cari strategi" value="${f.q.replace(/"/g,"&quot;")}"><select id="m" aria-label="Masalah"><option value="">Semua masalah</option>${masalah.map(x=>`<option ${f.m===x?"selected":""}>${x}</option>`).join("")}</select><select id="k" aria-label="Kelas"><option value="">Semua kelas</option><option value="Rendah" ${f.k==="Rendah"?"selected":""}>Kelas 1–3</option><option value="Tinggi" ${f.k==="Tinggi"?"selected":""}>Kelas 4–6</option></select><button data-simpan class="${f.fav?"primer":""}" aria-pressed="${f.fav}">★ Hanya tersimpan</button><div id="daftar"></div>`;daftar()}
 else if(bc){layarBaca(m)}
 else if(!g){m.innerHTML=`<h2>Belajar membaca</h2><p>Mulai dari tahap 1, lanjutkan bila anak sudah lancar.</p>${B.map((t,i)=>`<button data-baca="${i}" style="width:100%;text-align:left;margin-bottom:8px">${i+1}. ${t[0]}</button>`).join("")}<h2>Pilih permainan</h2>${[["hitung","Berhitung","Tambah dan kurang sampai 20"],["kali","Perkalian","Perkalian 1 sampai 10"],["kata","Susun Kata","Ketuk huruf sesuai urutan"],["umum","Tahu Tidak?","Pengetahuan sehari-hari"]].map(x=>`<div class="kartu"><h3>${x[1]}</h3><p>${x[2]}</p><button class="primer" data-main="${x[0]}">Main</button></div>`).join("")}`}
@@ -175,7 +256,13 @@ else if(d.lihat){lihat(b)}
 else if(d.baca){bc={t:+d.baca,i:0};render();scrollTo(0,0)}
 else if("dengar" in d){ucap(B[bc.t][2][bc.i][2])}
 else if(d.geser){const j=bc.i+ +d.geser;if(j<B[bc.t][2].length)bc.i=Math.max(0,j);else bc=bc.t<B.length-1?{t:bc.t+1,i:0}:null;render()}
-else if(d.tab){tab=d.tab;render();scrollTo(0,0)}
+else if(d.md){
+if(d.md==="cetak"){catat("cetak-modul");cetak(md)}
+else if(d.md==="kosongcetak"){catat("cetak-kosong");cetak({...KOSONG,kelas:""})}
+else if(d.md==="contoh"){if(Object.keys(KOSONG).some(k=>k!=="kelas"&&md[k])&&!confirm("Isianmu akan diganti dengan contoh. Lanjut?"))return;md={...CONTOH};simpanModul();render()}
+else if(confirm("Hapus semua isian?")){md={...KOSONG};simpanModul();render()}}
+else if(d.ke){document.getElementById(d.ke).scrollIntoView({behavior:"smooth"})}
+else if(d.tab){tab=d.tab;history.replaceState(null,"",tab==="beranda"?location.pathname+location.search:"#"+tab);render();scrollTo(0,0)}
 else if(d.masalah){f={q:"",m:d.masalah,k:"",fav:false};tab="strategi";render();scrollTo(0,0)}
 else if(d.fav){fav=fav.includes(d.fav)?fav.filter(x=>x!==d.fav):[...fav,d.fav];try{localStorage.setItem("mg-fav",JSON.stringify(fav))}catch(e){}
 const on=fav.includes(d.fav);b.textContent=on?"★ Tersimpan":"☆ Simpan";b.setAttribute("aria-pressed",on);if(f.fav&&tab==="strategi")daftar()}
@@ -187,8 +274,15 @@ else if(d.jawab&&!g.kunci){const i=+d.jawab,s=g.s;
 if(g.j==="kata"){g.ketik+=s.o[i];g.pakai.push(i);render();if(g.ketik.length===s.a.length)nilai(g.ketik===s.a)}
 else{const ok=s.o[i]===s.a;b.classList.add(ok?"benar":"salah");document.querySelectorAll("[data-jawab]")[s.o.indexOf(s.a)].classList.add("benar");nilai(ok)}}
 });
-document.addEventListener("input",e=>{const i=e.target.id;if(["q","m","k"].includes(i)){f[i]=e.target.value;daftar()}});
-render();
+document.addEventListener("input",e=>{const q=e.target.dataset.f;if(q){md[q]=e.target.value;simpanModul();if(q==="kelas")$("#fs").textContent="Fase "+fase(+md.kelas);if(q==="tujuan")cekTujuan();return}const i=e.target.id;if(["q","m","k"].includes(i)){f[i]=e.target.value;daftar()}});
+function simpanModul(){try{localStorage.setItem("mg-modul",JSON.stringify(md))}catch(e){}}
+// Hitung klik: dipakai kalau nanti analitik dipasang (window.dataLayer). Tidak mengirim apa pun sekarang.
+function catat(n){(window.dataLayer=window.dataLayer||[]).push({event:n,sumber:new URLSearchParams(location.search).get("utm_source")||"langsung"})}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-klik]");if(a)catat("klik-"+a.dataset.klik)});
+$("#beli").innerHTML=HARGA&&LINK_BELI?`<a class="tautan kuning" data-klik="beli" href="${LINK_BELI}" target="_blank" rel="noopener">Beli ${HARGA}</a>`:`<a class="tautan kuning" data-klik="tanya-paket" href="https://www.instagram.com/dari.mejaguru/" target="_blank" rel="noopener">Tanya paket ini lewat DM Instagram</a>`;
+function dariAlamat(){const h=location.hash.slice(1);if(["modul","strategi","anak"].includes(h)){tab=h;return true}}
+addEventListener("hashchange",()=>{if(dariAlamat())render()});
+dariAlamat();render();
 </script>
 </body>
 </html>

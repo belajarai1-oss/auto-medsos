@@ -26,7 +26,7 @@ src/
   PakArifModel.tsx      lembar cek depan/samping
   PakArifEkspresi.tsx   lembar cek 6 ekspresi
 public/
-  vo/*.wav              rekaman VO Brio
+  vo/*.wav              rekaman VO (Achird; video perkenalan lama memakai Brio)
   sfx/*.wav             kertas, pop, stempel, whoosh-short
 ```
 

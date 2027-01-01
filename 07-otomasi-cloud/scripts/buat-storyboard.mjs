@@ -64,7 +64,19 @@ function bacaShortDariMarkdown(nomor) {
   const bagian = baris.slice(mulai, akhir);
   const judul = bagian[0].replace(/^## /, '').trim();
   const iNaskah = bagian.findIndex((b) => b.startsWith('**Naskah suara'));
-  const teksSuara = iNaskah >= 0 ? bagian.slice(iNaskah + 1).find((b) => b.trim())?.trim() || '' : '';
+  const barisSuara = [];
+  if (iNaskah >= 0) {
+    for (let i = iNaskah + 1; i < bagian.length; i++) {
+      const t = bagian[i].trim();
+      if (!t) {
+        if (barisSuara.length) break;
+        continue;
+      }
+      if (/^(>|⚠️|## |# |---)/.test(t)) break;
+      barisSuara.push(t);
+    }
+  }
+  const teksSuara = barisSuara.join('\n').trim();
   const adegan = bagian
     .filter((b) => /^\|\s*\d+-\d+\s*\|/.test(b))
     .map((b) => {
@@ -231,18 +243,19 @@ ${lama?.teksSuara ? `Ini penulisan ulang untuk "${lama.judul}". Naskah sebelumny
 "${lama.teksSuara}"
 WAJIB pertahankan topik, masalah, tokoh, dan perannya di dalam seri (video sebelum/sesudahnya menyambung ke cerita ini). Yang ditulis ulang hanya cara bercerita dan visualnya, kecuali catatan revisi meminta lain.
 ` : ''}
-Tugas: Buat 1 storyboard video Short vertikal 9:16 (Video ${nomor}, target WAJIB 48-55 detik) untuk guru SD/MI.
-${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : lama ? '' : 'Buat topik praktis baru untuk masalah kelas 3B (metode mengajar, manajemen kelas, atau kebiasaan belajar).'}
+Tugas: Buat 1 storyboard video YouTube Shorts vertikal 9:16 (Video ${nomor}, target **28-38 detik** padat tanpa jeda kosong) bergaya **Edutainment Komedi Kehidupan Guru & Murid Kelas 3B**.
+${catatanRevisi ? `Catatan revisi dari pemilik: ${catatanRevisi}` : lama ? '' : 'Pilih salah satu pilar pertumbuhan: (A) Komedi kehidupan guru baru & Pak Hadi, (B) Tingkah/pertanyaan polos murid Kelas 3B (Dimas/Bima/Sasa/Nara), (C) Trik mengajar ringan 1 menit dibungkus cerita lucu, atau (D) Serial interaktif melibatkan komentar teman semeja.'}
 
-Aturan ketat (YPP-Safe & High-Retention YouTube):
-- JANGAN PERNAH sebut nama "Pak Arif" di mana pun! Host tidak punya nama pribadi.
-- 0-3 detik pertama WAJIB langsung HOOK konflik/pertanyaan nyata di kelas (tanpa basa-basi/salam pembuka!).
-- Sapaan di detik 5-10 WAJIB ringkas (1 kalimat): "Halo, aku guru baru yang belajar..." (sesuai topik).
-- Naskah suara WAJIB 115-135 kata (agar durasi 45-55 detik dengan suara Achird), bahasa lisan akrab ("aku"), kalimat pendek, bercerita ("Awalnya... Terus... Ternyata..."), dengan sudut pandang orisinal (hindari narasi klise/template agar lolos review monetisasi YouTube).
-- Buat 6-7 adegan yang SELANG-SELING antara adegan 3D kelas & minimal 2 kartu visual 2D penuh (WAJIB pakai "papan tulis", "banding", atau "kotak teks" di 2-3 adegan tengah agar TIDAK monoton wajah guru terus!). Pilihan kode gambar: [A] arif_netral, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", "banding", atau "kotak teks".
-- Teks layar WAJIB singkat (maks 5-6 kata, 1 baris bersih). Untuk kolom "papanTulis" pisahkan baris dengan " / " (mis. "TES PAGI / **7 × 8 = ???**" atau untuk adegan "banding": "Kemarin: 100% hafal / Pagi ini: lupa semua").
-- Judul YouTube harus memicu rasa penasaran (CTR tinggi) + deskripsi mencantumkan ajakan tonton versi lengkap (Related Video).
-- Tanpa politik, tanpa gaji/honorer, tanpa ejekan ke murid, tanpa nasihat medis/hukum/finansial.
+Aturan ketat (Breakout YouTube Shorts — Target Tetap Menonton >= 70% & Konversi Subscriber):
+- JANGAN PERNAH sebut nama "Pak Arif" atau "Bu Laras" di mana pun! Host adalah guru baru tanpa nama pribadi; rekan senior di ruang guru adalah Pak Hadi.
+- 0-2,5 detik pertama WAJIB langsung HOOK konflik/kelakuan lucu/pertanyaan mengejutkan (dilarang buka dengan guru berdiri diam atau salam pembuka!).
+- JANGAN memaksa sapaan berulang "Halo, aku guru baru yang belajar..." di detik ke-5 bila memutus alur komedi/konflik (identitas sudah langsung dikenali dari kacamata putih berkilat!).
+- Naskah suara WAJIB **72-95 kata** (±28-38 detik dengan suara Achird — padat, ritme "Tetapi -> Maka", kalimat pendek 5-10 kata, bahasa lisan akrab "aku"). Boleh memakai dialog 2 suara dengan menandai baris \`[Guru]: ...\` dan \`[Pak Hadi]: ...\` bila Pak Hadi tampil!
+- Buat 6 adegan berirama cepat (3-6 detik/adegan) agar TIDAK pernah statis. Pilihan kode gambar: [A] arif_netral, [A] arif_kaget, [A] arif_bingung, [A] arif_capek, [A] arif_ide, [A] arif_senang, [B] dimas, [B] nara, [B] bima, [B] sasa, [B] hadi_netral, [C] kelas-dari-mata-guru, [C] kelas-dari-belakang, "papan tulis", "banding", atau "kotak teks".
+- Teks layar WAJIB singkat (maks 4-6 kata, 1 baris bersih). Kolom "papanTulis" pisahkan 2 baris dengan " / ".
+- Akhiri dengan punchline tajam, seamless loop, cliffhanger, atau 1 pertanyaan pemancing komentar spesifik (jangan bilang "sekian terima kasih" atau spam CTA!).
+- Judul YouTube WAJIB tajam & memicu penasaran, **maksimal 50 karakter** (JANGAN tambah akhiran kaku "| Meja Guru #shorts" di judul; taruh 3 tagar spesifik seperti #Shorts #MejaGuru #KomediSekolah di deskripsi!).
+- Tanpa politik, tanpa gaji/honorer, tanpa ejekan pada murid, tanpa jualan produk.
 
 Balas HANYA dalam JSON valid dengan skema:
 {

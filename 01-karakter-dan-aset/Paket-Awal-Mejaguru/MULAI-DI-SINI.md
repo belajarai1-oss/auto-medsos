@@ -1,5 +1,7 @@
 # Paket Awal Projek mejaguru.id
 
+> **Arsip (28 Des 2026).** Paket ini dari masa gaya 2D dengan Bu Laras. Warna dan huruf di `brand.json` masih sama, tetapi akun, gaya, tokoh, dan suara mengikuti `02-mesin-video-pak-arif/CLAUDE.md`.
+
 ## Isi paket
 
 | File / folder | Untuk apa |

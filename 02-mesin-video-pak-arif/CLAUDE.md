@@ -9,7 +9,7 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
 - Follower = **teman semeja**: mereka membantu guru baru ini belajar mengajar dengan merekomendasikan metode/media yang cocok untuk muridnya. "1 follow = 1 teman semeja".
 - Netizen hanya mengusulkan topik (metode yang dipraktikkan, isi meja guru, dekor kelas/kantor, kegiatan kelas, sifat murid baru). Keputusan tetap di host guru baru. Bukan konsep "diatur netizen".
 - Video perkenalan: Kelas 3B masih hampa (hanya meja guru dan papan tulis), host minta teman semeja membantu mengisinya. Komentar terbaik dipraktikkan di video berikutnya, pengusul diberi kredit.
-- Ritme: Short setiap hari (minimal **45–55 detik**, 115–135 kata VO) + Video Panjang 16:9 seminggu 2x (Selasa & Jumat), tayang pukul **17:00 WIB**.
+- Ritme (diperbarui Jan 2027 — Fokus Pertumbuhan YouTube): **5 YouTube Shorts unggulan/minggu (Sen–Jum pukul 17:00 WIB)**, durasi padat **28–42 detik** (72–105 kata VO) + 1–2 Video Panjang/Kompilasi terkurasi per bulan bila didukung data Shorts (auto-panjang AI dijeda sementara). No TikTok dulu sesuai keputusan pemilik.
 
 ## Gaya visual
 - Animasi 3D **low poly chibi**: kepala sekitar 1/3 tinggi badan, badan dan kaki pendek, permukaan bersudut (flat shading), warna lembut. Vertikal 9:16 (1080 x 1920).
@@ -32,8 +32,8 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
   - Kaget: lensa putih polos tanpa kilatan, alis naik tinggi
 - Rambut hitam pendek rapi, kemeja teal lengan digulung, celana coklat, sepatu hitam, selalu memegang pensil kuning.
 - Sifat: baik, agak gugup, jujur kalau belum tahu. Mencoba, gagal, lalu menemukan cara. Tidak pernah sempurna dan tidak menggurui.
-- **Sapaan tetap di detik ke-5:** `"Halo, aku guru baru yang belajar ..."` (sesuai topik).
-- Suara: **Achird** (Gemini API TTS), dipakai sejak 19 Des 2026. Jangan berganti suara lagi.
+- **Sapaan opsional (eksperimen retensi Jan 2027):** Pada video edukasi/tutorial bisa memakai `"Halo, aku guru baru yang belajar ..."` secara ringkas; pada **Short komedi / serial cepat (28–38 detik)** sapaan verbal di detik ke-5 **dilewati** agar tidak memutus momentum hook (identitas guru baru sudah langsung dikenali lewat kacamata putih berkilat!).
+- Suara: **Achird** untuk Guru Baru dan **Algenib** untuk Pak Hadi (Gemini API TTS). Jangan berganti suara.
 
 ### Murid Kelas 3B (20 murid, baru 4 yang punya sifat)
 | Nama | Sifat | Ciri tetap |
@@ -73,10 +73,10 @@ Baca file ini sebelum mengerjakan apa pun di folder ini. Karakter SUDAH ADA. Jan
   - Setiap video WAJIB punya cerita, contoh kelas, dan variasi visual unik (dilarang template slide putih monoton berulang).
   - Selalu melewati persetujuan manusia di Telegram HP sebelum render/upload.
   - Gunakan hanya aset 3D/2D & BGM/SFX original proyek ini (0% klaim hak cipta).
-- **Retensi Short (45–55 dtk, target ≥ 75% retensi):**
-  - 0–3 detik pertama WAJIB *hook* konflik nyata di kelas (tanpa salam bertele-tele).
-  - Ganti sudut kamera / papan tulis / reaksi murid tiap 4–6 detik.
-  - Akhiri dengan 1 CTA jelas + jembatan ke Video Panjang (*Related Video*).
+- **Retensi Short (28–42 dtk, target Tetap Menonton ≥ 70%):**
+  - Detik 0,0 WAJIB dibuka dengan visual ekspresif/aksi (close-up ekspresi kaget/spiral, murid beraksi, atau Pak Hadi + properti) + hook banner besar kontras tinggi + SFX (dilarang buka dengan guru berdiri diam atau slide teks polos!).
+  - Ganti sudut kamera / reaksi murid / Pak Hadi / kartu 2D tiap 3–5 detik.
+  - Akhiri dengan punchline tajam, *seamless loop*, cliffhanger serial, atau 1 pertanyaan pemancing komentar spesifik + *Related Video* / Playlist.
 - **Retensi & Jam Tayang Video Panjang (16:9, target 4.000 jam tayang):**
   - 30 detik pertama langsung validasi judul/thumbnail & sebutkan manfaat konkret yang didapat guru.
   - Wajib *pattern interrupt* visual tiap segmen: 3D Kelas → Simulasi Benda (`map-kurikulum`, `buku-modul`, `jam-kelas`, `kartu-kilat`, `kalender-jarak`) → Diagram Alur → Perbandingan 2 Kolom. Karakter host hanya tampil ~30–40% segmen.

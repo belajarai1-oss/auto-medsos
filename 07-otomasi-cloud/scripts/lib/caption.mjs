@@ -3,14 +3,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+function potongRapi(teks, maks = 68) {
+  const bersih = String(teks || '').replace(/\s+/g, ' ').trim();
+  if (bersih.length <= maks) return bersih;
+  const potong = bersih.slice(0, maks);
+  const spasi = potong.lastIndexOf(' ');
+  return (spasi > maks * 0.6 ? potong.slice(0, spasi) : potong).replace(/[,:;|\-–—]+$/, '').trim();
+}
+
 export function ambilCaptionShort(rootProyek, nomorVideo, judulFallback = '') {
   const fileCaption = path.join(rootProyek, '03-episode-dan-naskah', 'paket-bulan-1', 'caption-dan-tagar.md');
   const hasil = {
-    ytJudul: `${judulFallback || `Meja Guru #${nomorVideo}`} | Meja Guru #shorts`.slice(0, 100),
-    ytDeskripsi: `${judulFallback}\n\n#mejaguru #gurusd #tipsmengajar #shorts`,
-    ig: `${judulFallback}\n\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3`,
-    fb: `${judulFallback}\n\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3`,
-    tiktok: `${judulFallback} #mejaguru #gurusd #tipsmengajar #gurubaru`,
+    ytJudul: potongRapi(judulFallback || `Cerita Kelas 3B #${nomorVideo}`, 62),
+    ytDeskripsi: `${judulFallback}\n\n#Shorts #MejaGuru #GuruBaru`,
+    ig: `${judulFallback}\n\n#mejaguru #gurusd #gurumi #gurubaru #kelas3`,
+    fb: `${judulFallback}\n\n#mejaguru #gurusd #gurumi #gurubaru #kelas3`,
+    tiktok: `${judulFallback} #mejaguru #gurusd #gurubaru`,
   };
   if (!fs.existsSync(fileCaption)) return hasil;
 
@@ -37,14 +45,15 @@ export function ambilCaptionShort(rootProyek, nomorVideo, judulFallback = '') {
   if (yt) {
     const mJudul = yt.match(/^Judul:\s*(.+)$/m);
     const mDesk = yt.match(/^Deskripsi:\s*([\s\S]+)$/m);
-    if (mJudul) hasil.ytJudul = mJudul[1].trim().slice(0, 100);
+    if (mJudul) hasil.ytJudul = potongRapi(mJudul[1].trim(), 90);
     if (mDesk) hasil.ytDeskripsi = mDesk[1].trim();
   }
   return hasil;
 }
 
 export function buatCaptionPanjang(judul, catatan = '') {
-  const bersihJudul = `${judul} | Meja Guru`.slice(0, 100);
+  const bersihJudul =
+    judul.trim().length <= 58 ? `${judul.trim()} | Meja Guru` : potongRapi(judul, 70);
   const deskripsi = [
     judul,
     catatan ? `\n${catatan}` : '',

@@ -1,5 +1,7 @@
 # Format Serial Meja Guru (3 Bagian + Gabungan YouTube)
 
+> Diperbarui 28 Des 2026. Gaya, tokoh, sapaan, suara, durasi, dan jadwal mengikuti `02-mesin-video-pak-arif/CLAUDE.md`. Bila berbeda, file itu yang menang. "Pak Arif" di sini hanya sebutan kerja untuk tokoh guru baru: tidak disebut di suara maupun teks layar.
+
 Untuk konten serial, file ini MENGGANTIKAN struktur 5 babak (45-60 detik) dan daftar 30 episode di panduan lama. Identitas, warna, huruf, tokoh, lokasi, style video, suara, dan produk tetap mengikuti file lama. Episode 1-30 lama tetap dipakai sebagai bahan cerita.
 
 ## 1. Satu seri
@@ -14,19 +16,19 @@ Satu seri = satu masalah kelas, dibagi 3 bagian pendek + 1 versi gabungan.
 | Gabungan YouTube | Ketiga bagian dirapikan + bonus | 3:20-4:30 | Layar akhir 20 dtk | Ikuti / subscribe |
 
 Aturan tetap:
-- Sapaan "Hai, aku Pak Arif. Guru baru yang..." di detik ke-5 pada setiap bagian.
+- Sapaan "Halo, aku guru baru yang belajar..." di detik ke-5 pada setiap bagian.
 - Bagian 2 dan 3 dibuka dengan kilas balik 1-2 kalimat ("Kemarin, ...").
 - Cover: "MEJA GURU · Seri n · Bagian x/3", judul maksimal 2 baris.
 - Satu CTA, diucapkan Pak Arif di akhir dan tampil sebagai teks.
 - Caption tiap bagian ditutup "Bagian berikutnya tayang [hari]."
 - VO sekitar 150-170 kata per bagian, gaya bercerita ("aku", kalimat pendek, "Awalnya... Terus... Ternyata...").
-- Gaya video meniru struktur Kacaurus (subtitle 2-3 kata di tengah, label kecil nama tokoh saat bicara, ganti sudut kamera tiap 2-3 detik), tapi visual tetap flat 2D Meja Guru.
+- Gaya video meniru struktur Kacaurus (subtitle 2-3 kata di tengah, label kecil nama tokoh saat bicara, ganti sudut kamera tiap 2-3 detik), tapi visual tetap 3D low poly Meja Guru.
 
 ## 2. Template detik
 
 Bagian 1 · Masalah
 - 0-5: hook, momen paling kacau
-- 5-8: sapaan Pak Arif
+- 5-8: sapaan guru baru
 - 8-30: kronologi + satu detail lucu (kipas berderit, kaus kaki Dimas)
 - 30-50: dua cara lama dicoba, makin parah
 - 50-62: titik terendah, pertanyaan ke diri sendiri
@@ -35,7 +37,7 @@ Bagian 1 · Masalah
 Bagian 2 · Kata riset
 - 0-5: kilas balik
 - 5-8: sapaan
-- 8-22: kantor guru, sebut 1-2 komentar penonton, Bu Laras: "Sudah dicoba apa?"
+- 8-22: kantor guru, sebut 1-2 komentar penonton, Pak Hadi: "Sudah dicoba apa?"
 - 22-45: riset: siapa, apa yang dilakukan, hasil dalam bahasa sehari-hari (kartu riset di layar)
 - 45-60: kenapa anak 8 tahun bereaksi begitu + rencana Pak Arif
 - 60-75: petunjuk media (belum ditunjukkan) + CTA simpan + BERSAMBUNG

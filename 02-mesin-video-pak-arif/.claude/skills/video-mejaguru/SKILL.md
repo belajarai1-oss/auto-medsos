@@ -1,6 +1,6 @@
 ---
 name: video-mejaguru
-description: Produces Meja Guru episodes (Instagram dari.mejaguru) as 3D low poly chibi videos with Remotion and three.js, starring Pak Arif and Kelas 3B. Use when writing a Meja Guru script or VO, planning a weekly 3-episode series, building or editing a scene, composition, character, classroom set, subtitle or camera move in this project, or rendering a Meja Guru video, still or profile picture.
+description: Produces Meja Guru episodes (Instagram dari.mejaguru) as 3D low poly chibi videos with Remotion and three.js, starring an unnamed new teacher and Kelas 3B. Use when writing a Meja Guru script or VO, planning a daily Short or a 3-part series, building or editing a scene, composition, character, classroom set, subtitle or camera move in this project, or rendering a Meja Guru video, still or profile picture.
 ---
 
 # Video Meja Guru
@@ -15,20 +15,22 @@ Berlaku untuk Claude Code maupun Antigravity.
    **selalu menang** kalau ada yang bertentangan dengan skill ini.
 2. Tokoh, kelas, dan gaya SUDAH ADA. Pakai komponen yang ada, jangan
    membuat ulang. Tugasnya menguatkan dan menjaga konsistensi.
-3. Bu Laras tidak tampil. Pak Arif satu-satunya guru yang tampil.
+3. Tokoh utama adalah guru baru **tanpa nama**: "Pak Arif" hanya nama
+   komponen di kode, tidak pernah disebut di suara atau teks layar.
+   Bu Laras tidak tampil; adegan kantor memakai Pak Hadi.
 
 ## Alur satu episode
 
-1. **Topik dan seri.** Satu seri = 3 episode per minggu:
+1. **Topik.** Short harian 45-55 detik (115-135 kata). Bila dibuat seri,
+   satu seri = 3 episode:
    Eps 1 masalah (CTA komen), Eps 2 solusi + rujukan riset (CTA simpan),
    Eps 3 praktik dengan media (CTA simpan), lalu gabungan 3-5 menit untuk
    YouTube (CTA follow). Rincian: `references/naskah.md`.
 2. **Naskah VO.** Bahasa lisan, "aku", kalimat pendek, bercerita.
    Sapaan tetap di detik ke-5, satu CTA di akhir. Tunjukkan naskah ke
    pengguna dan tunggu persetujuan sebelum lanjut.
-3. **Rekam VO.** Pengguna merekam dengan suara **Brio** di Google AI
-   Studio, lalu menyimpannya di `public/vo/<nama>.wav`. Jangan mengganti
-   suara.
+3. **Suara VO:** **Achird** (Gemini TTS), disimpan di
+   `public/vo/<nama>.wav`. Jangan mengganti suara.
 4. **Data waktu VO** di `src/data/vo-<nama>.json`: waktu tiap kata dan
    bukaan mulut per frame. Formatnya ada di `references/kode.md`.
 5. **Komposisi** di `src/video/<Nama>.tsx`. Ikuti pola
