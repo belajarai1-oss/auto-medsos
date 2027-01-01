@@ -55,7 +55,7 @@
       "target": "10",
       "judul": "Video 10 · Senin, 11 Jan 2027 · Masalah · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2027-01-01",
       "jadwalLabel": "Jum, 2027-01-01 pukul 17:00 WIB",
       "platform": [
@@ -71,7 +71,12 @@
         "fb": "Aku minta Nara membaca di depan kelas. Dia hampir menangis 😢\nAku bilang \"pelan-pelan saja\". Ternyata makin menunduk.\n\nGimana caramu membantu murid pemalu membaca? Tulis di komentar 👇\n\nBagian berikutnya tayang Rabu.\n#mejaguru #gurusd #gurumi #tipsmengajar #gurubaru #kelas3",
         "tiktok": "Murid pemalu disuruh baca, hampir menangis 😢 Gimana caramu? #mejaguru #gurusd #tipsmengajar #gurubaru"
       },
-      "diperbaruiPada": "2027-01-01T07:58:14.805Z"
+      "diperbaruiPada": "2027-01-01T08:32:04.515Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-10.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-10/MG-10.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-10/cover-short-10.jpg",
+      "releaseTag": "render-short-10",
+      "ukuranMB": 10.3
     },
     "panjang": {
       "jenis": "panjang",
