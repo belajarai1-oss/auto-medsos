@@ -41,7 +41,7 @@
         "02-pembelajaran-mendalam-perkalian",
         "03-menilai-murid-tanpa-lembur-koreksi"
       ],
-      "episodeBerikutnyaIndex": 2,
+      "episodeBerikutnyaIndex": 3,
       "nomorOtomatisBerikutnya": 4,
       "platform": [
         "youtube",
@@ -104,7 +104,7 @@
       "target": "03-menilai-murid-tanpa-lembur-koreksi",
       "judul": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka",
       "sumber": "gemini-ai",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_17WIB",
       "tanggalTargetWIB": "2027-01-01",
       "jadwalLabel": "Jum, 2027-01-01 pukul 17:00 WIB",
       "platform": [
@@ -145,12 +145,27 @@
         "ig": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka\n\nEpisode ini membahas transisi dari beban koreksi sumatif yang berat ke asesmen formatif yang ringan dan bermakna seperti Tiket Keluar (Exit Tickets).\n\nHalo teman semeja! Bareng guru baru di Meja Guru kita belajar pelan-pelan dari kebijakan sampai praktik nyata di Kelas 3B.\n\nKalau ada topik atau masalah kelas yang ingin dibahas, tulis di kolom komentar ya!\n\n#mejaguru #gurusd #gurumi #kurikulummerdeka #tipsmengajar #gurubaru",
         "tiktok": "Cara Menilai Murid SD Tanpa Lembur: Tips Asesmen Formatif Kurikulum Merdeka #mejaguru #gurusd #tipsmengajar"
       },
-      "diperbaruiPada": "2027-01-01T09:14:38.281Z",
+      "diperbaruiPada": "2027-01-01T09:15:18.282Z",
       "fileRelatif": "03-episode-dan-naskah/youtube-dari-kebijakan-ke-kelas/03-menilai-murid-tanpa-lembur-koreksi/video/03-menilai-murid-tanpa-lembur-koreksi.mp4",
       "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-03-menilai-murid-tanpa-lembur-koreksi/03-menilai-murid-tanpa-lembur-koreksi.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-panjang-03-menilai-murid-tanpa-lembur-koreksi/cover-panjang-03-menilai-murid-tanpa-lembur-koreksi.jpg",
       "releaseTag": "render-panjang-03-menilai-murid-tanpa-lembur-koreksi",
-      "ukuranMB": 79
+      "ukuranMB": 79,
+      "hasilUpload": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "008lLFdMAH0",
+          "url": "https://youtu.be/008lLFdMAH0",
+          "pesan": "Dijadwalkan tayang 2027-01-01T10:00:00.000Z + Thumbnail terpasang"
+        },
+        "facebook": {
+          "status": "TERJADWAL_17WIB",
+          "via": "buffer",
+          "id": "6b376ea685d68a419c1cae94",
+          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+        }
+      },
+      "antreanSudahDimajukan": true
     }
   },
   "riwayat": [
