@@ -53,7 +53,7 @@
       "target": "25",
       "judul": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "status": "MENUNGGU_SETUJU_UPLOAD",
       "tanggalTargetWIB": "2027-01-02",
       "jadwalLabel": "Sab, 2027-01-02 pukul 17:00 WIB",
       "platform": [
@@ -69,7 +69,12 @@
         "fb": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
         "tiktok": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen #mejaguru #gurusd #gurubaru"
       },
-      "diperbaruiPada": "2027-01-02T03:57:48.613Z"
+      "diperbaruiPada": "2027-01-02T04:07:55.863Z",
+      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-25.mp4",
+      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/MG-25.mp4",
+      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/cover-short-25.jpg",
+      "releaseTag": "render-short-25",
+      "ukuranMB": 12.5
     },
     "panjang": null
   },
