@@ -48,7 +48,29 @@
     }
   },
   "pekerjaanAktif": {
-    "short": null,
+    "short": {
+      "jenis": "short",
+      "target": "25",
+      "judul": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen",
+      "sumber": "naskah-siap",
+      "status": "MENUNGGU_SETUJU_STORYBOARD",
+      "tanggalTargetWIB": "2027-01-02",
+      "jadwalLabel": "Sab, 2027-01-02 pukul 17:00 WIB",
+      "platform": [
+        "youtube",
+        "instagram",
+        "facebook"
+      ],
+      "rujukan": [],
+      "caption": {
+        "ytJudul": "16 Murid di Kelasku Masih Tanda Tanya! Bantu Isi",
+        "ytDeskripsi": "Kelas 3B baru punya 4 murid: Dimas, Bima, Sasa, dan Nara. Tulis di komentar usulan nama panggilan dan sifat unik untuk Murid #5 — komentar terbaik masuk episode minggu depan! Tonton serial lengkapnya di Playlist channel Meja Guru. #Shorts #MejaGuru #GuruBaru",
+        "ig": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
+        "fb": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
+        "tiktok": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen #mejaguru #gurusd #gurubaru"
+      },
+      "diperbaruiPada": "2027-01-02T03:57:48.613Z"
+    },
     "panjang": null
   },
   "riwayat": [
