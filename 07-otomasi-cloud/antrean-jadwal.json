@@ -48,34 +48,17 @@
     }
   },
   "pekerjaanAktif": {
-    "short": {
+    "short": null,
+    "panjang": null
+  },
+  "riwayat": [
+    {
       "jenis": "short",
       "target": "25",
       "judul": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen",
-      "sumber": "naskah-siap",
-      "status": "TERJADWAL_17WIB",
-      "tanggalTargetWIB": "2027-01-02",
-      "jadwalLabel": "Sab, 2027-01-02 pukul 17:00 WIB",
-      "platform": [
-        "youtube",
-        "instagram",
-        "facebook"
-      ],
-      "rujukan": [],
-      "caption": {
-        "ytJudul": "16 Murid di Kelasku Masih Tanda Tanya! Bantu Isi",
-        "ytDeskripsi": "Kelas 3B baru punya 4 murid: Dimas, Bima, Sasa, dan Nara. Tulis di komentar usulan nama panggilan dan sifat unik untuk Murid #5 — komentar terbaik masuk episode minggu depan! Tonton serial lengkapnya di Playlist channel Meja Guru. #Shorts #MejaGuru #GuruBaru",
-        "ig": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
-        "fb": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
-        "tiktok": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen #mejaguru #gurusd #gurubaru"
-      },
-      "diperbaruiPada": "2027-01-02T04:15:36.629Z",
-      "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-25.mp4",
-      "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/MG-25.mp4",
-      "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/cover-short-25.jpg",
-      "releaseTag": "render-short-25",
-      "ukuranMB": 12.5,
-      "hasilUpload": {
+      "selesaiPada": "2027-01-02T10:06:08.550Z",
+      "tanggalTayangWIB": "2027-01-02",
+      "hasil": {
         "youtube": {
           "status": "BERHASIL",
           "id": "QcOjqrzsBM4",
@@ -83,23 +66,21 @@
           "pesan": "Dijadwalkan tayang 2027-01-02T10:00:00.000Z"
         },
         "instagram": {
-          "status": "TERJADWAL_17WIB",
+          "status": "BERHASIL",
           "via": "buffer",
           "id": "6b3879e77dc5efb2739a8377",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.instagram.com/reel/DhsHTZczcAF/"
         },
         "facebook": {
-          "status": "TERJADWAL_17WIB",
+          "status": "BERHASIL",
           "via": "buffer",
           "id": "6b3879e85871fb99d5c9d3a4",
-          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+          "pesan": "Tayang lewat Buffer",
+          "url": "https://www.facebook.com/reel/1496693845329974/"
         }
-      },
-      "antreanSudahDimajukan": true
+      }
     },
-    "panjang": null
-  },
-  "riwayat": [
     {
       "jenis": "panjang",
       "target": "03-menilai-murid-tanpa-lembur-koreksi",
