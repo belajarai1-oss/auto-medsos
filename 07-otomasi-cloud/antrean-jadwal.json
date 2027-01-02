@@ -21,7 +21,7 @@
         "Kam",
         "Jum"
       ],
-      "nomorBerikutnya": 25,
+      "nomorBerikutnya": 26,
       "platform": [
         "youtube",
         "instagram",
@@ -53,7 +53,7 @@
       "target": "25",
       "judul": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen",
       "sumber": "naskah-siap",
-      "status": "MENUNGGU_SETUJU_UPLOAD",
+      "status": "TERJADWAL_17WIB",
       "tanggalTargetWIB": "2027-01-02",
       "jadwalLabel": "Sab, 2027-01-02 pukul 17:00 WIB",
       "platform": [
@@ -69,12 +69,33 @@
         "fb": "16 murid di Kelas 3B masih kosong sifatnya 😭\nSejauh ini baru ada Dimas, Bima, Sasa, dan Nara. Sisanya masih tanda tanya semua!\n\nBantu aku tentuin sifat Murid #5 yuk: tulis nama panggilan + 1 kebiasaan lucunya di komentar 👇\nKomentar paling seru langsung masuk Kelas 3B minggu depan, plus nama akunmu kutulis di layar!\n\n#mejaguru #gurubaru #komedisekolah #ceritaguru #kelas3",
         "tiktok": "Video 25 · Jumat, 2 Jan 2027 · J01 Misi 16 Murid Kelas 3B (Eps 1) · CTA komen #mejaguru #gurusd #gurubaru"
       },
-      "diperbaruiPada": "2027-01-02T04:07:55.863Z",
+      "diperbaruiPada": "2027-01-02T04:15:36.629Z",
       "fileRelatif": "03-episode-dan-naskah/paket-bulan-1/video/MG-25.mp4",
       "videoUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/MG-25.mp4",
       "coverUrl": "https://github.com/belajarai1-oss/auto-medsos/releases/download/render-short-25/cover-short-25.jpg",
       "releaseTag": "render-short-25",
-      "ukuranMB": 12.5
+      "ukuranMB": 12.5,
+      "hasilUpload": {
+        "youtube": {
+          "status": "BERHASIL",
+          "id": "QcOjqrzsBM4",
+          "url": "https://youtu.be/QcOjqrzsBM4",
+          "pesan": "Dijadwalkan tayang 2027-01-02T10:00:00.000Z"
+        },
+        "instagram": {
+          "status": "TERJADWAL_17WIB",
+          "via": "buffer",
+          "id": "6b3879e77dc5efb2739a8377",
+          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+        },
+        "facebook": {
+          "status": "TERJADWAL_17WIB",
+          "via": "buffer",
+          "id": "6b3879e85871fb99d5c9d3a4",
+          "pesan": "Terjadwal di Buffer, tayang sendiri tepat waktu"
+        }
+      },
+      "antreanSudahDimajukan": true
     },
     "panjang": null
   },
